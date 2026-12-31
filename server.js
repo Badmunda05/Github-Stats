@@ -5,7 +5,7 @@ import card from './api/card.js'
 const assets = new Map()
 for (const [file,mime] of Object.entries({
   'index.html':'text/html', 'studio.html':'text/html', 'themes.js':'text/javascript',
-  'terminal.css':'text/css', 'cute.css':'text/css', 'phantom.svg':'image/svg+xml'
+  'terminal.css':'text/css', 'ios.css':'text/css', 'phantom.svg':'image/svg+xml'
 })) {
   assets.set('/'+file,[mime,readFileSync(new URL('./public/'+file,import.meta.url))])
 }

@@ -4,7 +4,7 @@
 
 **Turn a public GitHub username into a README card.**
 
-<img src="public/phantom.svg" width="184" alt="Cute lilac cloud kitten mascot">
+<img src="public/phantom.svg" width="184" alt="GitHub Stats app icon">
 
 [![Deploy on Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBadmunda05%2FGithub-Stats)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Badmunda05/Github-Stats)

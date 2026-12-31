@@ -207,7 +207,7 @@ footer a:hover { color: var(--a); }
 [hidden] { display: none !important; }
 </style>
 <link rel="stylesheet" href="/terminal.css">
-<link rel="stylesheet" href="/cute.css">
+<link rel="stylesheet" href="/ios.css">
 </head>
 <body>
 <div class="wrap">
@@ -229,7 +229,7 @@ footer a:hover { color: var(--a); }
 const root=document.documentElement
 const system=matchMedia('(prefers-color-scheme: light)')
 function paint(){
- const light=(root.dataset.mode || (system.matches?'light':'dark'))==='light'
+ const light=(root.dataset.mode || 'light')==='light'
  root.classList.toggle('lavender',light)
  document.querySelector('#appearance').setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode')
 }
@@ -252,6 +252,16 @@ document.querySelector('#appearance').onclick=()=>{
       <button class="btn" type="submit">Generate <span aria-hidden="true">→</span></button>
     </form>
   </section>
+
+  <section class="console">
+    <div class="bar"><span></span><span></span><span></span><b>Console</b><em id="status">Checking…</em></div>
+    <div class="nums"><div><small>Card endpoints</small><strong>11</strong></div><div><small>Themes</small><strong>79</strong></div></div>
+    <div class="eps"><a class="ep" style="--g:#ff9500,#ff3b30" href="/api/stats?username=Badmunda05" target="_blank" rel="noopener"><i>📈</i><b>Stats</b><code>/api/stats</code></a><a class="ep" style="--g:#007aff,#5ac8fa" href="/api/profile?username=Badmunda05" target="_blank" rel="noopener"><i>👤</i><b>Profile</b><code>/api/profile</code></a><a class="ep" style="--g:#5856d6,#af52de" href="/api/langstack?username=Badmunda05" target="_blank" rel="noopener"><i>💻</i><b>Languages</b><code>/api/langstack</code></a><a class="ep" style="--g:#ff2d55,#ff9500" href="/api/pinned?username=Badmunda05" target="_blank" rel="noopener"><i>📌</i><b>Pinned</b><code>/api/pinned</code></a><a class="ep" style="--g:#34c759,#00c7be" href="/api/contribution-act?username=Badmunda05" target="_blank" rel="noopener"><i>🟩</i><b>Contributions</b><code>/api/contribution-act</code></a><a class="ep" style="--g:#ff3b30,#ffcc00" href="/api/streak?username=Badmunda05" target="_blank" rel="noopener"><i>🔥</i><b>Streak</b><code>/api/streak</code></a><a class="ep" style="--g:#ffb000,#ff7a00" href="/api/trophies?username=Badmunda05" target="_blank" rel="noopener"><i>🏆</i><b>Trophies</b><code>/api/trophies</code></a><a class="ep" style="--g:#00c7be,#007aff" href="/api/banner?username=Badmunda05" target="_blank" rel="noopener"><i>🖼️</i><b>Banner</b><code>/api/banner</code></a><a class="ep" style="--g:#af52de,#ff2d55" href="/api/about?username=Badmunda05" target="_blank" rel="noopener"><i>🪪</i><b>About</b><code>/api/about</code></a><a class="ep" style="--g:#32ade6,#5856d6" href="/api/repo?username=Badmunda05&amp;repo=Badmunda05/Github-Stats" target="_blank" rel="noopener"><i>📦</i><b>Repo</b><code>/api/repo</code></a><a class="ep" style="--g:#1c1c1e,#636366" href="/api/typing?username=Badmunda05&amp;text=Hello" target="_blank" rel="noopener"><i>⌨️</i><b>Typing</b><code>/api/typing</code></a><a class="ep" style="--g:#34c759,#007aff" href="/api/themes" target="_blank" rel="noopener"><i>🎨</i><b>Themes</b><code>/api/themes</code></a></div>
+  </section>
+<script>
+fetch('/api/themes').then(r=>{if(!r.ok)throw 0;status_('API online','up')}).catch(()=>status_('API offline','down'))
+function status_(t,c){const e=document.getElementById('status');e.textContent=t;e.className=c}
+</script>
 
   <div class="rail">
     <nav class="tabs" id="tabs" aria-label="Card type"></nav>

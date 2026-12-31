@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="Cute lilac cloud kitten mascot">
-<circle cx="60" cy="60" r="58" fill="#ffe3f2"/>
-<path d="M30 52 33 22 52 38Q60 36 68 38L87 22 90 52Q98 62 96 76Q92 100 60 100T24 76Q22 62 30 52Z" fill="#d9c2ff" stroke="#4a2560" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M37 33 38 45 47 39ZM83 33 82 45 73 39Z" fill="#ff9ecb"/>
-<g fill="#3a1a4d"><ellipse cx="45" cy="66" rx="6" ry="8"/><ellipse cx="75" cy="66" rx="6" ry="8"/></g>
-<g fill="#fff"><circle cx="47" cy="63" r="2.5"/><circle cx="77" cy="63" r="2.5"/></g>
-<g fill="#ff86bd" opacity=".7"><ellipse cx="35" cy="78" rx="7" ry="4"/><ellipse cx="85" cy="78" rx="7" ry="4"/></g>
-<path d="M53 76q3.5 5 7 0q3.5 5 7 0" fill="none" stroke="#4a2560" stroke-width="3" stroke-linecap="round"/>
-<path d="m101 25 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffc857"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="GitHub Stats app icon">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ac8fa"/><stop offset=".5" stop-color="#007aff"/><stop offset="1" stop-color="#5856d6"/></linearGradient></defs>
+<rect width="120" height="120" rx="28" fill="url(#g)"/>
+<g fill="#fff"><rect x="27" y="62" width="16" height="32" rx="6"/><rect x="52" y="42" width="16" height="52" rx="6"/><rect x="77" y="24" width="16" height="70" rx="6"/></g>
 </svg>
