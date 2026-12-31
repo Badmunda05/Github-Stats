@@ -9,6 +9,7 @@ test('each Advanced theme appears once and resolves',()=>{
   const {cats,colors}=JSON.parse(editor.match(/const DATA = (.*);/)[1])
   assert.deepEqual(Object.values(cats).flat().sort(),[...THEME_NAMES].sort())
   assert.deepEqual(Object.keys(colors).sort(),[...THEME_NAMES].sort())
+  assert.equal(getTheme('jamun').accentColor,'#d39bff')
   assert.equal(getTheme('phantom').accentColor,'#a3ff12')
   assert.deepEqual(getTheme('constructor'),getTheme('dark'))
 })

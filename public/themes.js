@@ -1,4 +1,5 @@
 export const themes = {
+  jamun: ['#180d29','#faf4ff','#cbb8e6','#d39bff','#9385ff'],
   phantom: ['#070c09','#f6fff7','#a1baab','#a3ff12','#37fda0'],
   tide: ['#091e24','#e6fff6','#a4c3c6','#58f1bd','#77adff'],
   ember: ['#28191c','#fff3da','#d7bbae','#ffaf56','#ff6379'],

@@ -275,6 +275,15 @@ const themes: Record<string, Theme> = {
     borderRadius: 14, shadow: "rgba(255,102,153,0.2)",
   },
 
+  jamun: {
+    background: "#180d29", backgroundGradient: ["#110923", "#31164f"],
+    border: "#8050bf", titleColor: "#fcf7ff", textColor: "#efe4ff",
+    subTextColor: "#cbb8e6", iconColor: "#cb98ff", statValueColor: "#f2dfff",
+    accentColor: "#d39bff", accentSecondary: "#9385ff",
+    barBackground: "#372452", barFill: ["#d39bff", "#9385ff"],
+    badgeBg: "#382454", badgeText: "#e7d4ff",
+    borderRadius: 16, shadow: "rgba(152,83,231,0.28)",
+  },
   phantom: {
     background: "#070c09", backgroundGradient: ["#070c09", "#102017"],
     border: "#a3ff12",

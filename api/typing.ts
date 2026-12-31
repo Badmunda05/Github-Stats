@@ -263,7 +263,7 @@ export default function handler(req: VercelRequest, res: VercelResponse): void {
     renderTyping({
       text: (q("text") || q("lines")).trim() || DEFAULT_TYPING,
       font: q("font"),
-      colors: colors.length ? colors : ["#a3ff12"],
+      colors: colors.length ? colors : ["#d39bff"],
       size: Math.round(num("size", 28, 10, 80)),
       speed: Math.round(num("speed", 80, 20, 400)),
       pause: Math.round(num("pause", 1200, 0, 10000)),

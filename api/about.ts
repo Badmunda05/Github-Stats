@@ -335,7 +335,7 @@ function motifOf(name: string): Motif {
 }
 
 function resolveTheme(raw: string): string {
-  const requested = sanitizeTheme(raw || "dark");
+  const requested = sanitizeTheme(raw || "jamun");
   return requested === "random"
     ? THEME_NAMES[Math.floor(Math.random() * THEME_NAMES.length)]
     : THEME_NAMES.includes(requested)
@@ -826,7 +826,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
   const themeName = resolveTheme(q("theme"));
   const randomPfp = q("randompfp") === "true" || q("randompfp") === "1";
-  const randomTheme = sanitizeTheme(q("theme") || "dark") === "random";
+  const randomTheme = sanitizeTheme(q("theme") || "jamun") === "random";
 
   if (randomTheme || randomPfp) {
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");

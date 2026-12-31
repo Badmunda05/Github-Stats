@@ -31,10 +31,10 @@ try { const mode=localStorage.getItem("appearance"); if(["light","dark"].include
   --line: rgba(255, 255, 255, 0.1);
   --text: #f3f5fb;
   --muted: #9aa3bb;
-  --a: #a3ff12;
-  --b: #41ee92;
-  --c: #99ff55;
-  --ok: #4ade80;
+  --a: #d39bff;
+  --b: #9385ff;
+  --c: #cea4ff;
+  --ok: #ba90ff;
   --radius: 18px;
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -229,13 +229,13 @@ const root=document.documentElement
 const system=matchMedia('(prefers-color-scheme: light)')
 function paint(){
  const light=(root.dataset.mode || (system.matches?'light':'dark'))==='light'
- root.classList.toggle('mint',light)
+ root.classList.toggle('lavender',light)
  document.querySelector('#appearance').setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode')
 }
 paint()
 system.addEventListener('change',paint)
 document.querySelector('#appearance').onclick=()=>{
- root.dataset.mode=root.classList.contains('mint')?'dark':'light'
+ root.dataset.mode=root.classList.contains('lavender')?'dark':'light'
  try {localStorage.setItem('appearance',root.dataset.mode)}catch{}
  paint()
 }
@@ -315,7 +315,7 @@ document.querySelector('#appearance').onclick=()=>{
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const DATA = {"cats":{"New":["phantom","matcha","synthwave"],"Dark Dev":["dark","github_dark","tokyonight","dracula","nord","solarized","monokai"],"Futuristic":["cyberpunk","midnight","ocean_dark","neon_dreams","galaxy","aurora","starlight"],"Light":["light","github_light"],"Pastel":["sakura","rose_gold","lavender","cotton_candy","mint_fresh","peach_blossom","bubblegum","sunshine","ocean_breeze","cherry_blossom","pastel_rainbow"],"Neon":["neon_green","neon_pink","neon_orange","neon_blue","neon_purple","neon_red"],"Ultra Dark":["obsidian","black_ice","pitch_dark"],"Beautiful":["emerald","sapphire","ruby","amber_glow","velvet","golden_hour"],"Bright":["vivid_day","solar_flare","electric","lime_burst"],"Simple":["minimal_white","minimal_dark","paper","ink","mono_slate"],"Retro":["retro_terminal","amber_crt","vaporwave","outrun"],"Nature":["forest","desert","arctic","deep_sea","sunset"],"Colorful":["rainbow_dark","tropical","cosmic"]},"colors":{"dark":["#0d1117","#58a6ff","#ffffff"],"github_dark":["#161b22","#3fb950","#ffffff"],"tokyonight":["#1a1b27","#7aa2f7","#ffffff"],"dracula":["#282a36","#bd93f9","#ffffff"],"nord":["#2e3440","#88c0d0","#ffffff"],"solarized":["#002b36","#2aa198","#ffffff"],"monokai":["#272822","#fa5a94","#ffffff"],"cyberpunk":["#0d0221","#ff00ff","#ffffff"],"midnight":["#0a0e1a","#818cf8","#ffffff"],"ocean_dark":["#1b2b34","#6699cc","#ffffff"],"neon_dreams":["#080815","#00f5d4","#ffffff"],"galaxy":["#0b0019","#8b5cf6","#ffffff"],"aurora":["#0f1923","#99ff55","#ffffff"],"light":["#ffffff","#0969da","#24292f"],"github_light":["#f6f8fa","#0969da","#24292f"],"sakura":["#fff0f5","#eb3472","#6c0d33"],"rose_gold":["#fff8f8","#d65656","#5d252e"],"lavender":["#f8f4ff","#b45bc4","#521577"],"cotton_candy":["#fef9ff","#e92e8a","#6b0c36"],"mint_fresh":["#f0fff8","#3a8f87","#004038"],"peach_blossom":["#fffaf5","#c27400","#692500"],"bubblegum":["#fff5fe","#f02c97","#711037"],"sunshine":["#fffef0","#b08400","#643104"],"ocean_breeze":["#f0f8ff","#0c85e6","#0a367b"],"starlight":["#0d0d1a","#ffd700","#ffffff"],"cherry_blossom":["#1a0010","#ff6699","#ffffff"],"neon_green":["#010b01","#00ff41","#ffffff"],"neon_pink":["#0d0010","#ff0090","#ffffff"],"neon_orange":["#0d0500","#ff6600","#ffffff"],"neon_blue":["#00010d","#0066ff","#ffffff"],"neon_purple":["#07000f","#9900ff","#ffffff"],"neon_red":["#0d0000","#ff0033","#ffffff"],"obsidian":["#020202","#6e6e6e","#ffffff"],"black_ice":["#000000","#4f63c4","#ffffff"],"pitch_dark":["#000000","#696969","#ffffff"],"emerald":["#0a1f14","#059669","#ffffff"],"sapphire":["#030c1a","#3e6ae5","#ffffff"],"ruby":["#1a0308","#e11d48","#ffffff"],"amber_glow":["#1a0f00","#d97706","#ffffff"],"velvet":["#1a0a1a","#8a4fef","#ffffff"],"golden_hour":["#1a1000","#c35a0a","#ffffff"],"vivid_day":["#ffffff","#258cd1","#1a1a2e"],"solar_flare":["#fff7e0","#f24200","#5e2c00"],"electric":["#f0f8ff","#0080f0","#003366"],"lime_burst":["#f5ffe0","#699600","#334400"],"minimal_white":["#fafafa","#555555","#111111"],"minimal_dark":["#1a1a1a","#888888","#ffffff"],"paper":["#f5f0e8","#8b7355","#2c2416"],"ink":["#f8f8f2","#000000","#000000"],"mono_slate":["#1e2030","#787f9e","#ffffff"],"retro_terminal":["#0a0e00","#22aa00","#ffffff"],"amber_crt":["#110a00","#cc7700","#ffffff"],"vaporwave":["#1a0533","#ff71ce","#ffffff"],"outrun":["#05051a","#ff2079","#ffffff"],"forest":["#0a1a0a","#3d8a3d","#ffffff"],"desert":["#1a1205","#b8860b","#ffffff"],"arctic":["#e8f4f8","#3285b7","#193948"],"deep_sea":["#000d1a","#0077cc","#ffffff"],"sunset":["#1a0505","#cc4400","#ffffff"],"rainbow_dark":["#0a0010","#cc33ff","#ffffff"],"pastel_rainbow":["#fff9ff","#c34ae1","#472477"],"tropical":["#003322","#00cc66","#ffffff"],"cosmic":["#050010","#9317ff","#ffffff"],"matcha":["#f4f7ee","#7a9a2e","#2f3d1c"],"synthwave":["#1b0a2e","#ff2e97","#ffffff"],"phantom":["#070c09","#a3ff12","#ffffff"]}};
+const DATA = {"cats":{"New":["jamun","phantom","matcha","synthwave"],"Dark Dev":["dark","github_dark","tokyonight","dracula","nord","solarized","monokai"],"Futuristic":["cyberpunk","midnight","ocean_dark","neon_dreams","galaxy","aurora","starlight"],"Light":["light","github_light"],"Pastel":["sakura","rose_gold","lavender","cotton_candy","mint_fresh","peach_blossom","bubblegum","sunshine","ocean_breeze","cherry_blossom","pastel_rainbow"],"Neon":["neon_green","neon_pink","neon_orange","neon_blue","neon_purple","neon_red"],"Ultra Dark":["obsidian","black_ice","pitch_dark"],"Beautiful":["emerald","sapphire","ruby","amber_glow","velvet","golden_hour"],"Bright":["vivid_day","solar_flare","electric","lime_burst"],"Simple":["minimal_white","minimal_dark","paper","ink","mono_slate"],"Retro":["retro_terminal","amber_crt","vaporwave","outrun"],"Nature":["forest","desert","arctic","deep_sea","sunset"],"Colorful":["rainbow_dark","tropical","cosmic"]},"colors":{"dark":["#0d1117","#58a6ff","#ffffff"],"github_dark":["#161b22","#3fb950","#ffffff"],"tokyonight":["#1a1b27","#7aa2f7","#ffffff"],"dracula":["#282a36","#bd93f9","#ffffff"],"nord":["#2e3440","#88c0d0","#ffffff"],"solarized":["#002b36","#2aa198","#ffffff"],"monokai":["#272822","#fa5a94","#ffffff"],"cyberpunk":["#0d0221","#ff00ff","#ffffff"],"midnight":["#0a0e1a","#818cf8","#ffffff"],"ocean_dark":["#1b2b34","#6699cc","#ffffff"],"neon_dreams":["#080815","#00f5d4","#ffffff"],"galaxy":["#0b0019","#8b5cf6","#ffffff"],"aurora":["#0f1923","#99ff55","#ffffff"],"light":["#ffffff","#0969da","#24292f"],"github_light":["#f6f8fa","#0969da","#24292f"],"sakura":["#fff0f5","#eb3472","#6c0d33"],"rose_gold":["#fff8f8","#d65656","#5d252e"],"lavender":["#f8f4ff","#b45bc4","#521577"],"cotton_candy":["#fef9ff","#e92e8a","#6b0c36"],"mint_fresh":["#f0fff8","#3a8f87","#004038"],"peach_blossom":["#fffaf5","#c27400","#692500"],"bubblegum":["#fff5fe","#f02c97","#711037"],"sunshine":["#fffef0","#b08400","#643104"],"ocean_breeze":["#f0f8ff","#0c85e6","#0a367b"],"starlight":["#0d0d1a","#ffd700","#ffffff"],"cherry_blossom":["#1a0010","#ff6699","#ffffff"],"neon_green":["#010b01","#00ff41","#ffffff"],"neon_pink":["#0d0010","#ff0090","#ffffff"],"neon_orange":["#0d0500","#ff6600","#ffffff"],"neon_blue":["#00010d","#0066ff","#ffffff"],"neon_purple":["#07000f","#9900ff","#ffffff"],"neon_red":["#0d0000","#ff0033","#ffffff"],"obsidian":["#020202","#6e6e6e","#ffffff"],"black_ice":["#000000","#4f63c4","#ffffff"],"pitch_dark":["#000000","#696969","#ffffff"],"emerald":["#0a1f14","#059669","#ffffff"],"sapphire":["#030c1a","#3e6ae5","#ffffff"],"ruby":["#1a0308","#e11d48","#ffffff"],"amber_glow":["#1a0f00","#d97706","#ffffff"],"velvet":["#1a0a1a","#8a4fef","#ffffff"],"golden_hour":["#1a1000","#c35a0a","#ffffff"],"vivid_day":["#ffffff","#258cd1","#1a1a2e"],"solar_flare":["#fff7e0","#f24200","#5e2c00"],"electric":["#f0f8ff","#0080f0","#003366"],"lime_burst":["#f5ffe0","#699600","#334400"],"minimal_white":["#fafafa","#555555","#111111"],"minimal_dark":["#1a1a1a","#888888","#ffffff"],"paper":["#f5f0e8","#8b7355","#2c2416"],"ink":["#f8f8f2","#000000","#000000"],"mono_slate":["#1e2030","#787f9e","#ffffff"],"retro_terminal":["#0a0e00","#22aa00","#ffffff"],"amber_crt":["#110a00","#cc7700","#ffffff"],"vaporwave":["#1a0533","#ff71ce","#ffffff"],"outrun":["#05051a","#ff2079","#ffffff"],"forest":["#0a1a0a","#3d8a3d","#ffffff"],"desert":["#1a1205","#b8860b","#ffffff"],"arctic":["#e8f4f8","#3285b7","#193948"],"deep_sea":["#000d1a","#0077cc","#ffffff"],"sunset":["#1a0505","#cc4400","#ffffff"],"rainbow_dark":["#0a0010","#cc33ff","#ffffff"],"pastel_rainbow":["#fff9ff","#c34ae1","#472477"],"tropical":["#003322","#00cc66","#ffffff"],"cosmic":["#050010","#9317ff","#ffffff"],"matcha":["#f4f7ee","#7a9a2e","#2f3d1c"],"synthwave":["#1b0a2e","#ff2e97","#ffffff"],"phantom":["#070c09","#a3ff12","#ffffff"],"jamun":["#180d29","#d39bff","#fcf7ff"]}};
 const BASE = location.origin;
 const ICON = {
   stats: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
@@ -421,7 +421,7 @@ const CARDS = {
     options: [
       { k: "text", t: "text", label: "Text (use ; for next line)", placeholder: "Hi there, I'm a developer; I love building things" },
       { k: "font", t: "select", def: "JetBrains Mono", label: "Font", choices: TYPING_FONTS.map((f) => [f, f]) },
-      { k: "color", t: "text", label: "Color (hex, comma for gradient)", placeholder: "00ff9c or a3ff12,41ee92" },
+      { k: "color", t: "text", label: "Color (hex, comma for gradient)", placeholder: "d39bff or d39bff,9385ff" },
       { k: "size", t: "range", min: 12, max: 64, def: 28, label: "Font size" },
       { k: "speed", t: "range", min: 30, max: 300, def: 80, label: "Speed (ms per letter)" },
       { k: "pause", t: "range", min: 0, max: 5000, def: 1200, label: "Pause (ms)" },
@@ -444,7 +444,7 @@ const ORDER = ["stats", "profile", "langstack", "pinned", "contrib", "streak", "
 const state = {
   card: "profile",
   username: "",
-  theme: "phantom",
+  theme: "jamun",
   radius: null,
   animate: true,
   vals: {},
@@ -483,7 +483,7 @@ function buildUrl(card, { absolute = true, preview = false, plain = false } = {}
   const p = new URLSearchParams();
   if (!c.noUser) p.set("username", state.username || "Badmunda05");
   if (!c.noTheme) {
-    if (state.theme !== "dark") p.set("theme", state.theme);
+    p.set("theme", state.theme);
     if (state.radius !== null) p.set("border_radius", String(state.radius));
     if (!state.animate) p.set("animate", "false");
   }

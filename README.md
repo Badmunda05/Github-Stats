@@ -4,7 +4,7 @@
 
 **Turn a public GitHub username into a README card.**
 
-<img src="public/phantom.svg" width="184" alt="Green hooded terminal mascot">
+<img src="public/phantom.svg" width="184" alt="Jamun purple hooded terminal mascot">
 
 [![Deploy on Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBadmunda05%2FGithub-Stats)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Badmunda05/Github-Stats)
@@ -13,13 +13,13 @@
 
 ## Choose an editor
 
-Open **Advanced** at / for 11 SVG endpoints, 66 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=phantom. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Phantom and keep the username when switching.
+Open **Advanced** at / for 11 SVG endpoints, 67 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=jamun. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Jamun and keep the username when switching.
 
 The optional Code Quote tab loads an external image from code-quote.vercel.app when selected. It is excluded from the gallery and bulk copy. Random About portraits are opt-in. Text entered into cards appears in public URLs, so keep secrets out of the editor.
 
 The examples are saved snapshots of [@Badmunda05](https://github.com/Badmunda05). Each handle gets its own contour pattern. Pick a palette, switch off motion if you prefer, and copy the Markdown or save an SVG. The same endpoint also returns JSON.
 
-## Studio · 12 cards · 78 palettes
+## Studio · 12 cards · 79 palettes
 
 | Contribution calendar · Pine Jade | Current streak · Plum Rose |
 | --- | --- |
@@ -48,7 +48,7 @@ Open [localhost:3000](http://localhost:3000). For a live README image, deploy th
 Replace `YOUR-HOST` with your deployed domain.
 
 ~~~markdown
-![Profile](https://YOUR-HOST/api/card?username=Badmunda05&type=profile&theme=tide)
+![Profile](https://YOUR-HOST/api/card?username=Badmunda05&type=profile&theme=jamun)
 ![Contributions](https://YOUR-HOST/api/card?username=Badmunda05&type=contributions&theme=pine-jade)
 ![Streak](https://YOUR-HOST/api/card?username=Badmunda05&type=streak&theme=plum-rose)
 ![Pins](https://YOUR-HOST/api/card?username=Badmunda05&type=pinned&theme=fog-violet)
@@ -72,11 +72,11 @@ Replace `YOUR-HOST` with your deployed domain.
 | `trophies` | Pbx Studio milestones for originals, stars, forks and followers, with progress to each next tier |
 | `typing` | A looping greeting. Set `text` to a URL-encoded message of 1–52 characters. Keep sensitive data out of URLs. |
 
-**GET** `/api/card` defaults to `username=Badmunda05`, `type=profile`, `theme=tide` and SVG output. Set `avatar=false` to hide the photo and ring. Set `animate=false` for a static image. Animations respect reduced motion where supported.
+**GET** `/api/card` defaults to `username=Badmunda05`, `type=profile`, `theme=jamun` and SVG output. Set `avatar=false` to hide the photo and ring. Set `animate=false` for a static image. Animations respect reduced motion where supported.
 
 ### Color guide
 
-Choose an original palette (`phantom`, `tide`, `ember`, `iris`, `paper`, `ink`) or combine one family and one accent with a hyphen, for example `linen-sky`. The editor previews every option.
+Choose an original palette (`jamun`, `phantom`, `tide`, `ember`, `iris`, `paper`, `ink`) or combine one family and one accent with a hyphen, for example `linen-sky`. The editor previews every option.
 
 - **Dark** · `abyss`, `plum`, `pine`, `basalt`
 - **Light** · `linen`, `fog`
@@ -120,7 +120,7 @@ JSON returns the profile summary, selected repository, public pins, calendar dat
 | Repo | `/api/repo` | `repo` (owner/name or URL), `hide`, `title`, `description`, `font`, `columns`, `width`, `max_topics`, `max_langs`, `show_owner` |
 | Typing | `/api/typing` | `text` (`;` = next line), `font`, `color`, `size`, `speed`, `pause`, `width`, `height`, `center`, `cursor`, `erase`, `weight`, `bg` |
 
-Try /api/profile?username=Badmunda05&theme=phantom or /api/typing?text=Hello&color=a3ff12. For themed cards add theme, border_radius and animate. Typing has its own color controls. Only configure GH_STATS_TOKEN with public read access.
+Try /api/profile?username=Badmunda05&theme=jamun or /api/typing?text=Hello&color=d39bff. For themed cards add theme, border_radius and animate. Typing has its own color controls. Only configure GH_STATS_TOKEN with public read access.
 
 ## License and provenance
 

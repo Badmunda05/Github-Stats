@@ -22,7 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("X-Content-Type-Options", "nosniff");
 
-  const themeRaw = typeof req.query["theme"] === "string" ? req.query["theme"] : "dark";
+  const themeRaw = typeof req.query["theme"] === "string" ? req.query["theme"] : "jamun";
   const sanitized = sanitizeTheme(themeRaw);
   const themeName = sanitized === "random" || THEME_NAMES.includes(sanitized)
     ? sanitized

@@ -35,7 +35,7 @@ export function beginCard(req: VercelRequest, res: VercelResponse): EndpointCtx 
     return typeof v === "string" ? v : "";
   };
 
-  const sanitized = sanitizeTheme(q("theme") || "dark");
+  const sanitized = sanitizeTheme(q("theme") || "jamun");
   const themeName = sanitized === "random" || THEME_NAMES.includes(sanitized) ? sanitized : "dark";
 
   if (themeName === "random") {

@@ -9,7 +9,7 @@ export function options(url) {
   const q = new URL(url, 'http://localhost').searchParams
   const username = q.get('username') ?? 'Badmunda05'
   const type = q.get('type') ?? 'profile'
-  const theme = q.get('theme') ?? 'tide'
+  const theme = q.get('theme') ?? 'jamun'
   const format = q.get('format') ?? 'svg'
   const repo = q.get('repo') ?? ''
   if (!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(username) || username.includes('--'))

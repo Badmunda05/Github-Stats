@@ -16,11 +16,11 @@ p{color:#506464;line-height:1.5;margin:0 0 32px}.studio{display:grid;grid-templa
 label,legend,.tag{font:600 12px monospace;letter-spacing:1.2px;text-transform:uppercase}
 input,select,button,textarea{font:inherit;color:inherit;border:1px solid #c4cdc3;border-radius:10px;background:#fffef9;padding:12px;width:100%}
 input,select{margin:7px 0 18px}input[type=checkbox]{width:auto;margin:0;accent-color:#16614f}
-button,select{cursor:pointer}button{background:#154540;color:white;font-weight:600;border:0}button:hover{background:#256858}button:disabled{opacity:.55}
+button,select{cursor:pointer}button{background:#154540;color:white;font-weight:600;border:0}button:hover{background:#673cb7}button:disabled{opacity:.55}
 fieldset{margin:0 0 22px;border:0;padding:0}legend{margin-bottom:10px}.swatch{width:34px;height:34px;border:2px solid #f5f4ed;border-radius:50%;box-shadow:0 0 0 1px #c4cdc3}
 .swatch[aria-pressed=true]{box-shadow:0 0 0 2px #15705e}section{min-width:0}
 #stage{padding:5%;background:radial-gradient(#c4cfc5 .8px, transparent .9px) 0 0/12px 12px,#e7ece3;border-radius:18px;min-height:160px;display:grid;align-items:center}
-img{width:100%;filter:drop-shadow(0 12px 12px #13333322)}#status{font-size:14px;margin:15px 0 24px;color:#376454}
+img{width:100%;filter:drop-shadow(0 12px 12px #36135322)}#status{font-size:14px;margin:15px 0 24px;color:#376454}
 textarea{font:14px/1.5 monospace;resize:vertical;margin:8px 0 10px}.row button:not(.swatch){width:auto;flex:1}.light{color:#164941;background:#dce8da}.light:hover{background:#c8e2cf}
 @media(max-width:740px){.studio{display:flex;flex-direction:column;gap:20px}.studio>*{width:100%}h1{margin-top:26px}p{margin-bottom:20px}.row{gap:8px}.swatch{width:36px;height:36px}footer{margin-top:20px}}
 
@@ -28,11 +28,11 @@ textarea{font:14px/1.5 monospace;resize:vertical;margin:8px 0 10px}.row button:n
 #family{margin:10px 0 13px}
 #settings button[type=submit]{margin-top:16px}#options{display:flex;gap:15px;flex-wrap:wrap}
 #options label{cursor:pointer;text-transform:none;font:15px Arial;letter-spacing:0}
-#stage{min-height:220px}#stage:has(img[hidden])::before{content:'≋';text-align:center;font:64px Georgia;color:#74978a}
+#stage{min-height:220px}#stage:has(img[hidden])::before{content:'≋';text-align:center;font:64px Georgia;color:#9070ac}
 #help{font:14px/1.5 Arial;margin:12px 0 20px;color:#425d58;min-height:21px}
 #status{margin-bottom:0}#status:empty{display:none}
 #palette{color:#14725f}#layout{margin-bottom:12px;color:#42615f}
-button:focus-visible,a:focus-visible{outline:3px solid #337a72;outline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid #9867db;outline-offset:4px}
 @media(max-width:740px){#colors{grid-template-columns:repeat(6,1fr)}#stage{min-height:120px}#settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}#settings>*{grid-column:1/-1;min-width:0}#settings .short{grid-column:span 1}#settings input,#settings select{margin-bottom:0}fieldset{margin-bottom:4px}#settings button[type=submit]{margin:0}#settings label{font-size:11px}#options label{font-size:14px}}
 </style><link rel="stylesheet" href="/terminal.css"><link rel="icon" href="/phantom.svg"></head><body class="classic"><main>
 <header><a href="/" class="brand"><img src="/phantom.svg" alt=""><b>GitHub Stats</b></a><a class="switcher" id="mode" href="/">Advanced</a><button id="appearance" aria-label="Switch appearance" type="button">
@@ -44,13 +44,13 @@ const root=document.documentElement
 const system=matchMedia('(prefers-color-scheme: light)')
 function paint(){
  const light=(root.dataset.mode || (system.matches?'light':'dark'))==='light'
- root.classList.toggle('mint',light)
+ root.classList.toggle('lavender',light)
  document.querySelector('#appearance').setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode')
 }
 paint()
 system.addEventListener('change',paint)
 document.querySelector('#appearance').onclick=()=>{
- root.dataset.mode=root.classList.contains('mint')?'dark':'light'
+ root.dataset.mode=root.classList.contains('lavender')?'dark':'light'
  try {localStorage.setItem('appearance',root.dataset.mode)}catch{}
  paint()
 }
@@ -71,7 +71,7 @@ document.querySelector('#appearance').onclick=()=>{
 <option value="typing">Typing</option></select></div>
 <div id="words" hidden><label for="message">Typing text</label><input id="message" maxlength="52" placeholder="Hello, I’m @Badmunda05"></div>
 <div hidden id="project"><label for="repo">Repository name</label><input id="repo" value="Github-Stats" maxlength="100"></div>
-<fieldset><legend>Palette · <span id="palette">phantom</span></legend><select id="family" aria-label="Theme family">
+<fieldset><legend>Palette · <span id="palette">jamun</span></legend><select id="family" aria-label="Theme family">
 <option value="classic">Studio originals</option>
 <option value="abyss">Abyss · ocean blue</option>
 <option value="plum">Plum · aubergine</option>
@@ -83,7 +83,7 @@ document.querySelector('#appearance').onclick=()=>{
 <div id="options"><label id="portrait"><input type="checkbox" id="avatar" checked> Profile photo</label><label id="motion"><input type="checkbox" checked id="animate"> Motion</label></div>
 <button type="submit">Refresh preview</button>
 </form>
-<section><div class="row tag" id="layout"><span>Live preview</span><span>12 cards · 78 themes</span></div><div id="stage"><img id="preview" hidden alt="Generated GitHub card"></div><div role="status" id="status"></div><div id="help"></div>
+<section><div class="row tag" id="layout"><span>Live preview</span><span>12 cards · 79 themes</span></div><div id="stage"><img id="preview" hidden alt="Generated GitHub card"></div><div role="status" id="status"></div><div id="help"></div>
 <label for="code">README Markdown</label><textarea readonly rows="3" id="code"></textarea>
 <div class="row"><button id="copy">Copy Markdown</button><button class="light" id="save">Save SVG</button><a id="json" target="_blank" rel="noopener">JSON ↗</a></div>
 </section></div>
@@ -106,7 +106,7 @@ const el=id=>document.getElementById(id)
 const incoming=new URLSearchParams(location.search).get('u')
 if(incoming && /^[a-z0-9-]{1,39}$/i.test(incoming)) el('username').value=incoming
 el('mode').onclick=()=>{el('mode').href='/?u='+encodeURIComponent(el('username').value.trim())}
-let theme='phantom', timer, current
+let theme='jamun', timer, current
 const tell=s=>el('status').textContent=s
 function reset(){
   clearTimeout(timer)
