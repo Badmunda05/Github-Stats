@@ -23,3 +23,10 @@ h1,h2,h3,.hero h1,.classic .hero h1,.brand b{font-family:var(--sans);letter-spac
 .ep:nth-child(even){animation-delay:-3s}
 @keyframes flow{50%{background-position:100% 100%}}
 @media (prefers-reduced-motion:reduce){.ep{animation:none}}
+button.ep{border:0;cursor:pointer;font:inherit;text-align:left;min-width:0;align-items:flex-start}
+.ep b{font-size:15px;line-height:1.22}
+.ep code{margin-top:auto;max-width:100%}
+.ep:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.rail{scroll-margin-top:12px}
+#viewInfo{font-size:14px;color:var(--muted);margin-top:10px}
+@media(max-width:400px){.eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}.ep{padding:12px}}

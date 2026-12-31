@@ -31,6 +31,8 @@ export interface RestUser {
 }
 
 export interface RestRepo {
+  private?: boolean;
+  pushed_at?: string | null;
   name: string;
   fork: boolean;
   stargazers_count: number;
@@ -143,7 +145,7 @@ export async function fetchRepos(username: string): Promise<RestRepo[]> {
       `${GITHUB_API}/users/${encodeURIComponent(username)}/repos?per_page=100&page=${page}&type=owner&sort=updated`,
       { headers: headers() }
     );
-    if (!res.ok) break;
+    if (!res.ok) throw new Error(res.status === 403 || res.status === 429 ? "RATE_LIMITED" : "REPO_FETCH_FAILED");
     const data = (await res.json()) as RestRepo[];
     all.push(...data);
     if (data.length < 100) break;

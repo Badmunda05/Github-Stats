@@ -13,9 +13,9 @@
 
 ## Choose an editor
 
-Open **Advanced** at / for 11 SVG endpoints, 79 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=jamun. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Jamun and keep the username when switching.
+Open **Advanced** at / for 18 SVG endpoints, 79 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=jamun. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Jamun and keep the username when switching.
 
-The optional Code Quote tab loads an external image from code-quote.vercel.app when selected. It is excluded from the gallery and bulk copy. Random About portraits are opt-in. Text entered into cards appears in public URLs, so keep secrets out of the editor.
+Code Quote rotates through short developer notes served by this project. Random About portraits are opt-in. Text entered into cards appears in public URLs, so keep secrets out of the editor.
 
 The examples are saved snapshots of [@Badmunda05](https://github.com/Badmunda05). Each handle gets its own contour pattern. Pick a palette, switch off motion if you prefer, and copy the Markdown or save an SVG. The same endpoint also returns JSON.
 
@@ -104,13 +104,41 @@ JSON returns the profile summary, selected repository, public pins, calendar dat
 - To update the saved preview with the local server running, use `curl -fsS http://localhost:3000/api/card -o public/example.svg`.
 
 
+## Profile README
+
+Enter your username and tap a Console tile. Choose Markdown and copy the embed. Replace YOUR-HOST with your deployment in these examples.
+
+~~~md
+![Profile views](https://YOUR-HOST/api/views?username=Badmunda05)
+![Most used languages](https://YOUR-HOST/api/langstack?username=Badmunda05&limit=6)
+![Top repositories](https://YOUR-HOST/api/top-repos?username=Badmunda05&limit=5)
+![Streak](https://YOUR-HOST/api/streak?username=Badmunda05)
+~~~
+
+### Counting profile views
+
+The badge counts GET requests that reach this deployment for a username, starting when you embed it. GitHub image caching, bots, direct requests and reloads affect totals. It cannot recover historical traffic or identify unique visitors. The counter stores lowercase usernames and totals only. The editor uses `preview=1` to read without counting. HEAD requests also leave totals unchanged.
+
+- Local Node (22.13+ or 24) saves counts in `.stats-data/views.sqlite`. Set `STATS_DATA_DIR` to a writable persistent directory if needed. An ephemeral disk loses the data when replaced.
+- On Vercel set both `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in server environment variables and redeploy. Use an HTTPS REST endpoint with GET and INCR access. Never put the token in an embed. Shared Redis also works on Node. If storage is missing on Vercel or unreachable, the badge reads Unavailable.
+- For public deployments rate-limit the counter at your host to reduce artificial hits and storage usage.
+
+Top Repos ranks public non-forks by stars then forks. Recent Activity sorts by the last push. These cards and the star and fork badges sample up to 500 recently updated repositories per account. Top Languages uses the language breakdown of up to 100 repositories, subject to API limits. Studio's language card counts primary languages by repository.
+
 ## Advanced SVG routes
 
 | Card | Endpoint | Extra parameters |
 |------|----------|------------------|
 | Stats | `/api/stats` | `show_icons`, `compact`, `include_private`, `hide_avatar_ring`, `section_spacing`, `hide` |
 | Profile | `/api/profile` | none |
-| Languages | `/api/langstack` | `limit` (3-15), `include_forks`, `hide`, `hide_title` |
+| Profile views | `/api/views` | `preview=1` for read only |
+| Top repos | `/api/top-repos` | `limit` (1–10) |
+| Recent activity | `/api/activity` | `limit` (1–10) |
+| Followers | `/api/followers` | Public followers |
+| Total stars | `/api/stars` | Public originals |
+| Total forks | `/api/forks` | Public originals |
+| Code quote | `/api/quote` | Rotates daily in UTC |
+| Top languages | `/api/langstack` | `limit` (3-15), `include_forks`, `hide`, `hide_title` |
 | Pinned | `/api/pinned` | `hide_title` |
 | Contributions | `/api/contribution-act` | `year`, `include_private`, `hide_title` |
 | Streak | `/api/streak` | `include_private`, `hide_title` |

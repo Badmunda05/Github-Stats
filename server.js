@@ -10,6 +10,8 @@ for (const [file,mime] of Object.entries({
   assets.set('/'+file,[mime,readFileSync(new URL('./public/'+file,import.meta.url))])
 }
 const handlers = new Map()
+const {default:widget,widgets}=await import("./dist/api/[widget].js")
+for(const name of widgets) handlers.set("/api/"+name,widget)
 for (const name of ['about','banner','contribution-act','langstack','pinned','profile','repo','stats','streak','themes','trophies','typing']) {
   handlers.set('/api/'+name,(await import('./dist/api/'+name+'.js')).default)
 }

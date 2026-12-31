@@ -255,8 +255,8 @@ document.querySelector('#appearance').onclick=()=>{
 
   <section class="console">
     <div class="bar"><span></span><span></span><span></span><b>Console</b><em id="status">Checking…</em></div>
-    <div class="nums"><div><small>Card endpoints</small><strong>11</strong></div><div><small>Themes</small><strong>79</strong></div></div>
-    <div class="eps"><a class="ep" style="--g:#ff9500,#ff3b30" href="/api/stats?username=Badmunda05" target="_blank" rel="noopener"><i>📈</i><b>Stats</b><code>/api/stats</code></a><a class="ep" style="--g:#007aff,#5ac8fa" href="/api/profile?username=Badmunda05" target="_blank" rel="noopener"><i>👤</i><b>Profile</b><code>/api/profile</code></a><a class="ep" style="--g:#5856d6,#af52de" href="/api/langstack?username=Badmunda05" target="_blank" rel="noopener"><i>💻</i><b>Languages</b><code>/api/langstack</code></a><a class="ep" style="--g:#ff2d55,#ff9500" href="/api/pinned?username=Badmunda05" target="_blank" rel="noopener"><i>📌</i><b>Pinned</b><code>/api/pinned</code></a><a class="ep" style="--g:#34c759,#00c7be" href="/api/contribution-act?username=Badmunda05" target="_blank" rel="noopener"><i>🟩</i><b>Contributions</b><code>/api/contribution-act</code></a><a class="ep" style="--g:#ff3b30,#ffcc00" href="/api/streak?username=Badmunda05" target="_blank" rel="noopener"><i>🔥</i><b>Streak</b><code>/api/streak</code></a><a class="ep" style="--g:#ffb000,#ff7a00" href="/api/trophies?username=Badmunda05" target="_blank" rel="noopener"><i>🏆</i><b>Trophies</b><code>/api/trophies</code></a><a class="ep" style="--g:#00c7be,#007aff" href="/api/banner?username=Badmunda05" target="_blank" rel="noopener"><i>🖼️</i><b>Banner</b><code>/api/banner</code></a><a class="ep" style="--g:#af52de,#ff2d55" href="/api/about?username=Badmunda05" target="_blank" rel="noopener"><i>🪪</i><b>About</b><code>/api/about</code></a><a class="ep" style="--g:#32ade6,#5856d6" href="/api/repo?username=Badmunda05&amp;repo=Badmunda05/Github-Stats" target="_blank" rel="noopener"><i>📦</i><b>Repo</b><code>/api/repo</code></a><a class="ep" style="--g:#1c1c1e,#636366" href="/api/typing?username=Badmunda05&amp;text=Hello" target="_blank" rel="noopener"><i>⌨️</i><b>Typing</b><code>/api/typing</code></a><a class="ep" style="--g:#34c759,#007aff" href="/api/themes" target="_blank" rel="noopener"><i>🎨</i><b>Themes</b><code>/api/themes</code></a></div>
+    <div class="nums"><div><small>Card endpoints</small><strong id="cardCount">18</strong></div><div><small>Themes</small><strong id="themeCount">79</strong></div></div>
+    <div class="eps" id="endpoints"></div>
   </section>
 <script>
 fetch('/api/themes').then(r=>{if(!r.ok)throw 0;status_('API online','up')}).catch(()=>status_('API offline','down'))
@@ -299,6 +299,7 @@ function status_(t,c){const e=document.getElementById('status');e.textContent=t;
           <img id="preview" alt="Card preview" />
           <div class="loader" id="loader"></div>
         </div>
+        <p id="viewInfo" hidden>Counts badge requests, not unique people. Previews don’t count. GitHub caching can affect totals.</p>
         <div class="stagebar">
           <span class="meta" id="pathMeta"></span>
           <span style="display:flex;gap:8px">
@@ -329,6 +330,12 @@ function status_(t,c){const e=document.getElementById('status');e.textContent=t;
 const DATA = {"cats":{"Cute":["strawberry_milk","boba_tea","mochi","blueberry_soda","peach_soda","kiwi_pop","moon_milk","grape_jelly","cocoa_bunny","night_sakura","mint_choco","lemon_tart"],"New":["jamun","phantom","matcha","synthwave"],"Dark Dev":["dark","github_dark","tokyonight","dracula","nord","solarized","monokai"],"Futuristic":["cyberpunk","midnight","ocean_dark","neon_dreams","galaxy","aurora","starlight"],"Light":["light","github_light"],"Pastel":["sakura","rose_gold","lavender","cotton_candy","mint_fresh","peach_blossom","bubblegum","sunshine","ocean_breeze","cherry_blossom","pastel_rainbow"],"Neon":["neon_green","neon_pink","neon_orange","neon_blue","neon_purple","neon_red"],"Ultra Dark":["obsidian","black_ice","pitch_dark"],"Beautiful":["emerald","sapphire","ruby","amber_glow","velvet","golden_hour"],"Bright":["vivid_day","solar_flare","electric","lime_burst"],"Simple":["minimal_white","minimal_dark","paper","ink","mono_slate"],"Retro":["retro_terminal","amber_crt","vaporwave","outrun"],"Nature":["forest","desert","arctic","deep_sea","sunset"],"Colorful":["rainbow_dark","tropical","cosmic"]},"colors":{"dark":["#0d1117","#58a6ff","#ffffff"],"github_dark":["#161b22","#3fb950","#ffffff"],"tokyonight":["#1a1b27","#7aa2f7","#ffffff"],"dracula":["#282a36","#bd93f9","#ffffff"],"nord":["#2e3440","#88c0d0","#ffffff"],"solarized":["#002b36","#2aa198","#ffffff"],"monokai":["#272822","#fa5a94","#ffffff"],"cyberpunk":["#0d0221","#ff00ff","#ffffff"],"midnight":["#0a0e1a","#818cf8","#ffffff"],"ocean_dark":["#1b2b34","#6699cc","#ffffff"],"neon_dreams":["#080815","#00f5d4","#ffffff"],"galaxy":["#0b0019","#8b5cf6","#ffffff"],"aurora":["#0f1923","#99ff55","#ffffff"],"light":["#ffffff","#0969da","#24292f"],"github_light":["#f6f8fa","#0969da","#24292f"],"sakura":["#fff0f5","#eb3472","#6c0d33"],"rose_gold":["#fff8f8","#d65656","#5d252e"],"lavender":["#f8f4ff","#b45bc4","#521577"],"cotton_candy":["#fef9ff","#e92e8a","#6b0c36"],"mint_fresh":["#f0fff8","#3a8f87","#004038"],"peach_blossom":["#fffaf5","#c27400","#692500"],"bubblegum":["#fff5fe","#f02c97","#711037"],"sunshine":["#fffef0","#b08400","#643104"],"ocean_breeze":["#f0f8ff","#0c85e6","#0a367b"],"starlight":["#0d0d1a","#ffd700","#ffffff"],"cherry_blossom":["#1a0010","#ff6699","#ffffff"],"neon_green":["#010b01","#00ff41","#ffffff"],"neon_pink":["#0d0010","#ff0090","#ffffff"],"neon_orange":["#0d0500","#ff6600","#ffffff"],"neon_blue":["#00010d","#0066ff","#ffffff"],"neon_purple":["#07000f","#9900ff","#ffffff"],"neon_red":["#0d0000","#ff0033","#ffffff"],"obsidian":["#020202","#6e6e6e","#ffffff"],"black_ice":["#000000","#4f63c4","#ffffff"],"pitch_dark":["#000000","#696969","#ffffff"],"emerald":["#0a1f14","#059669","#ffffff"],"sapphire":["#030c1a","#3e6ae5","#ffffff"],"ruby":["#1a0308","#e11d48","#ffffff"],"amber_glow":["#1a0f00","#d97706","#ffffff"],"velvet":["#1a0a1a","#8a4fef","#ffffff"],"golden_hour":["#1a1000","#c35a0a","#ffffff"],"vivid_day":["#ffffff","#258cd1","#1a1a2e"],"solar_flare":["#fff7e0","#f24200","#5e2c00"],"electric":["#f0f8ff","#0080f0","#003366"],"lime_burst":["#f5ffe0","#699600","#334400"],"minimal_white":["#fafafa","#555555","#111111"],"minimal_dark":["#1a1a1a","#888888","#ffffff"],"paper":["#f5f0e8","#8b7355","#2c2416"],"ink":["#f8f8f2","#000000","#000000"],"mono_slate":["#1e2030","#787f9e","#ffffff"],"retro_terminal":["#0a0e00","#22aa00","#ffffff"],"amber_crt":["#110a00","#cc7700","#ffffff"],"vaporwave":["#1a0533","#ff71ce","#ffffff"],"outrun":["#05051a","#ff2079","#ffffff"],"forest":["#0a1a0a","#3d8a3d","#ffffff"],"desert":["#1a1205","#b8860b","#ffffff"],"arctic":["#e8f4f8","#3285b7","#193948"],"deep_sea":["#000d1a","#0077cc","#ffffff"],"sunset":["#1a0505","#cc4400","#ffffff"],"rainbow_dark":["#0a0010","#cc33ff","#ffffff"],"pastel_rainbow":["#fff9ff","#c34ae1","#472477"],"tropical":["#003322","#00cc66","#ffffff"],"cosmic":["#050010","#9317ff","#ffffff"],"matcha":["#f4f7ee","#7a9a2e","#2f3d1c"],"synthwave":["#1b0a2e","#ff2e97","#ffffff"],"phantom":["#070c09","#a3ff12","#ffffff"],"jamun":["#180d29","#d39bff","#fcf7ff"],"strawberry_milk":["#fff0f4","#c02f68","#8f1d4a"],"boba_tea":["#f7eadb","#8a5530","#4e2e1c"],"mochi":["#f6fbef","#3d7d4a","#28522f"],"blueberry_soda":["#171a3d","#8fa6ff","#c7d2ff"],"peach_soda":["#fff1e8","#bd4a22","#8a3215"],"kiwi_pop":["#18261a","#a9df4b","#cbf27a"],"moon_milk":["#1d1b33","#ffd978","#fff0c2"],"grape_jelly":["#2a1141","#d989ff","#f0c8ff"],"cocoa_bunny":["#2b1d1b","#ffab8e","#ffd9c7"],"night_sakura":["#24111f","#ff8cba","#ffc2da"],"mint_choco":["#14241f","#6fe3b0","#b9f5d8"],"lemon_tart":["#fffbe3","#8a6a00","#5c4700"]}};
 const BASE = location.origin;
 const ICON = {
+  views:'<path d="M2 12Q12 -4 22 12Q12 28 2 12"/><circle cx="12" cy="12" r="3"/>',
+  top:'<path d="M3 21v-9h6v9m0 0V4h6v17m0 0V9h6v12Z"/>',
+  activity:'<path d="M1 12h6l3-9 5 18 3-9h5"/>',
+  followers:'<circle cx="10" cy="7" r="4"/><path d="M2 21a8 8 0 0 1 16 0M20 5v8m-4-4h8"/>',
+  stars:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',
+  forks:'<path d="M6 5v6l6 3 6-3V5m-6 9v6"/><circle cx="6" cy="4" r="2"/><circle cx="18" cy="4" r="2"/>',
   stats: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
   profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   langstack: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
@@ -353,8 +360,6 @@ const REPO_HIDE_HEADER = ["avatar", "stars", "forks", "badges", "license", "lang
 const REPO_HIDE_TILES = ["watchers", "issues", "prs", "commits", "contributors", "releases", "branches", "size", "created", "updated"];
 const REPO_HIDE_SECTIONS = ["description", "topics", "stats", "languages", "commit", "release", "footer"];
 const TYPING_FONTS = ["JetBrains Mono", "Geist Mono", "Fira Code", "Space Mono", "Red Hat Mono", "Victor Mono", "Source Code Pro", "IBM Plex Mono", "Roboto Mono", "Ubuntu Mono", "Inconsolata", "Courier Prime", "Press Start 2P", "Space Grotesk", "Syne", "Unbounded", "Sora", "Outfit", "Bricolage Grotesque", "Lexend", "Fredoka", "Chakra Petch", "Oxanium", "Michroma", "Silkscreen", "Pixelify Sans", "Rubik Glitch", "Monoton", "Rubik Mono One", "Climate Crisis", "Special Elite", "Gloock", "Instrument Serif", "Fraunces", "Caveat", "Kalam", "Gochi Hand", "Shadows Into Light"];
-const QUOTE_THEMES = ["dark", "light", "github", "dracula", "nord", "monokai", "solarized", "gruvbox", "onedark", "tokyonight", "catppuccin", "synthwave", "ayu", "rosepine"];
-
 const CARDS = {
   stats: {
     label: "Stats", path: "stats", wide: true,
@@ -369,7 +374,7 @@ const CARDS = {
   },
   profile: { label: "Profile", path: "profile", options: [] },
   langstack: {
-    label: "Languages", path: "langstack",
+    label: "Top Languages", path: "langstack",
     options: [
       { k: "hide_title", t: "bool", def: false, label: "Hide title" },
       { k: "include_forks", t: "bool", def: false, label: "Include forked repos" },
@@ -443,14 +448,41 @@ const CARDS = {
       { k: "bg", t: "text", label: "Background (hex, optional)", placeholder: "0d1117" }
     ]
   },
-  quote: {
-    label: "Code Quote ↗", skipAll: true, path: "quote.svg", external: "https://code-quote.vercel.app/api/quote.svg", noUser: true, noTheme: true,
-    options: [{ k: "theme", t: "select", def: "dark", label: "Theme", choices: QUOTE_THEMES.map((t) => [t, t]) }]
-  }
+  views: {label:"Profile Views", path: "views", badge:true, options:[]},
+  top: {label:"Top Repos", path: "top-repos", options:[{k:"limit",t:"range",label:"Repositories by stars",min:1,max:10,def:5}]},
+  activity: {label:"Recent Activity", path: "activity", options:[{k:"limit",t:"range",label:"Latest pushes",min:1,max:10,def:5}]},
+  followers: {label:"Followers", path: "followers", badge:true, options:[]},
+  stars: {label:"Total Stars", path: "stars", badge:true, options:[]},
+  forks: {label:"Total Forks", path: "forks", badge:true, options:[]},
+  quote: {label:"Code Quote", path: "quote", options:[]}
 };
 
-const FEATURED = ["profile", "langstack", "pinned", "contrib"];
-const ORDER = ["stats", "profile", "langstack", "pinned", "contrib", "streak", "trophies", "banner", "repo", "about", "typing", "quote"];
+const FEATURED = ["profile","views","langstack","top","streak","activity"];
+const ORDER = ["stats","profile","views","langstack","top","streak","activity","contrib","followers","stars","forks","pinned","trophies","banner","about","repo","typing","quote"];
+const symbols = ["📈","👤","👁️","💻","🏅","🔥","⚡","🟩","👥","⭐","🍴","📌","🏆","🖼️","🪪","📦","⌨️","💬"];
+function consoleCards() {
+  const colors=["#ff9500,#ff3b30","#007aff,#5ac8fa","#32ade6,#5856d6","#5856d6,#af52de","#af52de,#ff2d55","#ff3b30,#ff9500","#00c7be,#007aff","#34c759,#00a798"];
+  const box=$("#endpoints");
+  box.replaceChildren();
+  $("#cardCount").textContent=ORDER.length;
+  $("#themeCount").textContent=Object.keys(DATA.colors).length;
+  ORDER.forEach((k,i)=>{
+    const c=CARDS[k];
+    const b=el("button",{type:"button",class:"ep",style:"--g:"+colors[i%colors.length]},
+      `<i aria-hidden="true">${symbols[i]}</i><b>${c.label}</b><code>/api/${c.path}</code>`);
+    b.onclick=()=>{
+      const input=$("#username").value.trim().replace(/^@/,"");
+      if(input!==state.username) {
+        $("#userForm").requestSubmit();
+        if(input!==state.username)return;
+      }
+      selectCard(k);
+      $(".rail").scrollIntoView({block:"start"});
+    };
+    box.append(b);
+  });
+  box.append(el("a",{class:"ep",style:"--g:#34c759,#007aff",href:"/api/themes",target:"_blank",rel:"noopener"},"<i>🎨</i><b>Themes</b><code>/api/themes</code>"));
+}
 
 const state = {
   card: "profile",
@@ -492,6 +524,7 @@ function cardVals(card) {
 function buildUrl(card, { absolute = true, preview = false, plain = false } = {}) {
   const c = CARDS[card];
   const p = new URLSearchParams();
+  if (card==="views" && !absolute) p.set("preview","1");
   if (!c.noUser) p.set("username", state.username || "Badmunda05");
   if (!c.noTheme) {
     p.set("theme", state.theme);
@@ -530,7 +563,7 @@ function snippet(card, kind) {
     const a = CARDS[card].label;
     return kind === "html" ? `<img src="${url}" alt="${a}" />` : `![${a}](${mdSafe(url)})`;
   }
-  if (kind === "html") return `<a href="https://github.com/${user}">\n  <img src="${url}" alt="${alt}" width="100%" />\n</a>`;
+  if (kind === "html") return `<a href="https://github.com/${user}">\n  <img src="${url}" alt="${alt}" ${CARDS[card].badge ? '' : 'width="100%"'} />\n</a>`;
   return `[![${alt}](${mdSafe(url)})](https://github.com/${user})`;
 }
 
@@ -718,7 +751,8 @@ function updateCode() {
   $("#quickTheme").parentElement.hidden = !!cc.noTheme;
   $("#quickTheme").value = state.theme;
   $("#themePanel").hidden = !!cc.noTheme;
-  $("#stylePanel").hidden = !!cc.noTheme;
+  $("#stylePanel").hidden = !!cc.noTheme || !!cc.badge;
+  $("#viewInfo").hidden = state.card !== "views";
 }
 
 let previewToken = 0;
@@ -803,6 +837,7 @@ async function updateGallery() {
 }
 
 function init() {
+  consoleCards();
   const quick = $("#quickTheme");
   for (const [category, themes] of Object.entries(DATA.cats)) {
     const group = document.createElement("optgroup");

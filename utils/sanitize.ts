@@ -1,7 +1,7 @@
-const USERNAME_REGEX = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,37}$/;
+const USERNAME_REGEX = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
 
 export function sanitizeUsername(raw: string): string {
-  const trimmed = raw.trim().slice(0, 39);
+  const trimmed = raw.trim();
   if (!USERNAME_REGEX.test(trimmed)) throw new Error("INVALID_USERNAME");
   return trimmed;
 }
