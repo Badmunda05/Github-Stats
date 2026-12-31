@@ -1,0 +1,59 @@
+:root {
+  color-scheme:dark;
+  --bg:#060a08;--bg2:#090f0b;--panel:#0e1511;--panel-strong:#19251d;
+  --line:#25362a;--text:#f1f7ef;--muted:#a4b5aa;--a:#a3ff12;--b:#64ee91;
+  --radius:14px;--mono:ui-monospace,Consolas,monospace;--sans:Arial,sans-serif;
+}
+body,body.classic {background:var(--bg);color:var(--text);font-family:var(--sans)}
+a {color:inherit}
+body:not(.classic) :is(button,input,select){font-family:inherit}
+body:not(.classic) :is(input,select,button:not(.btn,.copy,.tab,.sw,.chip)){color:inherit}
+button{cursor:pointer}
+header.top,.classic header {border-bottom:1px solid var(--line);padding:16px 0}
+.switcher,.kicker {font:700 12px var(--mono);color:var(--a);letter-spacing:.12em}
+.switcher {margin-left:auto;text-decoration:none;letter-spacing:.02em;padding:10px}
+.switcher:hover{text-decoration:underline}
+.hero,.classic .hero {position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:48px 2% 44px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#82fa7110 1px,transparent 1px),linear-gradient(90deg,#82fa7110 1px,transparent 1px),radial-gradient(ellipse at 78% 60%,#26421b88,transparent 50%);background-size:38px 38px,38px 38px,auto;mask-image:linear-gradient(90deg,transparent,#000 65%)}
+.hero .hood {position:absolute;z-index:-1;right:3%;top:50%;width:min(39%,405px);transform:translateY(-50%);filter:none;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000 49%,transparent 72%)}
+.kicker:before{content:'>_';background:var(--a);color:#040901;margin-right:10px;padding:2px 4px}
+.hero h1,.classic .hero h1{margin:20px 0 0;font:800 clamp(42px,6vw,80px)/1 var(--sans);letter-spacing:-.068em}
+.hero h1 em {font:inherit;letter-spacing:inherit;color:var(--a)}
+.hero p{margin:14px 0 0;color:var(--muted);font-size:16px;max-width:60%}
+.userbar{margin:24px 0 0;border-radius:12px;max-width:min(58%,500px);background:#0b130e}
+.userbar span{color:var(--a)}
+.btn,.tab[aria-pressed=true],.copy,.classic button:not(.swatch,.light){color:#091205;background:var(--a);border-radius:8px;box-shadow:none}
+.tab,.gh,.chip{border-radius:8px}
+.tab:not([aria-pressed=true]),.chip:not([aria-pressed=true]){color:#c1cdc4}
+.tabs,.cats{scrollbar-width:thin;scrollbar-color:#40533f transparent}
+.tabs::-webkit-scrollbar,.cats::-webkit-scrollbar{display:block;height:5px}
+.tabs::-webkit-scrollbar-thumb,.cats::-webkit-scrollbar-thumb{background:#40533f}
+.panel h3,.stagebar,#layout,#palette{color:var(--a);font-family:var(--mono)}
+.classic :is(input,select,textarea,.light){background:var(--panel);border-color:var(--line);color:var(--text)}
+.classic #stage,.stagebox {background:radial-gradient(#324137 .8px,transparent 1px) 0 0/14px 14px,#080f0a;border:1px solid var(--line)}
+.classic #help,.classic #status{color:var(--muted)}
+.classic .swatch{border-color:var(--bg)}
+.classic .swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--a)}
+.classic input{accent-color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+@media(max-width:700px){
+  .brand small,.gh span{display:none}
+  .brand b{font-size:15px}.brand{gap:7px}.switcher{padding:6px 0}
+  .hero,.classic .hero{padding:28px 0 20px;margin-bottom:10px}
+  .hero .hood{right:-5%;top:72px;width:44%}
+  .hero h1,.classic .hero h1{font-size:clamp(33px,8vw,46px);margin-top:12px;width:64%}
+  .hero h1 em{display:block}
+  .hero p{font-size:14px;max-width:95%;margin-top:20px}
+  .userbar{max-width:100%;margin-top:16px;gap:4px}
+  .kicker{font-size:10px}
+  .btn{padding:11px 13px}
+  .classic #colors{gap:9px 4px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:701px){
+ .hero .hood{width:min(37%,348px);right:6%;top:53%}
+ .classic .hero{padding-block:65px}
+ .classic .hero .hood{width:min(35%,300px)}
+}
+@media(max-width:700px){.hero .hood{max-width:148px;right:0}.hero p{margin-top:26px}}
+@media(min-width:961px){.tabs{flex-wrap:wrap}.tab{padding:9px 12px}}

@@ -1,0 +1,9 @@
+# Source notices
+
+The Advanced card handlers, themes, supporting TypeScript and Advanced editor are adapted from the supplied GitHub Stats V3 archive. Its original notice follows.
+
+Originally created by [Itz-Anya](https://github.com/Itz-Anya/Github-Stats) (GPL-3.0, see [LICENSE](LICENSE)).
+
+Modifications in this copy: added `synthwave` and `matcha` themes. Original copyright and license are retained; this derivative is distributed under the same GPL-3.0 terms.
+
+On 2026-12-31 we integrated these files with Studio, replaced the artwork, added Phantom, revised the theme picker, shared public token configuration, added Node support and updated routing. Adapted files remain under [GPL-3.0](LICENSE). Studio and /api/card predate this integration.

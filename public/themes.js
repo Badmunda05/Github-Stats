@@ -1,4 +1,5 @@
 export const themes = {
+  phantom: ['#070c09','#f6fff7','#a1baab','#a3ff12','#37fda0'],
   tide: ['#091e24','#e6fff6','#a4c3c6','#58f1bd','#77adff'],
   ember: ['#28191c','#fff3da','#d7bbae','#ffaf56','#ff6379'],
   iris: ['#191735','#f6f4ff','#b3afd4','#c8a0ff','#62dcec'],

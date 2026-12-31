@@ -3,6 +3,6 @@ services:
     name: pbx-github-stats
     runtime: node
     plan: free
-    buildCommand: node --version
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: node server.js
     healthCheckPath: /

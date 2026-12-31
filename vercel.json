@@ -5,6 +5,9 @@
   "functions": {
     "api/card.js": {
       "maxDuration": 60
+    },
+    "api/*.ts": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -20,6 +23,20 @@
           "value": "no-referrer"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/contrib",
+      "destination": "/api/contribution-act"
+    },
+    {
+      "source": "/api/contrib-act",
+      "destination": "/api/contribution-act"
+    },
+    {
+      "source": "/api/contributions",
+      "destination": "/api/contribution-act"
     }
   ]
 }

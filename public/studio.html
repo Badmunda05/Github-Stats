@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Stats · Pbx Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142d2e;font:16px Arial,sans-serif}
+main{max-width:1150px;margin:auto;padding:0 4% 48px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:22px 0;border-bottom:1px solid #cad1c9}footer{margin-top:44px;border-top:1px solid #cad1c9;border-bottom:none}
+a{color:inherit;text-underline-offset:4px}b{letter-spacing:-.6px;font-size:20px}b i{background:#154540;color:#bffabc;padding:7px 9px;border-radius:9px;margin-right:6px}
+h1{font-size:clamp(40px,6vw,74px);letter-spacing:-.065em;margin:48px 0 12px;line-height:1.03}h1 em{font-family:Georgia,serif;font-weight:400;color:#177861}
+p{color:#506464;line-height:1.5;margin:0 0 32px}.studio{display:grid;grid-template-columns:265px 1fr;gap:5%;align-items:start}
+label,legend,.tag{font:600 12px monospace;letter-spacing:1.2px;text-transform:uppercase}
+input,select,button,textarea{font:inherit;color:inherit;border:1px solid #c4cdc3;border-radius:10px;background:#fffef9;padding:12px;width:100%}
+input,select{margin:7px 0 18px}input[type=checkbox]{width:auto;margin:0;accent-color:#16614f}
+button,select{cursor:pointer}button{background:#154540;color:white;font-weight:600;border:0}button:hover{background:#256858}button:disabled{opacity:.55}
+fieldset{margin:0 0 22px;border:0;padding:0}legend{margin-bottom:10px}.swatch{width:34px;height:34px;border:2px solid #f5f4ed;border-radius:50%;box-shadow:0 0 0 1px #c4cdc3}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px #15705e}section{min-width:0}
+#stage{padding:5%;background:radial-gradient(#c4cfc5 .8px, transparent .9px) 0 0/12px 12px,#e7ece3;border-radius:18px;min-height:160px;display:grid;align-items:center}
+img{width:100%;filter:drop-shadow(0 12px 12px #13333322)}#status{font-size:14px;margin:15px 0 24px;color:#376454}
+textarea{font:14px/1.5 monospace;resize:vertical;margin:8px 0 10px}.row button:not(.swatch){width:auto;flex:1}.light{color:#164941;background:#dce8da}.light:hover{background:#c8e2cf}
+@media(max-width:740px){.studio{display:flex;flex-direction:column;gap:20px}.studio>*{width:100%}h1{margin-top:26px}p{margin-bottom:20px}.row{gap:8px}.swatch{width:36px;height:36px}footer{margin-top:20px}}
+
+#colors{display:grid;grid-template-columns:repeat(6,1fr);gap:11px 8px}
+#family{margin:10px 0 13px}
+#settings button[type=submit]{margin-top:16px}#options{display:flex;gap:15px;flex-wrap:wrap}
+#options label{cursor:pointer;text-transform:none;font:15px Arial;letter-spacing:0}
+#stage{min-height:220px}#stage:has(img[hidden])::before{content:'≋';text-align:center;font:64px Georgia;color:#74978a}
+#help{font:14px/1.5 Arial;margin:12px 0 20px;color:#425d58;min-height:21px}
+#status{margin-bottom:0}#status:empty{display:none}
+#palette{color:#14725f}#layout{margin-bottom:12px;color:#42615f}
+button:focus-visible,a:focus-visible{outline:3px solid #337a72;outline-offset:4px}
+@media(max-width:740px){#colors{grid-template-columns:repeat(6,1fr)}#stage{min-height:120px}#settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}#settings>*{grid-column:1/-1;min-width:0}#settings .short{grid-column:span 1}#settings input,#settings select{margin-bottom:0}fieldset{margin-bottom:4px}#settings button[type=submit]{margin:0}#settings label{font-size:11px}#options label{font-size:14px}}
+</style><link rel="stylesheet" href="/terminal.css"><link rel="icon" href="/phantom.svg"></head><body class="classic"><main>
+<header><b>GitHub Stats</b><a class="switcher" id="mode" href="/">Advanced ↗</a></header>
+<section class="hero">
+    <img class="hood" src="/phantom.svg" alt="">
+    <div class="kicker">README / STUDIO</div>
+    <h1>Profile <em>studio_</em></h1>
+    <p>Pick a palette and export a live card as Markdown, SVG or JSON.</p>
+</section>
+<div class="studio">
+<form id="settings">
+<div class="short"><label for="username">GitHub username</label><input id="username" value="Badmunda05" required maxlength="39" spellcheck="false" autocomplete="off"></div>
+<div class="short"><label for="kind">Card</label><select id="kind"><option value="profile">Profile</option><option value="stats">Overview</option><option value="projects">Top projects</option><option value="activity">Latest pushes</option><option value="languages">Languages</option><option value="repo">Repository</option><option value="banner">Banner</option>
+<option value="streak">Streak</option>
+<option value="contributions">Contributions</option>
+<option value="pinned">Pinned repos</option>
+<option value="trophies">Trophies</option>
+<option value="typing">Typing</option></select></div>
+<div id="words" hidden><label for="message">Typing text</label><input id="message" maxlength="52" placeholder="Hello, I’m @Badmunda05"></div>
+<div hidden id="project"><label for="repo">Repository name</label><input id="repo" value="Github-Stats" maxlength="100"></div>
+<fieldset><legend>Palette · <span id="palette">phantom</span></legend><select id="family" aria-label="Theme family">
+<option value="classic">Studio originals</option>
+<option value="abyss">Abyss · ocean blue</option>
+<option value="plum">Plum · aubergine</option>
+<option value="pine">Pine · forest green</option>
+<option value="basalt">Basalt · charcoal</option>
+<option value="linen">Linen · warm white</option>
+<option value="fog">Fog · cool white</option>
+</select><div id="colors"  class="row"></div></fieldset>
+<div id="options"><label id="portrait"><input type="checkbox" id="avatar" checked> Profile photo</label><label id="motion"><input type="checkbox" checked id="animate"> Motion</label></div>
+<button type="submit">Refresh preview</button>
+</form>
+<section><div class="row tag" id="layout"><span>Live preview</span><span>12 cards · 78 themes</span></div><div id="stage"><img id="preview" hidden alt="Generated GitHub card"></div><div role="status" id="status"></div><div id="help"></div>
+<label for="code">README Markdown</label><textarea readonly rows="3" id="code"></textarea>
+<div class="row"><button id="copy">Copy Markdown</button><button class="light" id="save">Save SVG</button><a id="json" target="_blank" rel="noopener">JSON ↗</a></div>
+</section></div>
+
+</main>
+<script type="module">
+import {themes} from '/themes.js'
+const hints={
+  streak:'The current run can end yesterday. Longest run is measured within the calendar shown.',
+  pinned:'Only public repositories pinned by the profile owner appear here.',
+  contributions:'Daily contributions in the public GitHub calendar. Brighter cells show more activity.',
+  trophies:'Pbx Studio milestones based on public counts. These are independent of GitHub achievements.',
+  typing:'Use up to 52 characters. Text is visible in the image URL. Keep it public.',
+  languages:'Counts original repositories by primary language.',
+  activity:'Latest push dates for original repositories.',
+  projects:'Original repositories ranked by stars.',
+  repo:'Use the owner’s handle and the repository name separately.'
+}
+const el=id=>document.getElementById(id)
+const incoming=new URLSearchParams(location.search).get('u')
+if(incoming && /^[a-z0-9-]{1,39}$/i.test(incoming)) el('username').value=incoming
+el('mode').onclick=()=>{el('mode').href='/?u='+encodeURIComponent(el('username').value.trim())}
+let theme='phantom', timer, current
+const tell=s=>el('status').textContent=s
+function reset(){
+  clearTimeout(timer)
+  current?.abort()
+  el('project').hidden=el('kind').value!=='repo'
+  const kind=el('kind').value
+  el('motion').hidden=!['profile','banner','stats','repo','typing'].includes(kind)
+  el('portrait').hidden=kind!=='profile'
+  el('words').hidden=kind!=='typing'
+  el('message').placeholder='Hello, I’m @'+el('username').value.trim()
+  el('help').textContent=hints[kind]||'Stars and forks count original public repositories.'
+  el('copy').disabled=el('save').disabled=true
+  el('json').removeAttribute('href')
+  el('code').value=''
+  el('preview').hidden=true
+  tell('Loading public data…')
+}
+async function render(){
+  reset()
+  const username=el('username').value.trim(), type=el('kind').value
+  const q=new URLSearchParams({username,type,theme})
+  if(type==='repo')q.set('repo',el('repo').value.trim())
+  if(type==='typing' && el('message').value.trim())q.set('text',el('message').value.trim())
+  if(type==='profile' && !el('avatar').checked)q.set('avatar','false')
+  if(!el('animate').checked)q.set('animate','false')
+  const url=location.origin+'/api/card?'+q
+  const request=current=new AbortController()
+  try{
+    const response=await fetch(url,{signal:request.signal})
+    if(!response.ok)throw Error((await response.json()).error)
+    const blob=await response.blob()
+    if(request.signal.aborted)return
+    const image=el('preview')
+    URL.revokeObjectURL(image.src)
+    image.src=URL.createObjectURL(blob)
+    image.hidden=false
+    el('code').value='![GitHub '+type+' for '+username+']('+url.replaceAll('(','%28').replaceAll(')','%29')+')'
+    el('json').href=url+'&format=json'
+    el('copy').disabled=el('save').disabled=false
+    tell('Ready · @'+username+' / '+type)
+  }catch(err){if(!request.signal.aborted)tell(err.message)}
+}
+function swatches(){
+  const family=el('family').value
+  el('colors').replaceChildren()
+  const entries=Object.entries(themes).filter(([key])=>family==='classic'?!key.includes('-'):key.startsWith(family+'-'))
+  theme=entries[0][0]
+  el('palette').textContent=theme
+  for(const [key,[base,,,accent,second]] of entries){
+    const b=document.createElement('button')
+    b.type='button'; b.className='swatch'; b.title=key
+    b.setAttribute('aria-label',key); b.setAttribute('aria-pressed',key===theme)
+    b.style.background='linear-gradient(135deg,'+base+' 48%,'+accent+' 48% 76%,'+second+' 76%)'
+    b.onclick=()=>{
+      document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',x===b))
+      el('palette').textContent=theme=key; render()
+    }
+    el('colors').append(b)
+  }
+}
+swatches()
+el('settings').oninput=e=>{
+  if(e.target.id==='family')swatches()
+  reset()
+  timer=setTimeout(render,e.target.tagName==='SELECT'||e.target.type==='checkbox'?10:520)
+}
+el('settings').onsubmit=e=>{e.preventDefault();render()}
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('code').value);tell('Markdown copied.')}
+  catch{el('code').select();tell('Copy the selected Markdown.')}
+}
+el('save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=el('preview').src;a.download='github-'+el('kind').value+'.svg';a.click()
+}
+render()
+</script></body></html>

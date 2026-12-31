@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022"],
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "rootDir": ".", "outDir": "dist"
+  },
+  "include": ["api/**/*", "lib/**/*", "themes/**/*", "utils/**/*"],
+  "exclude": ["node_modules"]
+}

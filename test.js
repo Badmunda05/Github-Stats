@@ -116,8 +116,8 @@ test('avatar accepts only numeric IDs and rejects active content',async()=>{
     assert.doesNotMatch(draw(data,options('/?avatar=false')),/class="halo"/)
   }finally{global.fetch=real}
 })
-test('77 palettes across 12 card types',async()=>{
-  assert.equal(Object.keys(themes).length,77)
+test('78 palettes across 12 card types',async()=>{
+  assert.equal(Object.keys(themes).length,78)
   const base=await collect(options('/'))
   const data={...base,...calendar(sample([0,2,1])),pinned:[{fullName:'me/project'}],message:'hello'}
   const types='profile stats languages projects activity repo banner typing trophies pinned contributions streak'.split(' ')
