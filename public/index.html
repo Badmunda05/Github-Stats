@@ -4,7 +4,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="dark light" />
+<script>
+try { const mode=localStorage.getItem("appearance"); if(["light","dark"].includes(mode)) document.documentElement.dataset.mode=mode } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap">
 <title>GitHub Stats · Advanced</title>
 <meta name="description" content="Create animated GitHub README cards: stats, profile, languages, pinned repos, contributions, streak, trophies, banner, about, typing text and code quotes. 60+ themes, live preview, one-click copy." />
 <meta property="og:type" content="website" />
@@ -208,28 +213,49 @@ footer a:hover { color: var(--a); }
   <header class="top">
     <a class="brand" href="/">
       <img src="/phantom.svg" alt="GitHub Stats logo" onerror="this.style.visibility='hidden'" />
-      <span><b>GitHub Stats</b><small>Animated README cards</small></span>
+      <span><b>GitHub Stats</b><small>README cards</small></span>
     </a>
-    <a class="switcher" id="mode" href="/studio.html">Studio ↗</a>
+    <a class="switcher" id="mode" href="/studio.html">Studio</a>
     <a class="gh" href="https://github.com/Badmunda05/Github-Stats" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       <span>Star on GitHub</span>
     </a>
-  </header>
+  <button id="appearance" aria-label="Switch appearance" type="button">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button></header>
+<script>
+const root=document.documentElement
+const system=matchMedia('(prefers-color-scheme: light)')
+function paint(){
+ const light=(root.dataset.mode || (system.matches?'light':'dark'))==='light'
+ root.classList.toggle('mint',light)
+ document.querySelector('#appearance').setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode')
+}
+paint()
+system.addEventListener('change',paint)
+document.querySelector('#appearance').onclick=()=>{
+ root.dataset.mode=root.classList.contains('mint')?'dark':'light'
+ try {localStorage.setItem('appearance',root.dataset.mode)}catch{}
+ paint()
+}
+</script>
 
   <section class="hero">
-    <img class="hood" src="/phantom.svg" alt="">
-    <div class="kicker">README / ADVANCED</div>
-    <h1>Profile <em>terminal_</em></h1>
-    <p>Build a GitHub card. Tune the details. Copy the embed.</p>
+
+    <h1>GitHub stats, <em>your style.</em></h1>
+    <p>Turn a public profile into an animated card for your README.</p>
     <form class="userbar" id="userForm" autocomplete="off">
       <span>@</span>
       <input id="username" type="text" placeholder="your-github-username" spellcheck="false" autocapitalize="off" aria-label="GitHub username" maxlength="39" />
-      <button class="btn" type="submit">Generate</button>
+      <button class="btn" type="submit">Generate <span aria-hidden="true">→</span></button>
     </form>
   </section>
 
-  <nav class="tabs" id="tabs" aria-label="Card type"></nav>
+  <div class="rail">
+    <nav class="tabs" id="tabs" aria-label="Card type"></nav>
+    <button class="more" type="button" aria-label="Show more cards" onclick="const t=document.getElementById('tabs');t.scrollTo({left:t.scrollLeft+t.clientWidth>=t.scrollWidth-2?0:t.scrollLeft+t.clientWidth*0.8,behavior:'smooth'})">›</button>
+  </div>
 
   <main class="studio">
     <div>
@@ -238,7 +264,7 @@ footer a:hover { color: var(--a); }
         <div id="options"></div>
       </section>
       <section class="panel" id="themePanel">
-        <h3>Theme <span id="themeName"></span></h3>
+        <h3>Themes <span id="themeName"></span></h3>
         <div class="cats" id="cats"></div>
         <div class="swatches" id="swatches"></div>
       </section>
@@ -257,7 +283,7 @@ footer a:hover { color: var(--a); }
 
     <div class="stage">
       <div class="panel">
-        <h3>Live preview <span id="sizeMeta" style="letter-spacing:0;text-transform:none;font-family:var(--mono)"></span></h3>
+        <h3>Preview <label class="quick">Themes<select id="quickTheme" aria-label="Themes"></select></label><span id="sizeMeta" style="letter-spacing:0;text-transform:none;font-family:var(--mono)"></span></h3>
         <div class="stagebox">
           <img id="preview" alt="Card preview" />
           <div class="loader" id="loader"></div>
@@ -272,7 +298,7 @@ footer a:hover { color: var(--a); }
         <div class="out">
           <div class="outtabs" id="outTabs"></div>
           <div class="code"><pre id="code"></pre><button class="copy" id="copy" type="button">Copy</button></div>
-          <button class="allbtn" id="copyAll" type="button">Copy every card as one README block</button>
+          <button class="allbtn" id="copyAll" type="button">Copy README bundle</button>
         </div>
       </div>
     </div>
@@ -536,6 +562,8 @@ function renderTabs() {
     b.addEventListener("click", () => selectCard(k));
     nav.appendChild(b);
   }
+  const active=nav.querySelector('[aria-pressed=true]');
+  if(active) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth)/2;
 }
 
 function renderOptions() {
@@ -543,8 +571,9 @@ function renderOptions() {
   const box = $("#options");
   box.innerHTML = "";
   $("#cardName").textContent = c.label;
+  box.closest("section").hidden = !c.options.length;
   if (!c.options.length) {
-    box.appendChild(el("p", { class: "empty" }, "This card has no extra options. Choose a theme and style below."));
+
     return;
   }
   const v = cardVals(state.card);
@@ -675,6 +704,8 @@ function updateCode() {
   $("#openSvg").href = buildUrl(state.card, { absolute: false });
   const cc = CARDS[state.card];
   $("#pathMeta").textContent = cc.external ? new URL(cc.external).host + new URL(cc.external).pathname : `/api/${cc.path}`;
+  $("#quickTheme").parentElement.hidden = !!cc.noTheme;
+  $("#quickTheme").value = state.theme;
   $("#themePanel").hidden = !!cc.noTheme;
   $("#stylePanel").hidden = !!cc.noTheme;
 }
@@ -761,6 +792,20 @@ async function updateGallery() {
 }
 
 function init() {
+  const quick = $("#quickTheme");
+  for (const [category, themes] of Object.entries(DATA.cats)) {
+    const group = document.createElement("optgroup");
+    group.label = category;
+    for (const key of themes) group.append(new Option(cleanName(key), key));
+    quick.append(group);
+  }
+  quick.append(new Option("Random", "random"));
+  quick.onchange = () => {
+    state.theme = quick.value;
+    state.cat = state.theme === "random" ? "Random" : "All";
+    renderThemes();
+    refresh();
+  };
   const q = new URLSearchParams(location.search);
   let saved;
   try { saved = localStorage.getItem("gh-user"); } catch {}

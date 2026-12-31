@@ -1,5 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+try { const mode=localStorage.getItem("appearance"); if(["light","dark"].includes(mode)) document.documentElement.dataset.mode=mode } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap">
 <title>GitHub Stats · Pbx Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142d2e;font:16px Arial,sans-serif}
@@ -30,12 +35,30 @@ textarea{font:14px/1.5 monospace;resize:vertical;margin:8px 0 10px}.row button:n
 button:focus-visible,a:focus-visible{outline:3px solid #337a72;outline-offset:4px}
 @media(max-width:740px){#colors{grid-template-columns:repeat(6,1fr)}#stage{min-height:120px}#settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}#settings>*{grid-column:1/-1;min-width:0}#settings .short{grid-column:span 1}#settings input,#settings select{margin-bottom:0}fieldset{margin-bottom:4px}#settings button[type=submit]{margin:0}#settings label{font-size:11px}#options label{font-size:14px}}
 </style><link rel="stylesheet" href="/terminal.css"><link rel="icon" href="/phantom.svg"></head><body class="classic"><main>
-<header><b>GitHub Stats</b><a class="switcher" id="mode" href="/">Advanced ↗</a></header>
+<header><a href="/" class="brand"><img src="/phantom.svg" alt=""><b>GitHub Stats</b></a><a class="switcher" id="mode" href="/">Advanced</a><button id="appearance" aria-label="Switch appearance" type="button">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button></header>
+<script>
+const root=document.documentElement
+const system=matchMedia('(prefers-color-scheme: light)')
+function paint(){
+ const light=(root.dataset.mode || (system.matches?'light':'dark'))==='light'
+ root.classList.toggle('mint',light)
+ document.querySelector('#appearance').setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode')
+}
+paint()
+system.addEventListener('change',paint)
+document.querySelector('#appearance').onclick=()=>{
+ root.dataset.mode=root.classList.contains('mint')?'dark':'light'
+ try {localStorage.setItem('appearance',root.dataset.mode)}catch{}
+ paint()
+}
+</script>
 <section class="hero">
-    <img class="hood" src="/phantom.svg" alt="">
-    <div class="kicker">README / STUDIO</div>
-    <h1>Profile <em>studio_</em></h1>
-    <p>Pick a palette and export a live card as Markdown, SVG or JSON.</p>
+
+    <h1>Card <em>studio.</em></h1>
+    <p>Pick a palette and export Markdown, SVG or JSON.</p>
 </section>
 <div class="studio">
 <form id="settings">
