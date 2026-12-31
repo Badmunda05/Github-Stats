@@ -16,9 +16,9 @@ test('each Advanced theme appears once and resolves',()=>{
 function response(){
   return {setHeader(){},status(code){this.code=code;return this},send(body){this.body=body},end(){}}
 }
-test('all 18 Advanced handlers handle preflight locally',async()=>{
+test('all 20 Advanced handlers handle preflight locally',async()=>{
   const names=[...editor.matchAll(/path: "([a-z-]+)"/g)].map(m=>m[1])
-  assert.equal(names.length,18)
+  assert.equal(names.length,20)
   for(const name of names){
     const res=response()
     const handler=widgets.includes(name)?widget:(await import('./dist/api/'+name+'.js')).default
@@ -81,4 +81,34 @@ test('public original repositories rank by stars or last push, with totals',asyn
   assert.match(await renderWidget('forks'),/>4</)
   assert.match(await renderWidget('followers'),/>30</)
   assert.match(await renderWidget('quote'),/DEV NOTE/)
+})
+
+test('contact badges have independent URLs and never embed contact details',async()=>{
+  const all=await renderWidget('contact')
+  for(const platform of ['telegram','gmail','youtube','twitter','facebook','instagram']){
+    assert.match(all,new RegExp(platform.toUpperCase()))
+    const one=await renderWidget('contact',{platform,gmail:'hello@example.com'})
+    assert.match(one,/width="152"/)
+    assert.doesNotMatch(one,/example.com/)
+  }
+  assert.match(await renderWidget('contact',{platform:'<script>'}),/Unknown contact/)
+})
+test('contributors restrict avatar hosts, handle missing photos and reject bad repos',async t=>{
+  const calls=[]
+  t.mock.method(globalThis,'fetch',async url=>{
+    calls.push(url)
+    if(url.startsWith('https://api.github.com/')) return Response.json([
+      {id:7,login:'Example',avatar_url:'https://invalid.example/avatar'},
+      {id:8,login:'Demo'}, {id:9,login:'Third'}])
+    if(url.includes('/7?'))return new Response('picture',{headers:{'content-type':'image/png'}})
+    return new Response(null,{status:404})
+  })
+  assert.match(await renderWidget('contributors',{repo:'../a/b'}),/Enter owner/)
+  assert.equal(calls.length,0)
+  const svg=await renderWidget('contributors',{repo:'a/b',limit:'2'})
+  assert.equal(calls[0],'https://api.github.com/repos/a/b/contributors?per_page=2')
+  assert.ok(calls.slice(1).every(url=>url.startsWith('https://avatars.githubusercontent.com/u/')))
+  assert.match(svg,/data:image\/png;base64,/)
+  assert.match(svg,/>D<\/text>/)
+  assert.doesNotMatch(svg,/Third/)
 })

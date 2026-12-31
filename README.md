@@ -13,7 +13,7 @@
 
 ## Choose an editor
 
-Open **Advanced** at / for 18 SVG endpoints, 79 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=jamun. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Jamun and keep the username when switching.
+Open **Advanced** at / for 20 SVG endpoints, 79 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=jamun. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Jamun and keep the username when switching.
 
 Code Quote rotates through short developer notes served by this project. Random About portraits are opt-in. Text entered into cards appears in public URLs, so keep secrets out of the editor.
 
@@ -125,12 +125,25 @@ The badge counts GET requests that reach this deployment for a username, startin
 
 Top Repos ranks public non-forks by stars then forks. Recent Activity sorts by the last push. These cards and the star and fork badges sample up to 500 recently updated repositories per account. Top Languages uses the language breakdown of up to 100 repositories, subject to API limits. Studio's language card counts primary languages by repository.
 
+### Contact and contributors
+
+Choose **Contact** in the Console. Enter a Telegram, YouTube, Twitter/X, Facebook or Instagram handle or profile URL, and an optional public email address. Only filled fields appear in copied Markdown and HTML. The image URL alone displays the badges without clickable destinations. Contact details stay in the editor until you publish the snippet.
+
+Choose **Contributors** and enter a public GitHub repository as owner/repo. A bare repo name uses the selected GitHub username. The image links to GitHub’s contributors page. Up to 12 avatars appear per row, with initials when an image cannot be loaded. GitHub rate limits and caching apply.
+
+~~~md
+[![Telegram](https://YOUR-HOST/api/contact?platform=telegram)](https://t.me/YOUR_HANDLE)
+[![Contributors](https://YOUR-HOST/api/contributors?repo=Badmunda05/Github-Stats&limit=12)](https://github.com/Badmunda05/Github-Stats/graphs/contributors)
+~~~
+
 ## Advanced SVG routes
 
 | Card | Endpoint | Extra parameters |
 |------|----------|------------------|
 | Stats | `/api/stats` | `show_icons`, `compact`, `include_private`, `hide_avatar_ring`, `section_spacing`, `hide` |
 | Profile | `/api/profile` | none |
+| Contact | `/api/contact` | `platform` accepts one or more comma-separated platform names |
+| Contributors | `/api/contributors` | `repo=owner/name`, `limit` (1–24) |
 | Profile views | `/api/views` | `preview=1` for read only |
 | Top repos | `/api/top-repos` | `limit` (1–10) |
 | Recent activity | `/api/activity` | `limit` (1–10) |

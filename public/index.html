@@ -255,7 +255,7 @@ document.querySelector('#appearance').onclick=()=>{
 
   <section class="console">
     <div class="bar"><span></span><span></span><span></span><b>Console</b><em id="status">Checking…</em></div>
-    <div class="nums"><div><small>Card endpoints</small><strong id="cardCount">18</strong></div><div><small>Themes</small><strong id="themeCount">79</strong></div></div>
+    <div class="nums"><div><small>Card endpoints</small><strong id="cardCount">20</strong></div><div><small>Themes</small><strong id="themeCount">79</strong></div></div>
     <div class="eps" id="endpoints"></div>
   </section>
 <script>
@@ -330,6 +330,8 @@ function status_(t,c){const e=document.getElementById('status');e.textContent=t;
 const DATA = {"cats":{"Cute":["strawberry_milk","boba_tea","mochi","blueberry_soda","peach_soda","kiwi_pop","moon_milk","grape_jelly","cocoa_bunny","night_sakura","mint_choco","lemon_tart"],"New":["jamun","phantom","matcha","synthwave"],"Dark Dev":["dark","github_dark","tokyonight","dracula","nord","solarized","monokai"],"Futuristic":["cyberpunk","midnight","ocean_dark","neon_dreams","galaxy","aurora","starlight"],"Light":["light","github_light"],"Pastel":["sakura","rose_gold","lavender","cotton_candy","mint_fresh","peach_blossom","bubblegum","sunshine","ocean_breeze","cherry_blossom","pastel_rainbow"],"Neon":["neon_green","neon_pink","neon_orange","neon_blue","neon_purple","neon_red"],"Ultra Dark":["obsidian","black_ice","pitch_dark"],"Beautiful":["emerald","sapphire","ruby","amber_glow","velvet","golden_hour"],"Bright":["vivid_day","solar_flare","electric","lime_burst"],"Simple":["minimal_white","minimal_dark","paper","ink","mono_slate"],"Retro":["retro_terminal","amber_crt","vaporwave","outrun"],"Nature":["forest","desert","arctic","deep_sea","sunset"],"Colorful":["rainbow_dark","tropical","cosmic"]},"colors":{"dark":["#0d1117","#58a6ff","#ffffff"],"github_dark":["#161b22","#3fb950","#ffffff"],"tokyonight":["#1a1b27","#7aa2f7","#ffffff"],"dracula":["#282a36","#bd93f9","#ffffff"],"nord":["#2e3440","#88c0d0","#ffffff"],"solarized":["#002b36","#2aa198","#ffffff"],"monokai":["#272822","#fa5a94","#ffffff"],"cyberpunk":["#0d0221","#ff00ff","#ffffff"],"midnight":["#0a0e1a","#818cf8","#ffffff"],"ocean_dark":["#1b2b34","#6699cc","#ffffff"],"neon_dreams":["#080815","#00f5d4","#ffffff"],"galaxy":["#0b0019","#8b5cf6","#ffffff"],"aurora":["#0f1923","#99ff55","#ffffff"],"light":["#ffffff","#0969da","#24292f"],"github_light":["#f6f8fa","#0969da","#24292f"],"sakura":["#fff0f5","#eb3472","#6c0d33"],"rose_gold":["#fff8f8","#d65656","#5d252e"],"lavender":["#f8f4ff","#b45bc4","#521577"],"cotton_candy":["#fef9ff","#e92e8a","#6b0c36"],"mint_fresh":["#f0fff8","#3a8f87","#004038"],"peach_blossom":["#fffaf5","#c27400","#692500"],"bubblegum":["#fff5fe","#f02c97","#711037"],"sunshine":["#fffef0","#b08400","#643104"],"ocean_breeze":["#f0f8ff","#0c85e6","#0a367b"],"starlight":["#0d0d1a","#ffd700","#ffffff"],"cherry_blossom":["#1a0010","#ff6699","#ffffff"],"neon_green":["#010b01","#00ff41","#ffffff"],"neon_pink":["#0d0010","#ff0090","#ffffff"],"neon_orange":["#0d0500","#ff6600","#ffffff"],"neon_blue":["#00010d","#0066ff","#ffffff"],"neon_purple":["#07000f","#9900ff","#ffffff"],"neon_red":["#0d0000","#ff0033","#ffffff"],"obsidian":["#020202","#6e6e6e","#ffffff"],"black_ice":["#000000","#4f63c4","#ffffff"],"pitch_dark":["#000000","#696969","#ffffff"],"emerald":["#0a1f14","#059669","#ffffff"],"sapphire":["#030c1a","#3e6ae5","#ffffff"],"ruby":["#1a0308","#e11d48","#ffffff"],"amber_glow":["#1a0f00","#d97706","#ffffff"],"velvet":["#1a0a1a","#8a4fef","#ffffff"],"golden_hour":["#1a1000","#c35a0a","#ffffff"],"vivid_day":["#ffffff","#258cd1","#1a1a2e"],"solar_flare":["#fff7e0","#f24200","#5e2c00"],"electric":["#f0f8ff","#0080f0","#003366"],"lime_burst":["#f5ffe0","#699600","#334400"],"minimal_white":["#fafafa","#555555","#111111"],"minimal_dark":["#1a1a1a","#888888","#ffffff"],"paper":["#f5f0e8","#8b7355","#2c2416"],"ink":["#f8f8f2","#000000","#000000"],"mono_slate":["#1e2030","#787f9e","#ffffff"],"retro_terminal":["#0a0e00","#22aa00","#ffffff"],"amber_crt":["#110a00","#cc7700","#ffffff"],"vaporwave":["#1a0533","#ff71ce","#ffffff"],"outrun":["#05051a","#ff2079","#ffffff"],"forest":["#0a1a0a","#3d8a3d","#ffffff"],"desert":["#1a1205","#b8860b","#ffffff"],"arctic":["#e8f4f8","#3285b7","#193948"],"deep_sea":["#000d1a","#0077cc","#ffffff"],"sunset":["#1a0505","#cc4400","#ffffff"],"rainbow_dark":["#0a0010","#cc33ff","#ffffff"],"pastel_rainbow":["#fff9ff","#c34ae1","#472477"],"tropical":["#003322","#00cc66","#ffffff"],"cosmic":["#050010","#9317ff","#ffffff"],"matcha":["#f4f7ee","#7a9a2e","#2f3d1c"],"synthwave":["#1b0a2e","#ff2e97","#ffffff"],"phantom":["#070c09","#a3ff12","#ffffff"],"jamun":["#180d29","#d39bff","#fcf7ff"],"strawberry_milk":["#fff0f4","#c02f68","#8f1d4a"],"boba_tea":["#f7eadb","#8a5530","#4e2e1c"],"mochi":["#f6fbef","#3d7d4a","#28522f"],"blueberry_soda":["#171a3d","#8fa6ff","#c7d2ff"],"peach_soda":["#fff1e8","#bd4a22","#8a3215"],"kiwi_pop":["#18261a","#a9df4b","#cbf27a"],"moon_milk":["#1d1b33","#ffd978","#fff0c2"],"grape_jelly":["#2a1141","#d989ff","#f0c8ff"],"cocoa_bunny":["#2b1d1b","#ffab8e","#ffd9c7"],"night_sakura":["#24111f","#ff8cba","#ffc2da"],"mint_choco":["#14241f","#6fe3b0","#b9f5d8"],"lemon_tart":["#fffbe3","#8a6a00","#5c4700"]}};
 const BASE = location.origin;
 const ICON = {
+  contact:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>',
+  contributors:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0m0-17a4 4 0 0 1 0 8m1 2q5 1 5 7"/>',
   views:'<path d="M2 12Q12 -4 22 12Q12 28 2 12"/><circle cx="12" cy="12" r="3"/>',
   top:'<path d="M3 21v-9h6v9m0 0V4h6v17m0 0V9h6v12Z"/>',
   activity:'<path d="M1 12h6l3-9 5 18 3-9h5"/>',
@@ -360,7 +362,65 @@ const REPO_HIDE_HEADER = ["avatar", "stars", "forks", "badges", "license", "lang
 const REPO_HIDE_TILES = ["watchers", "issues", "prs", "commits", "contributors", "releases", "branches", "size", "created", "updated"];
 const REPO_HIDE_SECTIONS = ["description", "topics", "stats", "languages", "commit", "release", "footer"];
 const TYPING_FONTS = ["JetBrains Mono", "Geist Mono", "Fira Code", "Space Mono", "Red Hat Mono", "Victor Mono", "Source Code Pro", "IBM Plex Mono", "Roboto Mono", "Ubuntu Mono", "Inconsolata", "Courier Prime", "Press Start 2P", "Space Grotesk", "Syne", "Unbounded", "Sora", "Outfit", "Bricolage Grotesque", "Lexend", "Fredoka", "Chakra Petch", "Oxanium", "Michroma", "Silkscreen", "Pixelify Sans", "Rubik Glitch", "Monoton", "Rubik Mono One", "Climate Crisis", "Special Elite", "Gloock", "Instrument Serif", "Fraunces", "Caveat", "Kalam", "Gochi Hand", "Shadows Into Light"];
+const networks = {
+  telegram:["Telegram","t.me","@username"],
+  gmail:["Gmail","","name@example.com"],
+  youtube:["YouTube","youtube.com","@channel"],
+  twitter:["Twitter","x.com","@username"],
+  facebook:["Facebook","facebook.com","Page name or profile URL"],
+  instagram:["Instagram","instagram.com","@username"]
+};
+
+function contacts() {
+  const values=cardVals("contact"), links=[], invalid=[];
+  for (const [key,[label,host]] of Object.entries(networks)) {
+    const raw=(values[key]||"").trim();
+    if(!raw) continue;
+    let href="";
+    if(!host) {
+      if(/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(raw)) href="mailto:"+raw;
+    } else {
+      let id=raw;
+      if(/^https?:\/\//i.test(raw)){
+        try {
+          const url=new URL(raw), domain=url.hostname.replace(/^www\./,"");
+          id=(domain===host || (key==="twitter" && domain==="twitter.com")) ? url.pathname.slice(1).replace(/\/$/,"") : "";
+        } catch { id=""; }
+      }
+      id=id.replace(/^@/,"");
+      if(key==="youtube" && /^(channel|c|user)\/[\w.-]+$/.test(id)) href="https://youtube.com/"+id;
+      else if(/^[a-z0-9_][\w.-]{0,99}$/i.test(id)) href="https://"+host+"/"+(key==="youtube"?"@":"")+id;
+    }
+    if(href) links.push({key,label,href});
+    else invalid.push(label);
+  }
+  return {links,invalid};
+}
+function contactCode(kind){
+  const {links,invalid}=contacts();
+  if(invalid.length || !links.length) return "";
+  const lines=links.map(({key,label,href})=>{
+    const src=BASE+"/api/contact?platform="+key;
+    if(kind==="url")return src;
+    if(kind==="html")return `<a href="${href}"><img src="${src}" alt="${label}" height="36"></a>`;
+    return `[![${label}](${src})](${href})`;
+  });
+  if(kind==="url")return lines.join("\n");
+  const rows=[];
+  for(let i=0;i<lines.length;i+=3)rows.push(lines.slice(i,i+3).join(" "));
+  return kind==="html"?"<h2>Contact</h2>\n"+rows.join("<br>\n"):"## Contact\n\n"+rows.join("  \n");
+}
+function repoSlug(){
+  const raw=(cardVals("contributors").repo||"").trim().replace(/^https:\/\/github\.com\//i,"").replace(/\/$/,"");
+  const slug=raw.includes("/")?raw:state.username+"/"+raw;
+  return /^[a-z0-9][a-z0-9-]{0,38}\/(?!\.+$)[\w.-]{1,100}$/i.test(slug)?slug:"";
+}
 const CARDS = {
+  contact:{label:"Contact",path: "contact",noTheme:true,noUser:true,options:Object.entries(networks).map(([k,[label,,placeholder]])=>({k,label,placeholder,t:"text"}))},
+  contributors:{label:"Contributors",path: "contributors",noTheme:true,noUser:true,options:[
+    {k:"repo",label:"Public repository",placeholder:"owner/repo or repository name",t:"text"},
+    {k:"limit",label:"Avatar limit",t:"range",min:1,max:24,def:12}
+  ]},
   stats: {
     label: "Stats", path: "stats", wide: true,
     options: [
@@ -458,8 +518,8 @@ const CARDS = {
 };
 
 const FEATURED = ["profile","views","langstack","top","streak","activity"];
-const ORDER = ["stats","profile","views","langstack","top","streak","activity","contrib","followers","stars","forks","pinned","trophies","banner","about","repo","typing","quote"];
-const symbols = ["📈","👤","👁️","💻","🏅","🔥","⚡","🟩","👥","⭐","🍴","📌","🏆","🖼️","🪪","📦","⌨️","💬"];
+const ORDER = ["stats","profile","views","langstack","top","streak","contact","contributors","activity","contrib","followers","stars","forks","pinned","trophies","banner","about","repo","typing","quote"];
+const symbols = ["📈","👤","👁️","💻","🏅","🔥","💌","👥","⚡","🟩","👥","⭐","🍴","📌","🏆","🖼️","🪪","📦","⌨️","💬"];
 function consoleCards() {
   const colors=["#ff9500,#ff3b30","#007aff,#5ac8fa","#32ade6,#5856d6","#5856d6,#af52de","#af52de,#ff2d55","#ff3b30,#ff9500","#00c7be,#007aff","#34c759,#00a798"];
   const box=$("#endpoints");
@@ -522,6 +582,15 @@ function cardVals(card) {
 }
 
 function buildUrl(card, { absolute = true, preview = false, plain = false } = {}) {
+  if(card==="contact"){
+    const selected=plain?[]:contacts().links.map(x=>x.key);
+    return (absolute?BASE:"")+"/api/contact"+(selected.length?"?platform="+selected.join(","):"");
+  }
+  if(card==="contributors"){
+    const repo=plain?"Badmunda05/Github-Stats":repoSlug();
+    if(!repo)return "";
+    return (absolute?BASE:"")+"/api/contributors?repo="+repo+"&limit="+(plain?12:cardVals(card).limit||12);
+  }
   const c = CARDS[card];
   const p = new URLSearchParams();
   if (card==="views" && !absolute) p.set("preview","1");
@@ -555,7 +624,15 @@ function buildUrl(card, { absolute = true, preview = false, plain = false } = {}
 const mdSafe = (u) => u.replace(/\(/g, "%28").replace(/\)/g, "%29");
 
 function snippet(card, kind) {
+  if(card==="contact")return contactCode(kind);
   const url = buildUrl(card);
+  if(card==="contributors"){
+    if(!url)return "";
+    const link="https://github.com/"+repoSlug()+"/graphs/contributors";
+    if(kind==="url")return url;
+    if(kind==="html")return `<h2>Contributors</h2>\n<a href="${link}"><img src="${url.replaceAll("&","&amp;")}" alt="Contributors"></a>`;
+    return `## Contributors\n\n[![Contributors](${url})](${link})`;
+  }
   const user = state.username || "Badmunda05";
   const alt = `${user} GitHub ${CARDS[card].label}`;
   if (kind === "url") return url;
@@ -620,6 +697,8 @@ function renderOptions() {
 
     return;
   }
+  if(state.card==="contact") box.append(el("p",{class:"empty"},"Add public handles or profile URLs. Empty fields are skipped. Markdown and HTML include clickable links. The full preview is a sample until you fill in a field."));
+  if(state.card==="contributors") box.append(el("p",{class:"empty"},"Up to 12 avatars per row. The image links to the repository’s contributors page."));
   const v = cardVals(state.card);
   for (const o of c.options) {
     if (o.t === "bool") {
@@ -649,7 +728,8 @@ function renderOptions() {
       });
       box.appendChild(row);
     } else if (o.t === "text") {
-      const row = el("div", {}, `<div class="row" style="border:0;padding-bottom:0"><label for="o_${o.k}">${o.label}</label></div><input class="text" id="o_${o.k}" type="text" placeholder="${o.placeholder || ""}" value="${v[o.k] ?? ""}" spellcheck="false" />`);
+      const row = el("div", {}, `<div class="row" style="border:0;padding-bottom:0"><label for="o_${o.k}">${o.label}</label></div><input class="text" id="o_${o.k}" type="text" placeholder="${o.placeholder || ""}" spellcheck="false" />`);
+      row.querySelector("input").value=v[o.k]??"";
       row.querySelector("input").addEventListener("input", (e) => {
         v[o.k] = e.target.value;
         refresh();
@@ -744,7 +824,11 @@ function renderOutTabs() {
 }
 
 function updateCode() {
-  $("#code").textContent = snippet(state.card, state.out);
+  const code=snippet(state.card,state.out);
+  $("#copy").disabled=!code;
+  const bad=state.card==="contact"?contacts().invalid:[];
+  $("#code").textContent=code || (state.card==="contributors"?"Enter a public owner/repo.":bad.length?"Check "+bad.join(", "):"Add at least one contact below.");
+  $("#openSvg").hidden=!buildUrl(state.card);
   $("#openSvg").href = buildUrl(state.card, { absolute: false });
   const cc = CARDS[state.card];
   $("#pathMeta").textContent = cc.external ? new URL(cc.external).host + new URL(cc.external).pathname : `/api/${cc.path}`;
@@ -761,6 +845,12 @@ function updatePreview(force = false) {
   const loader = $("#loader");
   const url = buildUrl(state.card, { absolute: false, preview: force ? Date.now() : false });
   const token = ++previewToken;
+  if(!url){
+    img.removeAttribute("src");
+    loader.classList.remove("on");
+    $("#sizeMeta").textContent="Enter a repository";
+    return;
+  }
   img.classList.add("loading");
   loader.classList.add("on");
   const probe = new Image();
@@ -862,6 +952,7 @@ function init() {
   const theme = q.get("theme");
   if (card && Object.hasOwn(CARDS, card)) state.card = card;
   if (theme && (Object.hasOwn(DATA.colors, theme) || theme === "random")) state.theme = theme;
+  cardVals("contributors").repo = "Badmunda05/Github-Stats";
   cardVals("repo").repo = "Badmunda05/Github-Stats";
   state.username = u;
   $("#username").value = u;
@@ -890,7 +981,7 @@ function init() {
   $("#reload").addEventListener("click", () => updatePreview(true));
   $("#copy").addEventListener("click", (e) => copyText($("#code").textContent, e.currentTarget));
   $("#copyAll").addEventListener("click", () => {
-    const text = ORDER.filter((k) => !CARDS[k].skipAll).map((k) => snippet(k, state.out === "html" ? "html" : "markdown")).join("\n\n");
+    const text = ORDER.filter((k) => !CARDS[k].skipAll).map((k) => snippet(k, state.out === "html" ? "html" : "markdown")).filter(Boolean).join("\n\n");
     copyText(text);
   });
 

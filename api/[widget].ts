@@ -1,10 +1,11 @@
+import {community} from "../lib/community.js";
 import type { VercelRequest, VercelResponse } from "../utils/http.js";
 import { beginCard } from "../utils/endpoint.js";
 import { countViews } from "../lib/views.js";
 import { fetchRepos, fetchUser } from "../lib/profile.js";
 import { escapeXml, formatNumber } from "../utils/sanitize.js";
 
-export const widgets = ["views","top-repos","activity","followers","stars","forks","quote"];
+export const widgets = ["views","top-repos","activity","followers","stars","forks","quote","contact","contributors"];
 const notes = [
   "Build the smallest thing you can test.",
   "Write the test you wish you had yesterday.",
@@ -17,6 +18,7 @@ export default async function widget(req: VercelRequest, res: VercelResponse) {
   if (!widgets.includes(name)) return res.status(404).end();
   const head = req.method === "HEAD";
   if (head) req.method = "GET";
+  if ((name==="contact" || name==="contributors") && req.method==="GET") return community(req,res,name,head);
   const ctx = beginCard(req,res);
   if (!ctx) return;
   const { theme:t, username, q, br } = ctx;
