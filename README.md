@@ -4,7 +4,7 @@
 
 **Turn a public GitHub username into a README card.**
 
-<img src="public/phantom.svg" width="184" alt="Jamun purple hooded terminal mascot">
+<img src="public/phantom.svg" width="184" alt="Cute lilac cloud kitten mascot">
 
 [![Deploy on Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBadmunda05%2FGithub-Stats)
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Badmunda05/Github-Stats)
@@ -13,13 +13,13 @@
 
 ## Choose an editor
 
-Open **Advanced** at / for 11 SVG endpoints, 67 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=jamun. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Jamun and keep the username when switching.
+Open **Advanced** at / for 11 SVG endpoints, 79 themes and per-card controls. Try /?u=Badmunda05&card=profile&theme=jamun. **Studio** at /studio.html keeps the original /api/card links, JSON output and SVG downloads. Switch editors using the header. Both open with Jamun and keep the username when switching.
 
 The optional Code Quote tab loads an external image from code-quote.vercel.app when selected. It is excluded from the gallery and bulk copy. Random About portraits are opt-in. Text entered into cards appears in public URLs, so keep secrets out of the editor.
 
 The examples are saved snapshots of [@Badmunda05](https://github.com/Badmunda05). Each handle gets its own contour pattern. Pick a palette, switch off motion if you prefer, and copy the Markdown or save an SVG. The same endpoint also returns JSON.
 
-## Studio · 12 cards · 79 palettes
+## Studio · 12 cards · 91 palettes
 
 | Contribution calendar · Pine Jade | Current streak · Plum Rose |
 | --- | --- |

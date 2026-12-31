@@ -5,12 +5,12 @@ import card from './api/card.js'
 const assets = new Map()
 for (const [file,mime] of Object.entries({
   'index.html':'text/html', 'studio.html':'text/html', 'themes.js':'text/javascript',
-  'terminal.css':'text/css', 'phantom.svg':'image/svg+xml'
+  'terminal.css':'text/css', 'cute.css':'text/css', 'phantom.svg':'image/svg+xml'
 })) {
   assets.set('/'+file,[mime,readFileSync(new URL('./public/'+file,import.meta.url))])
 }
 const handlers = new Map()
-for (const name of ['about','banner','contribution-act','langstack','pinned','profile','repo','stats','streak','trophies','typing']) {
+for (const name of ['about','banner','contribution-act','langstack','pinned','profile','repo','stats','streak','themes','trophies','typing']) {
   handlers.set('/api/'+name,(await import('./dist/api/'+name+'.js')).default)
 }
 for (const alias of ['contributions','contrib','contrib-act']) {
