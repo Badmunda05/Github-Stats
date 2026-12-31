@@ -65,3 +65,66 @@ test('empty profile renders and longer lists are labelled',async()=>{
     assert.equal((await collect(opts)).partial,true)
   } finally { global.fetch=real }
 })
+
+import {themes} from './public/themes.js'
+import {calendar, pins, portrait} from './lib/public.js'
+import {awards} from './lib/art.js'
+
+function sample(counts){
+  return counts.map((n,i)=>`<td id="d${i}" data-date="2026-01-0${i+1}" data-level="${n?2:0}"></td>
+    <tool-tip for="d${i}">${n||'No'} contribution${n===1?'':'s'} on Jan.</tool-tip>`).reverse().join('')
+}
+test('calendar order, count separators, grace for today and broken data',()=>{
+  const d=calendar(sample([2,'1,000',1,0,1,0]))
+  assert.deepEqual([d.total,d.current,d.longest,d.active,d.through],[1004,1,3,4,'2026-01-06'])
+  assert.equal(calendar(sample([1,1,0,0])).current,0)
+  assert.equal(calendar(sample([0])).longest,0)
+  assert.throws(()=>calendar(sample([1,0]).replace('01-02','01-03')))
+  assert.throws(()=>calendar('<html></html>'))
+})
+test('popular repositories never substitute for pins',()=>{
+  const body='<div class="pinned-item-list-item-content"><a href="/some-user/test.app"><span class="repo">test.app</span></a></li>'
+  assert.deepEqual(pins('<h2>Popular repositories</h2>'+body),[])
+  assert.equal(pins('<h2>Pinned</h2>'+body)[0].fullName,'some-user/test.app')
+  assert.throws(()=>pins('sign in'))
+})
+test('milestones include the reached tier and the next target',()=>{
+  assert.deepEqual(awards({originals:10})[0],{title:'Originals',value:10,earned:10,next:25})
+  assert.equal(awards({stars:0})[1].earned,0)
+})
+test('typing handles markup and cannot leak a cached phrase',async()=>{
+  const a=await request('/?type=typing&text=%3Cscript%3E%26')
+  assert.match(a.body,/&lt;script&gt;&amp;/)
+  assert.match(a.body,/@keyframes write/)
+  assert.doesNotMatch((await request('/?type=typing&text=second&animate=false')).body,/script|@keyframes/)
+  assert.throws(()=>options('/?type=typing&text='+'a'.repeat(53)))
+})
+test('avatar accepts only numeric IDs and rejects active content',async()=>{
+  const real=global.fetch
+  try{
+    global.fetch=async url=>{
+      assert.equal(url,'https://avatars.githubusercontent.com/u/42?s=192&v=4')
+      return new Response('abc',{headers:{'Content-Type':'image/svg+xml'}})
+    }
+    assert.equal(await portrait('https://example.org'),null)
+    assert.equal(await portrait(42),null)
+    global.fetch=async()=>new Response('abc',{headers:{'Content-Type':'image/png'}})
+    assert.equal(await portrait(42),'data:image/png;base64,YWJj')
+    global.fetch=real
+    const data=await collect(options('/'))
+    assert.match(draw(data,options('/')),/class="halo"/)
+    assert.doesNotMatch(draw(data,options('/?avatar=false')),/class="halo"/)
+  }finally{global.fetch=real}
+})
+test('77 palettes across 12 card types',async()=>{
+  assert.equal(Object.keys(themes).length,77)
+  const base=await collect(options('/'))
+  const data={...base,...calendar(sample([0,2,1])),pinned:[{fullName:'me/project'}],message:'hello'}
+  const types='profile stats languages projects activity repo banner typing trophies pinned contributions streak'.split(' ')
+  for(const theme of Object.keys(themes)) for(const type of types){
+    const opts=options(`/?theme=${theme}&type=${type}&repo=brush&animate=false`)
+    const svg=draw(type==='repo'?{login:'demo',project:base.top[0]}:data,opts)
+    assert.match(svg,/<\/svg>$/)
+    assert.doesNotMatch(svg,/undefined|NaN|@keyframes|<script/)
+  }
+})

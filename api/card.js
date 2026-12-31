@@ -1,15 +1,10 @@
 // Pbx Studio • Public GitHub data only. Cache the data independently of the artwork.
 const cache = new Map()
 const pending = new Map()
-const failure = (status, message) => Object.assign(new Error(message), {status})
-const themes = {
-  tide: ['#091e24','#e6fff6','#a4c3c6','#58f1bd','#77adff'],
-  ember: ['#28191c','#fff3da','#d7bbae','#ffaf56','#ff6379'],
-  iris: ['#191735','#f6f4ff','#b3afd4','#c8a0ff','#62dcec'],
-  paper: ['#fffaf0','#182940','#4f6378','#007665','#ba4a27'],
-  ink: ['#111317','#fafafa','#abb2bc','#e9fa70','#93a4ff']
-}
-const kinds = ['profile','stats','languages','projects','repo','activity','banner']
+import {themes} from '../public/themes.js'
+import {failure, publicData, portrait} from '../lib/public.js'
+import {special, avatar, awards} from '../lib/art.js'
+const kinds = ['profile','stats','languages','projects','repo','activity','banner','pinned','streak','contributions','trophies','typing']
 export function options(url) {
   const q = new URL(url, 'http://localhost').searchParams
   const username = q.get('username') ?? 'Badmunda05'
@@ -23,7 +18,10 @@ export function options(url) {
     throw failure(400,'Unknown card type, theme or format.')
   if (type === 'repo' && (!/^[\w.-]{1,100}$/.test(repo) || /^\.+$/.test(repo)))
     throw failure(400,'Enter a repository name without the owner.')
-  return {username, type, theme, repo, format, animate:q.get('animate') !== 'false'}
+  const message=(q.get('text')??('Hello, I’m @'+username)).trim()
+  if (type==='typing' && (!message || Array.from(message).length>52))
+    throw failure(400,'Type a message of 1 to 52 characters.')
+  return {username, type, theme, repo, format, message, showAvatar:q.get('avatar')!=='false', animate:q.get('animate') !== 'false'}
 }
 
 async function github(path) {
@@ -46,6 +44,7 @@ function project(r) {
 }
 
 export async function collect({username, type, repo}) {
+  if (['pinned','streak','contributions'].includes(type)) return publicData(username,type)
   if (type === 'repo') {
     const r = await github(`/repos/${username}/${repo}`)
     return {login:r.owner.login, project:project(r)}
@@ -63,7 +62,7 @@ export async function collect({username, type, repo}) {
   const languages = new Map()
   for (const r of owned) if (r.language)
     languages.set(r.language, (languages.get(r.language) || 0) + 1)
-  return {login:u.login, since:u.created_at.slice(0,4), bio:u.bio, followers:u.followers,
+  return {id:u.id,login:u.login, since:u.created_at.slice(0,4), bio:u.bio, followers:u.followers,
     following:u.following, publicRepos:u.public_repos, originals:owned.length,
     sampled:list.length, partial:list.length<u.public_repos,
     stars:owned.reduce((n,r)=>n+r.stars,0), forks:owned.reduce((n,r)=>n+r.forks,0),
@@ -73,7 +72,10 @@ export async function collect({username, type, repo}) {
 }
 
 async function lookup(opts) {
-  const key = (opts.username + (opts.type==='repo' ? '/'+opts.repo : '')).toLowerCase()
+  if(opts.type==='typing') return {login:opts.username,message:opts.message}
+  const source=opts.type==='pinned'?'pins:':['streak','contributions'].includes(opts.type)?'days:':'summary:'
+
+  const key = source+(opts.username + (opts.type==='repo' ? '/'+opts.repo : '')).toLowerCase()
   const hit = cache.get(key)
   if (hit?.until>Date.now()) return hit.data
   if (pending.has(key)) return pending.get(key)
@@ -97,7 +99,9 @@ function excerpt(value) {
   return words.length >= 22 ? words + '…' : short
 }
 const number = new Intl.NumberFormat('en',{notation:'compact', maximumFractionDigits:1})
-export function draw(d, {theme, type, animate}) {
+export function draw(d, opts) {
+  const {theme,type,animate}=opts
+  if(type==='trophies' && !d.awards) d={...d,awards:awards(d)}
   const [bg,fg,muted,a,b] = themes[theme]
   const text = (x,y,s,size=18,color=fg,w=500,align='start') =>
     `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${w}" text-anchor="${align}">${xml(s)}</text>`
@@ -110,7 +114,10 @@ export function draw(d, {theme, type, animate}) {
     'MEMBER SINCE '+d.since+(d.partial?'   /   FIRST '+d.sampled+' REPOS':'')
   let art = text(36,39,'PBX   /   '+type.toUpperCase(),15,a,700)+text(764,39,sub,15,muted,600,'end')
   const lanes = ['projects','activity','languages'].includes(type)
-  if (lanes) {
+  const helpers={bg,fg,muted,a,b,text,box,cut,ruler}
+  const extra=special(d,opts,helpers)
+  if(extra!==undefined) art=extra
+  else if (lanes) {
     art+=text(36,92,cut(name,26),32,fg,700)+ruler(111)
     const rows = type==='languages' ? d.languages.map(([l,n])=>[l,n,n+(n===1?' repo':' repos')]) :
       (type==='projects'?d.top:d.recent).map(r=>[r.name,r.stars,type==='projects'?number.format(r.stars)+' stars':r.pushed])
@@ -132,9 +139,13 @@ export function draw(d, {theme, type, animate}) {
       waves+=`<path d="M458 ${y+18} C525 ${y+shift} 539 ${y+85} 610 ${y+shift} S712 ${y-62+shift} 810 ${y+8}" fill="none" stroke="url(#tone)" stroke-width="1.8" opacity="${.36+i*.025}"/>`
     }
     art+=`<g class="waves">${waves}</g>`
-    art+=text(36,111,cut(name,19),Math.min(42,Math.floor(535/Math.min(19,name.length))),fg,700)
+    const face=type==='profile' && opts.showAvatar!==false
+    if(face) art+=avatar(d,helpers,animate)
+    const x=face?166:36
+    const title=cut(name,face?16:19)
+    art+=text(x,114,title,Math.min(face?34:42,Math.floor((face?362:535)/title.length)),fg,700)
     const caption=repo ? repo.description : d.bio
-    art+=text(36,152,excerpt(caption||sub),18,muted)
+    art+=text(x,150,face?cut(caption||sub,26):excerpt(caption||sub),face?16:18,muted)
     const metrics = repo ? [['Stars',repo.stars],['Forks',repo.forks],['Last push',repo.pushed||'—']] :
       type==='stats' ? [['Original repos',d.originals],['Stars',d.stars],['Forks',d.forks],['Languages',d.languages.length]] :
       [['Public repos',d.publicRepos],['Followers',d.followers],['Stars',d.stars],['Forks',d.forks]]
@@ -146,7 +157,7 @@ export function draw(d, {theme, type, animate}) {
       })
     }
   }
-  const h=type==='banner'?210:316
+  const h=['banner','typing'].includes(type)?210:316
   return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="${h}" viewBox="0 0 800 ${h}" role="img" font-family="Arial, sans-serif">
   <title>${xml(name)} · GitHub ${type}</title>
   <defs><linearGradient id="tone"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
@@ -161,7 +172,19 @@ export default async function card(req,res) {
   try {
     if (!['GET','HEAD'].includes(req.method)) throw failure(405,'Use GET or HEAD.')
     const opts=options(req.url)
-    const data=await lookup(opts)
+    let data=await lookup(opts)
+    if(opts.type==='trophies') data={...data,awards:awards(data)}
+    if(opts.type==='profile' && opts.showAvatar && opts.format==='svg' && data.id){
+      const key='avatar:'+data.id
+      let entry=cache.get(key)
+      if(!entry || entry.until<=Date.now()){
+        const photo=await portrait(data.id)
+        entry={data:photo,until:Date.now()+(photo?600000:30000)}
+        if(cache.size>=128) cache.delete(cache.keys().next().value)
+        cache.set(key,entry)
+      }
+      data={...data,photo:entry.data}
+    }
     const json=opts.format==='json'
     const body=json?JSON.stringify(data):draw(data,opts)
     res.setHeader('Content-Type',json?'application/json; charset=utf-8':'image/svg+xml; charset=utf-8')
