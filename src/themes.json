@@ -1,0 +1,1196 @@
+[
+ {
+  "dark": [
+   "#0d1117",
+   "#ffffff",
+   "#919ead",
+   "#58a6ff",
+   "#3fb950"
+  ],
+  "github_dark": [
+   "#161b22",
+   "#ffffff",
+   "#8594a4",
+   "#3fb950",
+   "#58a6ff"
+  ],
+  "tokyonight": [
+   "#1a1b27",
+   "#ffffff",
+   "#989eba",
+   "#7aa2f7",
+   "#9ece6a"
+  ],
+  "dracula": [
+   "#282a36",
+   "#ffffff",
+   "#c5cada",
+   "#bd93f9",
+   "#50fa7b"
+  ],
+  "nord": [
+   "#2e3440",
+   "#ffffff",
+   "#bbc1cd",
+   "#88c0d0",
+   "#a3be8c"
+  ],
+  "solarized": [
+   "#002b36",
+   "#ffffff",
+   "#99adb3",
+   "#2aa198",
+   "#859900"
+  ],
+  "monokai": [
+   "#272822",
+   "#ffffff",
+   "#bdbaa6",
+   "#fa5a94",
+   "#a6e22e"
+  ],
+  "cyberpunk": [
+   "#0d0221",
+   "#ffffff",
+   "#8787bc",
+   "#ff00ff",
+   "#00ffff"
+  ],
+  "midnight": [
+   "#0a0e1a",
+   "#ffffff",
+   "#8d9aad",
+   "#818cf8",
+   "#34d399"
+  ],
+  "ocean_dark": [
+   "#1b2b34",
+   "#ffffff",
+   "#acb8c1",
+   "#6699cc",
+   "#99c794"
+  ],
+  "neon_dreams": [
+   "#080815",
+   "#ffffff",
+   "#8585b5",
+   "#00f5d4",
+   "#f5a623"
+  ],
+  "galaxy": [
+   "#0b0019",
+   "#ffffff",
+   "#9a75ec",
+   "#8b5cf6",
+   "#f472b6"
+  ],
+  "aurora": [
+   "#0f1923",
+   "#ffffff",
+   "#58c7d6",
+   "#4dd0e1",
+   "#ce93d8"
+  ],
+  "light": [
+   "#ffffff",
+   "#24292f",
+   "#57606a",
+   "#0969da",
+   "#1a7f37"
+  ],
+  "github_light": [
+   "#f6f8fa",
+   "#24292f",
+   "#57606a",
+   "#0969da",
+   "#1a7f37"
+  ],
+  "sakura": [
+   "#fff0f5",
+   "#6c0d33",
+   "#ad1457",
+   "#eb3472",
+   "#fa0055"
+  ],
+  "rose_gold": [
+   "#fff8f8",
+   "#5d252e",
+   "#9b4755",
+   "#d65656",
+   "#d8592f"
+  ],
+  "lavender": [
+   "#f8f4ff",
+   "#521577",
+   "#7c4a95",
+   "#b45bc4",
+   "#eb3270"
+  ],
+  "cotton_candy": [
+   "#fef9ff",
+   "#6b0c36",
+   "#9e3d68",
+   "#e92e8a",
+   "#8f6eca"
+  ],
+  "mint_fresh": [
+   "#f0fff8",
+   "#004038",
+   "#2c6c66",
+   "#3a8f87",
+   "#429145"
+  ],
+  "peach_blossom": [
+   "#fffaf5",
+   "#692500",
+   "#c12e00",
+   "#c27400",
+   "#fc3c00"
+  ],
+  "bubblegum": [
+   "#fff5fe",
+   "#711037",
+   "#bc1f65",
+   "#f02c97",
+   "#896bfb"
+  ],
+  "sunshine": [
+   "#fffef0",
+   "#643104",
+   "#8c6200",
+   "#b08400",
+   "#a88600"
+  ],
+  "ocean_breeze": [
+   "#f0f8ff",
+   "#0a367b",
+   "#0965ae",
+   "#0c85e6",
+   "#1a8f9d"
+  ],
+  "starlight": [
+   "#0d0d1a",
+   "#ffffff",
+   "#9090b8",
+   "#ffd700",
+   "#ff69b4"
+  ],
+  "cherry_blossom": [
+   "#1a0010",
+   "#ffffff",
+   "#c77488",
+   "#ff6699",
+   "#cc99ff"
+  ],
+  "jamun": [
+   "#180d29",
+   "#fcf7ff",
+   "#cbb8e6",
+   "#d39bff",
+   "#9385ff"
+  ],
+  "phantom": [
+   "#070c09",
+   "#ffffff",
+   "#a1baab",
+   "#a3ff12",
+   "#37fda0"
+  ],
+  "neon_green": [
+   "#010b01",
+   "#ffffff",
+   "#2e9f2e",
+   "#00ff41",
+   "#00ccff"
+  ],
+  "neon_pink": [
+   "#0d0010",
+   "#ffffff",
+   "#ef3b99",
+   "#ff0090",
+   "#aa00ff"
+  ],
+  "neon_orange": [
+   "#0d0500",
+   "#ffffff",
+   "#e06312",
+   "#ff6600",
+   "#ffdd00"
+  ],
+  "neon_blue": [
+   "#00010d",
+   "#ffffff",
+   "#5b86d0",
+   "#0066ff",
+   "#00ccff"
+  ],
+  "neon_purple": [
+   "#07000f",
+   "#ffffff",
+   "#b957f1",
+   "#9900ff",
+   "#ff00cc"
+  ],
+  "neon_red": [
+   "#0d0000",
+   "#ffffff",
+   "#f04469",
+   "#ff0033",
+   "#ff6600"
+  ],
+  "obsidian": [
+   "#020202",
+   "#ffffff",
+   "#8b8b8b",
+   "#6e6e6e",
+   "#888888"
+  ],
+  "black_ice": [
+   "#000000",
+   "#ffffff",
+   "#8484af",
+   "#4f63c4",
+   "#3c60dc"
+  ],
+  "pitch_dark": [
+   "#000000",
+   "#ffffff",
+   "#868686",
+   "#696969",
+   "#696969"
+  ],
+  "emerald": [
+   "#0a1f14",
+   "#ffffff",
+   "#19b489",
+   "#059669",
+   "#34d399"
+  ],
+  "sapphire": [
+   "#030c1a",
+   "#ffffff",
+   "#6c93c6",
+   "#3e6ae5",
+   "#3b82f6"
+  ],
+  "ruby": [
+   "#1a0308",
+   "#ffffff",
+   "#cd7383",
+   "#e11d48",
+   "#f43f5e"
+  ],
+  "amber_glow": [
+   "#1a0f00",
+   "#ffffff",
+   "#d28211",
+   "#d97706",
+   "#f59e0b"
+  ],
+  "velvet": [
+   "#1a0a1a",
+   "#ffffff",
+   "#c675c6",
+   "#8a4fef",
+   "#a855f7"
+  ],
+  "golden_hour": [
+   "#1a1000",
+   "#ffffff",
+   "#c49010",
+   "#c35a0a",
+   "#d97706"
+  ],
+  "vivid_day": [
+   "#ffffff",
+   "#1a1a2e",
+   "#5e5ea5",
+   "#258cd1",
+   "#e74c3c"
+  ],
+  "solar_flare": [
+   "#fff7e0",
+   "#5e2c00",
+   "#915500",
+   "#f24200",
+   "#bf7000"
+  ],
+  "electric": [
+   "#f0f8ff",
+   "#003366",
+   "#0064a7",
+   "#0080f0",
+   "#008bad"
+  ],
+  "lime_burst": [
+   "#f5ffe0",
+   "#334400",
+   "#557100",
+   "#699600",
+   "#719300"
+  ],
+  "minimal_white": [
+   "#fafafa",
+   "#111111",
+   "#636363",
+   "#555555",
+   "#777777"
+  ],
+  "minimal_dark": [
+   "#1a1a1a",
+   "#ffffff",
+   "#989898",
+   "#888888",
+   "#aaaaaa"
+  ],
+  "paper": [
+   "#f5f0e8",
+   "#2c2416",
+   "#695d49",
+   "#8b7355",
+   "#8b7c59"
+  ],
+  "ink": [
+   "#f8f8f2",
+   "#000000",
+   "#626262",
+   "#000000",
+   "#444444"
+  ],
+  "mono_slate": [
+   "#1e2030",
+   "#ffffff",
+   "#99a0b4",
+   "#787f9e",
+   "#7a8099"
+  ],
+  "retro_terminal": [
+   "#0a0e00",
+   "#ffffff",
+   "#2ba10d",
+   "#22aa00",
+   "#33ff00"
+  ],
+  "amber_crt": [
+   "#110a00",
+   "#ffffff",
+   "#d27212",
+   "#cc7700",
+   "#ffaa00"
+  ],
+  "vaporwave": [
+   "#1a0533",
+   "#ffffff",
+   "#ae77c2",
+   "#ff71ce",
+   "#05d9e8"
+  ],
+  "outrun": [
+   "#05051a",
+   "#ffffff",
+   "#c764b8",
+   "#ff2079",
+   "#ffd319"
+  ],
+  "forest": [
+   "#0a1a0a",
+   "#ffffff",
+   "#5ca55c",
+   "#3d8a3d",
+   "#5aaa55"
+  ],
+  "desert": [
+   "#1a1205",
+   "#ffffff",
+   "#bc9329",
+   "#b8860b",
+   "#cd853f"
+  ],
+  "arctic": [
+   "#e8f4f8",
+   "#193948",
+   "#3f6672",
+   "#3285b7",
+   "#3a87ae"
+  ],
+  "deep_sea": [
+   "#000d1a",
+   "#ffffff",
+   "#5896c8",
+   "#0077cc",
+   "#00aaff"
+  ],
+  "sunset": [
+   "#1a0505",
+   "#ffffff",
+   "#ca805b",
+   "#cc4400",
+   "#ff8833"
+  ],
+  "rainbow_dark": [
+   "#0a0010",
+   "#ffffff",
+   "#917db7",
+   "#cc33ff",
+   "#ff6699"
+  ],
+  "pastel_rainbow": [
+   "#fff9ff",
+   "#472477",
+   "#7f4c99",
+   "#c34ae1",
+   "#0085dd"
+  ],
+  "tropical": [
+   "#003322",
+   "#ffffff",
+   "#73c79d",
+   "#00cc66",
+   "#ffdd00"
+  ],
+  "cosmic": [
+   "#050010",
+   "#ffffff",
+   "#9f76c7",
+   "#9317ff",
+   "#ff44aa"
+  ],
+  "synthwave": [
+   "#1b0a2e",
+   "#ffffff",
+   "#b8a1e3",
+   "#ff2e97",
+   "#36f9f6"
+  ],
+  "matcha": [
+   "#f4f7ee",
+   "#2f3d1c",
+   "#5f7344",
+   "#7a9a2e",
+   "#3f7d4e"
+  ],
+  "strawberry_milk": [
+   "#fff0f4",
+   "#8f1d4a",
+   "#562636cc",
+   "#c02f68",
+   "#9b4fc0"
+  ],
+  "boba_tea": [
+   "#f7eadb",
+   "#4e2e1c",
+   "#46301fcc",
+   "#8a5530",
+   "#a8446a"
+  ],
+  "mochi": [
+   "#f6fbef",
+   "#28522f",
+   "#2c4531cc",
+   "#3d7d4a",
+   "#b0486b"
+  ],
+  "blueberry_soda": [
+   "#171a3d",
+   "#c7d2ff",
+   "#eef0ffcc",
+   "#8fa6ff",
+   "#ff9ed2"
+  ],
+  "peach_soda": [
+   "#fff1e8",
+   "#8a3215",
+   "#54301fcc",
+   "#bd4a22",
+   "#b83268"
+  ],
+  "kiwi_pop": [
+   "#18261a",
+   "#cbf27a",
+   "#f1fadfcc",
+   "#a9df4b",
+   "#5fe0b0"
+  ],
+  "moon_milk": [
+   "#1d1b33",
+   "#fff0c2",
+   "#f3efffcc",
+   "#ffd978",
+   "#b7a2ff"
+  ],
+  "grape_jelly": [
+   "#2a1141",
+   "#f0c8ff",
+   "#fbefffcc",
+   "#d989ff",
+   "#ff83bd"
+  ],
+  "cocoa_bunny": [
+   "#2b1d1b",
+   "#ffd9c7",
+   "#fff1eacc",
+   "#ffab8e",
+   "#ff8fb1"
+  ],
+  "night_sakura": [
+   "#24111f",
+   "#ffc2da",
+   "#fff0f6cc",
+   "#ff8cba",
+   "#c59bff"
+  ],
+  "mint_choco": [
+   "#14241f",
+   "#b9f5d8",
+   "#eefcf5cc",
+   "#6fe3b0",
+   "#d9a57c"
+  ],
+  "lemon_tart": [
+   "#fffbe3",
+   "#5c4700",
+   "#4a3d10cc",
+   "#8a6a00",
+   "#a84a2a"
+  ]
+ },
+ {
+  "jamun": [
+   "#180d29",
+   "#faf4ff",
+   "#cbb8e6",
+   "#d39bff",
+   "#9385ff"
+  ],
+  "phantom": [
+   "#070c09",
+   "#f6fff7",
+   "#a1baab",
+   "#a3ff12",
+   "#37fda0"
+  ],
+  "tide": [
+   "#091e24",
+   "#e6fff6",
+   "#a4c3c6",
+   "#58f1bd",
+   "#77adff"
+  ],
+  "ember": [
+   "#28191c",
+   "#fff3da",
+   "#d7bbae",
+   "#ffaf56",
+   "#ff6379"
+  ],
+  "iris": [
+   "#191735",
+   "#f6f4ff",
+   "#b3afd4",
+   "#c8a0ff",
+   "#62dcec"
+  ],
+  "paper": [
+   "#fffaf0",
+   "#182940",
+   "#4f6378",
+   "#007665",
+   "#ba4a27"
+  ],
+  "ink": [
+   "#111317",
+   "#fafafa",
+   "#abb2bc",
+   "#e9fa70",
+   "#93a4ff"
+  ],
+  "strawberry_milk": [
+   "#fff0f4",
+   "#8f1d4a",
+   "#562636",
+   "#c02f68",
+   "#9b4fc0"
+  ],
+  "boba_tea": [
+   "#f7eadb",
+   "#4e2e1c",
+   "#46301f",
+   "#8a5530",
+   "#a8446a"
+  ],
+  "mochi": [
+   "#f6fbef",
+   "#28522f",
+   "#2c4531",
+   "#3d7d4a",
+   "#b0486b"
+  ],
+  "blueberry_soda": [
+   "#171a3d",
+   "#c7d2ff",
+   "#eef0ff",
+   "#8fa6ff",
+   "#ff9ed2"
+  ],
+  "peach_soda": [
+   "#fff1e8",
+   "#8a3215",
+   "#54301f",
+   "#bd4a22",
+   "#b83268"
+  ],
+  "kiwi_pop": [
+   "#18261a",
+   "#cbf27a",
+   "#f1fadf",
+   "#a9df4b",
+   "#5fe0b0"
+  ],
+  "moon_milk": [
+   "#1d1b33",
+   "#fff0c2",
+   "#f3efff",
+   "#ffd978",
+   "#b7a2ff"
+  ],
+  "grape_jelly": [
+   "#2a1141",
+   "#f0c8ff",
+   "#fbefff",
+   "#d989ff",
+   "#ff83bd"
+  ],
+  "cocoa_bunny": [
+   "#2b1d1b",
+   "#ffd9c7",
+   "#fff1ea",
+   "#ffab8e",
+   "#ff8fb1"
+  ],
+  "night_sakura": [
+   "#24111f",
+   "#ffc2da",
+   "#fff0f6",
+   "#ff8cba",
+   "#c59bff"
+  ],
+  "mint_choco": [
+   "#14241f",
+   "#b9f5d8",
+   "#eefcf5",
+   "#6fe3b0",
+   "#d9a57c"
+  ],
+  "lemon_tart": [
+   "#fffbe3",
+   "#5c4700",
+   "#4a3d10",
+   "#8a6a00",
+   "#a84a2a"
+  ],
+  "abyss-jade": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#46e9ad",
+   "#b4ef65"
+  ],
+  "abyss-sky": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#68ccff",
+   "#81f7ee"
+  ],
+  "abyss-marigold": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#ffd460",
+   "#ff9669"
+  ],
+  "abyss-rose": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#ff91b5",
+   "#ffe6b3"
+  ],
+  "abyss-violet": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#c5a2ff",
+   "#76c5ff"
+  ],
+  "abyss-lemon": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#e2fa76",
+   "#62efb3"
+  ],
+  "abyss-coral": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#ff988e",
+   "#ffd35a"
+  ],
+  "abyss-frost": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#cafaff",
+   "#87a9ff"
+  ],
+  "abyss-lilac": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#ebadff",
+   "#ffa8b3"
+  ],
+  "abyss-peach": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#ffc39b",
+   "#ff87ba"
+  ],
+  "abyss-pool": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#4eeae6",
+   "#be91ff"
+  ],
+  "abyss-pearl": [
+   "#041b30",
+   "#f6fbff",
+   "#adcbdf",
+   "#f9ecd4",
+   "#9dc9de"
+  ],
+  "plum-jade": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#46e9ad",
+   "#b4ef65"
+  ],
+  "plum-sky": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#68ccff",
+   "#81f7ee"
+  ],
+  "plum-marigold": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#ffd460",
+   "#ff9669"
+  ],
+  "plum-rose": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#ff91b5",
+   "#ffe6b3"
+  ],
+  "plum-violet": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#c5a2ff",
+   "#76c5ff"
+  ],
+  "plum-lemon": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#e2fa76",
+   "#62efb3"
+  ],
+  "plum-coral": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#ff988e",
+   "#ffd35a"
+  ],
+  "plum-frost": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#cafaff",
+   "#87a9ff"
+  ],
+  "plum-lilac": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#ebadff",
+   "#ffa8b3"
+  ],
+  "plum-peach": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#ffc39b",
+   "#ff87ba"
+  ],
+  "plum-pool": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#4eeae6",
+   "#be91ff"
+  ],
+  "plum-pearl": [
+   "#28152f",
+   "#fff2fb",
+   "#dcbddb",
+   "#f9ecd4",
+   "#9dc9de"
+  ],
+  "pine-jade": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#46e9ad",
+   "#b4ef65"
+  ],
+  "pine-sky": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#68ccff",
+   "#81f7ee"
+  ],
+  "pine-marigold": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#ffd460",
+   "#ff9669"
+  ],
+  "pine-rose": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#ff91b5",
+   "#ffe6b3"
+  ],
+  "pine-violet": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#c5a2ff",
+   "#76c5ff"
+  ],
+  "pine-lemon": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#e2fa76",
+   "#62efb3"
+  ],
+  "pine-coral": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#ff988e",
+   "#ffd35a"
+  ],
+  "pine-frost": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#cafaff",
+   "#87a9ff"
+  ],
+  "pine-lilac": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#ebadff",
+   "#ffa8b3"
+  ],
+  "pine-peach": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#ffc39b",
+   "#ff87ba"
+  ],
+  "pine-pool": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#4eeae6",
+   "#be91ff"
+  ],
+  "pine-pearl": [
+   "#0e271e",
+   "#fafdeb",
+   "#b5cfc1",
+   "#f9ecd4",
+   "#9dc9de"
+  ],
+  "basalt-jade": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#46e9ad",
+   "#b4ef65"
+  ],
+  "basalt-sky": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#68ccff",
+   "#81f7ee"
+  ],
+  "basalt-marigold": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#ffd460",
+   "#ff9669"
+  ],
+  "basalt-rose": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#ff91b5",
+   "#ffe6b3"
+  ],
+  "basalt-violet": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#c5a2ff",
+   "#76c5ff"
+  ],
+  "basalt-lemon": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#e2fa76",
+   "#62efb3"
+  ],
+  "basalt-coral": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#ff988e",
+   "#ffd35a"
+  ],
+  "basalt-frost": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#cafaff",
+   "#87a9ff"
+  ],
+  "basalt-lilac": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#ebadff",
+   "#ffa8b3"
+  ],
+  "basalt-peach": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#ffc39b",
+   "#ff87ba"
+  ],
+  "basalt-pool": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#4eeae6",
+   "#be91ff"
+  ],
+  "basalt-pearl": [
+   "#191925",
+   "#f9f9ff",
+   "#c1c2da",
+   "#f9ecd4",
+   "#9dc9de"
+  ],
+  "linen-jade": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#007258",
+   "#456900"
+  ],
+  "linen-sky": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#04549a",
+   "#007875"
+  ],
+  "linen-marigold": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#955000",
+   "#a23000"
+  ],
+  "linen-rose": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#a91f56",
+   "#944e13"
+  ],
+  "linen-violet": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#6b38b6",
+   "#155f9d"
+  ],
+  "linen-lemon": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#686400",
+   "#006c52"
+  ],
+  "linen-coral": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#b2362f",
+   "#7f5202"
+  ],
+  "linen-frost": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#036679",
+   "#35489e"
+  ],
+  "linen-lilac": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#8c229f",
+   "#aa2f49"
+  ],
+  "linen-peach": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#933d0a",
+   "#aa2158"
+  ],
+  "linen-pool": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#006b72",
+   "#783fa5"
+  ],
+  "linen-pearl": [
+   "#fff7eb",
+   "#251811",
+   "#725848",
+   "#564432",
+   "#285379"
+  ],
+  "fog-jade": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#007258",
+   "#456900"
+  ],
+  "fog-sky": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#04549a",
+   "#007875"
+  ],
+  "fog-marigold": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#955000",
+   "#a23000"
+  ],
+  "fog-rose": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#a91f56",
+   "#944e13"
+  ],
+  "fog-violet": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#6b38b6",
+   "#155f9d"
+  ],
+  "fog-lemon": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#686400",
+   "#006c52"
+  ],
+  "fog-coral": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#b2362f",
+   "#7f5202"
+  ],
+  "fog-frost": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#036679",
+   "#35489e"
+  ],
+  "fog-lilac": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#8c229f",
+   "#aa2f49"
+  ],
+  "fog-peach": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#933d0a",
+   "#aa2158"
+  ],
+  "fog-pool": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#006b72",
+   "#783fa5"
+  ],
+  "fog-pearl": [
+   "#eff6ff",
+   "#101e37",
+   "#465b72",
+   "#564432",
+   "#285379"
+  ]
+ }
+]

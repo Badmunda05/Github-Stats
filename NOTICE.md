@@ -11,3 +11,5 @@ On 2026-12-31 we integrated these files with Studio, replaced the artwork, added
 On 2026-12-31 we also added 12 cute themes, `public/cute.css`, a new mascot drawing and `/api/themes`.
 
 On 2026-12-31 we replaced the cute stylesheet and mascot with `public/ios.css`, an app icon and an endpoint console on the home page.
+
+On 2027-01-01 the application and editor were rewritten in Rust from Badmunda05/Github-Stats at 631c05a4e017a93bde1fa707f8ee09a5c77a0da0. Theme palettes, badge artwork, mascot and portions of iOS styling were retained. Earlier JavaScript and TypeScript entries describe the previous implementation.

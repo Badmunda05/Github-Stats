@@ -1,8 +1,7 @@
 services:
   - type: web
-    name: pbx-github-stats
-    runtime: node
+    name: github-stats
+    runtime: docker
     plan: free
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: node server.js
-    healthCheckPath: /
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health

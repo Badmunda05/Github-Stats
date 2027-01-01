@@ -1,0 +1,147 @@
+use super::*;
+#[test]
+fn username_bounds() {
+    for u in ["", "a--b", "/repo", "-a", "a-", "x:y", "<script>"] {
+        assert!(!valid(u))
+    }
+    assert!(valid(&"a".repeat(39)));
+    assert!(!valid(&"a".repeat(40)));
+}
+#[test]
+fn owner_and_repository() {
+    assert_eq!(slug("a", "https://github.com/a/b/").unwrap(), ("a", "b"));
+    for r in ["..", "a/../b", "../foo", "x?a=1", "a/."] {
+        assert!(slug("a", r).is_err())
+    }
+}
+#[test]
+fn all_editors_are_native() {
+    for studio in [true, false] {
+        assert_eq!(THEMES[studio as usize].len(), if studio { 91 } else { 79 });
+        for k in if studio {
+            STUDIO.to_vec()
+        } else {
+            CARDS.iter().map(|x| x.0).collect()
+        } {
+            let html = editor::html(
+                &HeaderMap::new(),
+                &Q::from([("card".into(), k.into())]),
+                studio,
+            );
+            assert!(!html.contains("<script"));
+            assert!(!html.contains("onclick"));
+            assert!(html.contains(if studio { "/api/card?" } else { "/api/" }));
+            assert!(html.contains("Generate preview"));
+        }
+    }
+}
+#[test]
+fn untrusted_text_is_inert() {
+    let value = "</textarea><script>alert(1)</script>";
+    let q = Q::from([
+        ("text".into(), value.into()),
+        ("card".into(), "typing".into()),
+    ]);
+    let html = editor::html(&HeaderMap::new(), &q, false);
+    assert!(!html.contains("<script>"));
+    let art = cards::render(
+        "typing",
+        &json!({"message":value}),
+        &q,
+        &THEMES[0]["jamun"],
+        false,
+    );
+    assert!(art.contains("&lt;script&gt;"));
+    assert!(!art.contains("<script>"));
+}
+#[test]
+fn gallery_counts() {
+    let html = editor::html(&HeaderMap::new(), &Q::new(), false);
+    assert_eq!(html.matches("class=\"ep\"").count(), 21);
+    assert_eq!(CARDS.len(), 20)
+}
+#[test]
+fn calendar_handles_yesterday() {
+    let mut body = String::new();
+    for (i, n) in ["1,210", "2", "No"].iter().enumerate() {
+        body += &format!(
+            r#"<td id="a{i}" data-date="2026-12-0{}"></td><tool-tip for="a{i}">{n} contributions</tool-tip>"#,
+            i + 1
+        )
+    }
+    let cal = data::calendar(&body).unwrap();
+    assert_eq!(cal["longest"], 2);
+    assert_eq!(cal["current"], 2);
+    assert_eq!(cal["total"], 1212);
+    assert!(data::calendar(&body.replace("-03", "-05")).is_err());
+    assert!(data::calendar("").is_err())
+}
+#[test]
+fn pins_exclude_popular() {
+    let s = r#"<h2>Pinned</h2><div class="pinned-item-list-item-content"><a href="/badmunda05/cppgram">cppgram</a></li>"#;
+    assert_eq!(data::pins(s).len(), 1);
+    assert!(data::pins(&s.replace("Pinned", "Popular")).is_empty())
+}
+#[test]
+fn ranking_excludes_forks_and_private() {
+    let rows:Vec<_>=[("one",1,false,false),("two",50,false,false),("hidden",80,true,false),("copy",82,false,true)].into_iter().map(|(n,s,p,f)|json!({"name":n,"stargazers_count":s,"private":p,"fork":f,"language":"Rust"})).collect();
+    let summary = data::summarize(&json!({"login":"test","public_repos":3}), &rows, false);
+    assert_eq!(summary["stars"], 51);
+    assert_eq!(summary["top"][0]["name"], "two");
+    assert_eq!(summary["languages"][0][1], 2)
+}
+#[test]
+fn links_not_sent_to_badges() {
+    let q = Q::from([
+        ("gmail".into(), "mail@example.com".into()),
+        ("telegram".into(), "@dev".into()),
+        ("card".into(), "contact".into()),
+    ]);
+    let html = editor::html(&HeaderMap::new(), &q, false);
+    assert!(html.contains("mailto:mail@example.com"));
+    assert!(html.contains("https://t.me/dev"));
+    assert!(!social::badges(&q).unwrap().contains("example.com"));
+    assert!(social::links(&Q::from([(
+        "twitter".into(),
+        "https://evil.invalid/dev".into()
+    )]))
+    .is_err());
+}
+#[test]
+fn view_preview_is_read_only() {
+    let page = editor::html(
+        &HeaderMap::new(),
+        &Q::from([("card".into(), "views".into())]),
+        false,
+    );
+    assert!(page.contains("preview=1"));
+    assert!(!page
+        .split("<textarea")
+        .nth(1)
+        .unwrap()
+        .contains("preview=1"))
+}
+#[test]
+fn palettes_render_static() {
+    for (i, set) in THEMES.iter().enumerate() {
+        for p in set.values() {
+            let art = cards::render(
+                "profile",
+                &json!({"login":"demo","bio":"<test>"}),
+                &Q::from([("animate".into(), "false".into())]),
+                p,
+                i == 1,
+            );
+            assert!(art.contains("&lt;test&gt;"));
+            assert!(!art.contains("@keyframes"));
+        }
+    }
+}
+#[test]
+fn social_icons() {
+    for [n, _, _] in social::BADGES.iter() {
+        let svg = social::badges(&Q::from([("platform".into(), n.clone())])).unwrap();
+        assert!(svg.contains("width=\"152\""));
+        assert!(svg.contains(&n.to_uppercase()))
+    }
+}

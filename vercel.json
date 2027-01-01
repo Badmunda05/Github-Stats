@@ -1,42 +1,7 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "outputDirectory": "public",
-  "functions": {
-    "api/card.js": {
-      "maxDuration": 60
-    },
-    "api/*.ts": {
-      "maxDuration": 60
-    }
-  },
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    }
-  ],
   "rewrites": [
-    {
-      "source": "/api/contrib",
-      "destination": "/api/contribution-act"
-    },
-    {
-      "source": "/api/contrib-act",
-      "destination": "/api/contribution-act"
-    },
-    {
-      "source": "/api/contributions",
-      "destination": "/api/contribution-act"
-    }
+    {"source": "/", "destination": "/api/handler?__path="},
+    {"source": "/:path*", "destination": "/api/handler?__path=:path*"}
   ]
 }
