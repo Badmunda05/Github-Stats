@@ -17,7 +17,10 @@ fn owner_and_repository() {
 #[test]
 fn all_editors_are_native() {
     for studio in [true, false] {
-        assert_eq!(THEMES[studio as usize].len(), if studio { 91 } else { 79 });
+        assert_eq!(
+            THEMES[studio as usize].len(),
+            if studio { 190 } else { 115 }
+        );
         for k in if studio {
             STUDIO.to_vec()
         } else {
@@ -57,8 +60,8 @@ fn untrusted_text_is_inert() {
 #[test]
 fn gallery_counts() {
     let html = editor::html(&HeaderMap::new(), &Q::new(), false);
-    assert_eq!(html.matches("class=\"ep\"").count(), 21);
-    assert_eq!(CARDS.len(), 20)
+    assert_eq!(html.matches("class=\"ep\"").count(), 23);
+    assert_eq!(CARDS.len(), 22)
 }
 #[test]
 fn calendar_handles_yesterday() {
@@ -143,5 +146,59 @@ fn social_icons() {
         let svg = social::badges(&Q::from([("platform".into(), n.clone())])).unwrap();
         assert!(svg.contains("width=\"152\""));
         assert!(svg.contains(&n.to_uppercase()))
+    }
+}
+#[test]
+fn grade_card_renders_and_escapes() {
+    let p = &THEMES[0]["op_god_mode"];
+    let g = grade::profile("a<b", &json!({"commits":900,"stars":50}));
+    let art = cards::render(
+        "grade",
+        &g,
+        &Q::from([("title".into(), "<t>".into())]),
+        p,
+        false,
+    );
+    assert!(art.starts_with("<svg") && art.ends_with("</svg>"));
+    assert!(art.contains("&lt;t&gt;") && art.contains("@a&lt;b"));
+    assert!(!art.contains("<t>"));
+}
+#[test]
+fn versus_card_names_the_leader() {
+    let p = &THEMES[0]["cyberpunk"];
+    let v = json!({
+        "a": grade::profile("alpha", &json!({})),
+        "b": grade::profile("badxd", &json!({"stars":300})),
+        "rows": [{"key":"stars","label":"Stars","a":5,"b":9,"winner":"b"}],
+        "wins": {"a":0,"b":1},
+        "winner": "b"
+    });
+    let art = cards::render(
+        "vs",
+        &v,
+        &Q::from([("title".into(), "<x>".into())]),
+        p,
+        false,
+    );
+    assert!(art.contains("&lt;x&gt;"));
+    assert!(art.contains("@badxd leads 1–0"));
+    assert!(art.contains("@alpha"));
+}
+#[test]
+fn every_theme_has_a_border_and_radius() {
+    for set in THEMES.iter() {
+        for (name, p) in set {
+            assert!(p.bg.starts_with('#'), "{name}");
+            assert!(p.border.len() >= 4, "{name}");
+            assert!(p.radius <= 32, "{name}");
+        }
+    }
+    for name in [
+        "hacker_matrix",
+        "cute_girl_kawaii",
+        "game_level_up",
+        "op_legendary_gold",
+    ] {
+        assert!(THEMES[0].contains_key(name), "{name}");
     }
 }

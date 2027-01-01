@@ -19,13 +19,49 @@ use std::{
 mod cards;
 mod data;
 mod editor;
+mod grade;
 mod social;
 type Q = BTreeMap<String, String>;
 type Result<T> = std::result::Result<T, &'static str>;
-type Palette = [String; 5];
-static THEMES: LazyLock<[BTreeMap<String, Palette>; 2]> =
-    LazyLock::new(|| serde_json::from_str(include_str!("themes.json")).unwrap());
-const CARDS: [(&str, &str, &str); 20] = [
+#[derive(Clone, Debug)]
+pub struct Palette {
+    pub bg: String,
+    pub bg2: String,
+    pub fg: String,
+    pub muted: String,
+    pub a: String,
+    pub b: String,
+    pub border: String,
+    pub radius: usize,
+}
+impl Palette {
+    fn from_json(v: &V) -> Palette {
+        let s = |k: &str| v[k].as_str().unwrap_or("#000000").to_owned();
+        Palette {
+            bg: s("bg"),
+            bg2: v["bg2"].as_str().map_or_else(|| s("bg"), str::to_owned),
+            fg: s("fg"),
+            muted: s("muted"),
+            a: s("a"),
+            b: s("b"),
+            border: s("border"),
+            radius: v["radius"].as_u64().unwrap_or(12) as usize,
+        }
+    }
+}
+fn palette_set(v: &V) -> BTreeMap<String, Palette> {
+    v.as_object()
+        .unwrap()
+        .iter()
+        .map(|(k, p)| (k.clone(), Palette::from_json(p)))
+        .collect()
+}
+// [card themes, studio themes], built from src/themes.json
+static THEMES: LazyLock<[BTreeMap<String, Palette>; 2]> = LazyLock::new(|| {
+    let v: V = serde_json::from_str(include_str!("themes.json")).unwrap();
+    [palette_set(&v["cards"]), palette_set(&v["studio"])]
+});
+const CARDS: [(&str, &str, &str); 22] = [
     ("stats", "Stats", "📈"),
     ("profile", "Profile", "👤"),
     ("views", "Profile Views", "👁️"),
@@ -46,6 +82,8 @@ const CARDS: [(&str, &str, &str); 20] = [
     ("repo", "Repository", "📦"),
     ("typing", "Typing", "⌨️"),
     ("quote", "Code Quote", "💬"),
+    ("grade", "Grade", "🎓"),
+    ("vs", "Versus", "⚔️"),
 ];
 const STUDIO: [&str; 12] = [
     "profile",
@@ -172,15 +210,18 @@ async fn api(
         if k == "contributors" {
             return social::people(&app, u, &q).await;
         }
-        let v = data::load(
-            &app,
-            u,
-            k,
-            &q,
-            studio,
-            method == Method::HEAD || param(&q, "preview", "0") == "1",
-        )
-        .await?;
+        let read = method == Method::HEAD || param(&q, "preview", "0") == "1";
+        let v = match k {
+            "grade" => grade::profile(u, &data::load(&app, u, "stats", &q, false, read).await?),
+            "vs" => {
+                let rival = param(&q, "vs", "");
+                if !valid(rival) {
+                    return Err("Enter a valid second username in vs");
+                }
+                grade::versus(&app, u, rival, &q, read).await?
+            }
+            _ => data::load(&app, u, k, &q, studio, read).await?,
+        };
         if json_out {
             return Ok(v.to_string());
         }
@@ -229,6 +270,18 @@ fn page(h: HeaderMap, q: Q, studio: bool) -> Response {
         false,
     )
 }
+// Palettes for the live studio page, one JS array per theme: [bg, title, sub, accent, accent2].
+fn themes_js() -> String {
+    let mut out = String::from("export const themes = {\n");
+    for (name, p) in THEMES[1].iter() {
+        out += &format!(
+            "  {}: {},\n",
+            V::String(name.clone()),
+            json!([p.bg, p.fg, p.muted, p.a, p.b])
+        );
+    }
+    out + "};\n"
+}
 pub fn router() -> Router {
     let router = Router::new()
         .route(
@@ -252,6 +305,61 @@ pub fn router() -> Router {
                     "text/css",
                     include_str!("../public/style.css").into(),
                     true,
+                )
+            }),
+        )
+        .route(
+            "/ios.css",
+            get(|| async {
+                reply(
+                    200,
+                    "text/css",
+                    include_str!("../public/ios.css").into(),
+                    true,
+                )
+            }),
+        )
+        .route(
+            "/studio",
+            get(|| async {
+                reply(
+                    200,
+                    "text/html",
+                    include_str!("../public/studio-live.html").into(),
+                    true,
+                )
+            }),
+        )
+        .route(
+            "/terminal.css",
+            get(|| async {
+                reply(
+                    200,
+                    "text/css",
+                    include_str!("../public/terminal.css").into(),
+                    true,
+                )
+            }),
+        )
+        .route(
+            "/themes.js",
+            get(|| async { reply(200, "text/javascript", themes_js(), true) }),
+        )
+        .route(
+            "/s.png",
+            get(|| async {
+                (
+                    [(axum::http::header::CONTENT_TYPE, "image/png")],
+                    &include_bytes!("../public/s.png")[..],
+                )
+            }),
+        )
+        .route(
+            "/hero.jpg",
+            get(|| async {
+                (
+                    [(axum::http::header::CONTENT_TYPE, "image/jpeg")],
+                    &include_bytes!("../public/hero.jpg")[..],
                 )
             }),
         )

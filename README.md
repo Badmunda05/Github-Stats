@@ -16,14 +16,16 @@ Open [the console](http://localhost:3000/) or [Studio](http://localhost:3000/stu
 
 - `/api/stats?username=Badmunda05` returns a profile stats card.
 - `/api/card?username=Badmunda05&type=streak&format=json` returns Studio data. Change `json` to `svg` for an image.
-- `/api/themes` lists both palettes. `/health` checks the server.
+- `/api/grade?username=Badmunda05` returns a letter grade (S+ to D) from public activity, stars, followers and repositories.
+- `/api/vs?username=Badmunda05&vs=badxd` compares two public profiles metric by metric and names the leader.
+- `/api/themes` lists both palettes. `/health` checks the server. `/ios.css` is the console stylesheet.
 
-The console provides 20 card paths under `/api/`.
+The console provides 22 card paths under `/api/`. Themes: 115 for cards and 190 for Studio, including the hacker, cute girl, game and op sets.
 
 ```text
 stats profile views langstack top-repos streak contact contributors
 activity contribution-act followers stars forks pinned trophies
-banner about repo typing quote
+banner about repo typing quote grade vs
 ```
 
 Studio supports profile, stats, languages, projects, repo, activity, banner, pinned, streak, contributions, trophies and typing. Use the editor for card-specific inputs. Only include information you want visible in public contact links.
@@ -52,3 +54,16 @@ cargo test --locked --test http live_cards -- --ignored
 The last command uses live GitHub data. Local checks cover the Rust server and handler compilation. Docker, hosted deployments and external Redis need separate smoke tests.
 
 See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+
+## Examples
+
+These were rendered from sample data with the current cards, not from a live GitHub account.
+
+![Stats](examples/stats.svg)
+![Pinned](examples/pinned.svg)
+![Trophies](examples/trophies.svg)
+![Typing](examples/typing.svg)
+![Grade](examples/grade.svg)
+![Versus](examples/vs.svg)
+
+The live studio is at `/studio`. It previews every card and every studio theme, and it exports Markdown, SVG or JSON.

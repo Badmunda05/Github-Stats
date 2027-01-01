@@ -45,8 +45,8 @@ fn typing(v: &V, q: &Q, p: &Palette) -> String {
         .map(|s| short(s.trim(), 90))
         .collect();
     let motion = param(q, "animate", "true") != "false";
-    let colors: Vec<_> = param(q, "color", &p[3]).split(',').collect();
-    let a = hex(colors[0], &p[3]);
+    let colors: Vec<_> = param(q, "color", &p.a).split(',').collect();
+    let a = hex(colors[0], &p.a);
     let b = hex(colors.get(1).unwrap_or(&""), &a);
     let mut body = format!(
         r#"<defs><linearGradient id="ink"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>"#
@@ -106,10 +106,25 @@ fn typing(v: &V, q: &Q, p: &Palette) -> String {
     svg(w, h, "Typing", &body)
 }
 pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
+    if k == "grade" {
+        return grade_card(v, q, p);
+    }
+    if k == "vs" {
+        return vs_card(v, q, p);
+    }
     if k == "typing" {
         return typing(v, q, p);
     }
-    let [bg, fg, muted, a, b] = p;
+    let Palette {
+        bg,
+        bg2,
+        fg,
+        muted,
+        a,
+        b,
+        border,
+        ..
+    } = p;
     let user = v["login"].as_str().unwrap_or("");
     let name = CARDS.iter().find(|t| t.0 == k).unwrap().1;
     let hidden = |key: &str| {
@@ -118,7 +133,7 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
             .any(|s| s.trim().eq_ignore_ascii_case(key))
     };
     let hide_title = param(q, "hide_title", "false") == "true";
-    let radius = num(q, "border_radius", 18, 0, 32);
+    let radius = num(q, "border_radius", p.radius, 0, 32);
     let mut w = 760;
     let mut h;
     let mut art = String::new();
@@ -489,9 +504,179 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
         h,
         name,
         &format!(
-            r#"{motion}<defs><linearGradient id="line"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="halo"><stop stop-color="{b}" stop-opacity=".23"/><stop offset="1" stop-color="{b}" stop-opacity="0"/></radialGradient><clipPath id="frame"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath></defs><g clip-path="url(#frame)"><rect width="{w}" height="{h}" fill="{bg}"/><ellipse cx="{w}" cy="0" rx="490" ry="330" fill="url(#halo)"/><g class="art">{art}</g></g><rect x="1" y="1" width="{}" height="{}" rx="{radius}" stroke="url(#line)" stroke-opacity=".6" fill="none"/>"#,
+            r#"{motion}<defs><linearGradient id="bgg" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="{bg2}"/></linearGradient><linearGradient id="line"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="halo"><stop stop-color="{b}" stop-opacity=".23"/><stop offset="1" stop-color="{b}" stop-opacity="0"/></radialGradient><clipPath id="frame"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath></defs><g clip-path="url(#frame)"><rect width="{w}" height="{h}" fill="url(#bgg)"/><ellipse cx="{w}" cy="0" rx="490" ry="330" fill="url(#halo)"/><g class="art">{art}</g></g><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="{border}" stroke-opacity=".35"/><rect x="1" y="1" width="{}" height="{}" rx="{radius}" stroke="url(#line)" stroke-opacity=".6" fill="none"/>"#,
+            w - 2,
+            h - 2,
             w - 2,
             h - 2
         ),
     )
+}
+fn text_at(x: usize, y: usize, size: usize, color: &str, anchor: &str, value: &str) -> String {
+    format!(
+        r#"<text x="{x}" y="{y}" font-size="{size}" font-weight="600" fill="{color}" text-anchor="{anchor}">{}</text>"#,
+        esc(value)
+    )
+}
+fn frame(w: usize, h: usize, p: &Palette, title: &str, art: &str) -> String {
+    let Palette {
+        bg,
+        bg2,
+        a,
+        b,
+        border,
+        radius,
+        ..
+    } = p;
+    svg(
+        w,
+        h,
+        title,
+        &format!(
+            r#"<defs><linearGradient id="bgg" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="{bg2}"/></linearGradient><linearGradient id="line"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><clipPath id="frame"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath></defs><g clip-path="url(#frame)"><rect width="{w}" height="{h}" fill="url(#bgg)"/>{art}</g><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="{border}" stroke-opacity=".35"/><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="url(#line)" stroke-opacity=".6"/>"#,
+            w - 2,
+            h - 2,
+            w - 2,
+            h - 2
+        ),
+    )
+}
+fn grade_card(v: &V, q: &Q, p: &Palette) -> String {
+    let Palette { fg, muted, a, .. } = p;
+    let user = v["login"].as_str().unwrap_or("");
+    let metrics = v["metrics"].as_array().cloned().unwrap_or_default();
+    let score = v["score"].as_f64().unwrap_or(0.0);
+    let letter = v["grade"].as_str().unwrap_or("D");
+    let w = 560usize;
+    let h = (140 + metrics.len() * 34).max(280);
+    let circumference = 2.0 * std::f64::consts::PI * 58.0;
+    let (cx, cy) = (104usize, 156usize);
+    let mut art = label(28, 44, 22, fg, param(q, "title", "Grade"));
+    art += &text_at(w - 28, 44, 15, a, "end", &format!("@{user}"));
+    art += &format!(
+        r#"<circle cx="{cx}" cy="{cy}" r="58" fill="none" stroke="{a}" stroke-opacity=".15" stroke-width="12"/>"#
+    );
+    art += &format!(
+        r#"<circle cx="{cx}" cy="{cy}" r="58" fill="none" stroke="url(#line)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{:.2} {:.2}" transform="rotate(-90 {cx} {cy})"/>"#,
+        circumference * score.clamp(0.0, 100.0) / 100.0,
+        circumference
+    );
+    art += &text_at(cx, cy + 16, 46, fg, "middle", letter);
+    art += &text_at(
+        cx,
+        cy + 86,
+        14,
+        muted,
+        "middle",
+        &format!("score {score:.1}"),
+    );
+    for (i, m) in metrics.iter().enumerate() {
+        let y = 92 + i * 34;
+        let share = m["share"].as_f64().unwrap_or(0.0).clamp(0.0, 100.0);
+        art += &label(220, y, 14, muted, m["label"].as_str().unwrap_or(""));
+        art += &format!(
+            r#"<rect x="340" y="{}" width="120" height="8" rx="4" fill="{a}" opacity=".14"/>"#,
+            y - 9
+        );
+        art += &format!(
+            r#"<rect x="340" y="{}" width="{:.1}" height="8" rx="4" fill="url(#line)"/>"#,
+            y - 9,
+            120.0 * share / 100.0
+        );
+        art += &text_at(w - 28, y, 14, a, "end", &m["value"].to_string());
+    }
+    frame(w, h, p, "Grade", &art)
+}
+fn vs_card(v: &V, q: &Q, p: &Palette) -> String {
+    let Palette {
+        fg, muted, a, b, ..
+    } = p;
+    let w = 720usize;
+    let rows = v["rows"].as_array().cloned().unwrap_or_default();
+    let h = 206 + rows.len() * 44 + 20;
+    let (ga, gb) = (&v["a"], &v["b"]);
+    let name_a = ga["login"].as_str().unwrap_or("");
+    let name_b = gb["login"].as_str().unwrap_or("");
+    let wins = |k: &str| v["wins"][k].as_u64().unwrap_or(0);
+    let headline = match v["winner"].as_str().unwrap_or("tie") {
+        "a" => format!("@{name_a} leads {}–{}", wins("a"), wins("b")),
+        "b" => format!("@{name_b} leads {}–{}", wins("b"), wins("a")),
+        _ => format!("Even at {}–{}", wins("a"), wins("b")),
+    };
+    let mut art = label(28, 44, 22, fg, param(q, "title", "Versus"));
+    art += &text_at(28, 92, 20, a, "start", &format!("@{name_a}"));
+    art += &text_at(w - 28, 92, 20, b, "end", &format!("@{name_b}"));
+    art += &text_at(w / 2, 92, 14, muted, "middle", "VS");
+    art += &text_at(28, 140, 40, a, "start", ga["grade"].as_str().unwrap_or("D"));
+    art += &text_at(
+        w - 28,
+        140,
+        40,
+        b,
+        "end",
+        gb["grade"].as_str().unwrap_or("D"),
+    );
+    art += &text_at(
+        28,
+        166,
+        13,
+        muted,
+        "start",
+        &format!("score {:.1}", ga["score"].as_f64().unwrap_or(0.0)),
+    );
+    art += &text_at(
+        w - 28,
+        166,
+        13,
+        muted,
+        "end",
+        &format!("score {:.1}", gb["score"].as_f64().unwrap_or(0.0)),
+    );
+    art += &text_at(w / 2, 140, 16, fg, "middle", &headline);
+    for (i, r) in rows.iter().enumerate() {
+        let y = 206 + i * 44;
+        let (x, z) = (r["a"].as_u64().unwrap_or(0), r["b"].as_u64().unwrap_or(0));
+        let max = x.max(z).max(1) as f64;
+        let (wa, wb) = (200.0 * x as f64 / max, 200.0 * z as f64 / max);
+        let winner = r["winner"].as_str().unwrap_or("tie");
+        let (left, right) = (
+            if winner == "a" {
+                a.as_str()
+            } else {
+                muted.as_str()
+            },
+            if winner == "b" {
+                b.as_str()
+            } else {
+                muted.as_str()
+            },
+        );
+        let (lo, ro) = match winner {
+            "a" => (1.0, 0.35),
+            "b" => (0.35, 1.0),
+            _ => (0.6, 0.6),
+        };
+        let mid = w / 2;
+        art += &text_at(
+            mid,
+            y,
+            13,
+            muted,
+            "middle",
+            r["label"].as_str().unwrap_or(""),
+        );
+        art += &format!(
+            r#"<rect x="{:.1}" y="{}" width="{wa:.1}" height="8" rx="4" fill="{left}" opacity="{lo}"/>"#,
+            mid as f64 - 12.0 - wa,
+            y + 8
+        );
+        art += &format!(
+            r#"<rect x="{}" y="{}" width="{wb:.1}" height="8" rx="4" fill="{right}" opacity="{ro}"/>"#,
+            mid + 12,
+            y + 8
+        );
+        art += &text_at(mid - 222, y + 16, 14, left, "end", &x.to_string());
+        art += &text_at(mid + 222, y + 16, 14, right, "start", &z.to_string());
+    }
+    frame(w, h, p, "Versus", &art)
 }

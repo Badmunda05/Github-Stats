@@ -64,6 +64,11 @@ fn card_path(k: &str, q: &Q, studio: bool) -> String {
     format!("/api/{}?{}", if studio { "card" } else { k }, enc(&opts))
 }
 pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
+    let look = if param(q, "look", "") == "terminal" {
+        r#"<link rel="stylesheet" href="/terminal.css">"#
+    } else {
+        ""
+    };
     let base = origin(h);
     let route = if studio { "/studio.html" } else { "/" };
     let other = if studio { "/" } else { "/studio.html" };
@@ -182,6 +187,7 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
                 .into()
             }
             "contributors" => inputs.push(("limit", "Avatars · 1 to 24", "12")),
+            "vs" => inputs.push(("vs", "Compare with (GitHub username)", "badxd")),
             "top-repos" | "activity" => inputs.push(("limit", "Rows · 1 to 10", "5")),
             "trophies" => inputs.push(("columns", "Columns · 2 to 4", "4")),
             "streak" | "contribution-act" => {
@@ -219,7 +225,8 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
             if k != "typing" {
                 inputs.push(("border_radius", "Corner radius", "18"))
             }
-            let [_, _, _, c, d] = &themes[if theme == "random" { "jamun" } else { theme }];
+            let pal = &themes[if theme == "random" { "jamun" } else { theme }];
+            let (c, d) = (&pal.a, &pal.b);
             fields += &format!(
                 r#"<div class="sample" style="background:linear-gradient(100deg,{c},{d})"></div>"#
             );
@@ -342,9 +349,9 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
     let n = list.len();
     let total = themes.len();
     format!(
-        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Stats · {label}</title><link rel="icon" href="/phantom.svg"><link rel="stylesheet" href="/style.css"></head>
-<body><main><header><a class="brand" href="/"><img src="/phantom.svg" width="38" height="38" alt="">GitHub Stats</a><a href="{other}?u={user}">{switch}</a><a href="https://github.com/Badmunda05/Github-Stats" aria-label="GitHub repository">★</a><label class="mode" title="Toggle appearance"><input form="settings" type="checkbox" name="mode" value="dark" {dark} aria-label="Dark mode">◐</label></header>
-<section class="hero"><h1>GitHub stats, <em>{style}</em></h1><p>Turn a public profile into an animated card for your README.</p>
+        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Stats · {label}</title><link rel="icon" href="/s.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ios.css">{look}</head>
+<body><main><header><a class="brand" href="/"><img src="/s.png" width="38" height="38" alt="">GitHub Stats</a><a href="/studio">Live studio</a><a href="/?look=terminal">Terminal</a><a href="{other}?u={user}">{switch}</a><a href="https://github.com/Badmunda05/Github-Stats" aria-label="GitHub repository">★</a><label class="mode" title="Toggle appearance"><input form="settings" type="checkbox" name="mode" value="dark" {dark} aria-label="Dark mode">◐</label></header>
+<section class="hero"><h1>GitHub stats, <em>{style}</em></h1><p>Turn a public profile into an animated card for your README.</p><img src="/hero.jpg" alt="" style="width:100%;max-width:720px;border-radius:22px;margin:8px 0 18px;display:block">
 <form class="user" action="{route}"><span>@</span><input name="u" aria-label="GitHub username" value="{user}" maxlength="39" required pattern="[a-zA-Z0-9\-]+"><input type="hidden" name="card" value="{kind}"><input type="hidden" name="theme" value="{theme}"><button>Generate →</button></form></section>
 <section class="console"><div class="bar"><span></span><span></span><span></span><b>Console</b><em class="up">Rust API</em></div><div class="nums"><div><small>Card endpoints</small><strong>{n}</strong></div><div><small>Themes</small><strong>{total}</strong></div></div><div class="eps">{tiles}</div></section>
 <section id="editor"><form class="panel" id="settings" action="{route}#editor" method="{post}"><h2>{label}</h2><label>GitHub username<input name="u" value="{user}" maxlength="39" required></label><input type="hidden" name="card" value="{kind}">{fields}<button>Generate preview →</button></form>
