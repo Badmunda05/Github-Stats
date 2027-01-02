@@ -64,11 +64,6 @@ fn card_path(k: &str, q: &Q, studio: bool) -> String {
     format!("/api/{}?{}", if studio { "card" } else { k }, enc(&opts))
 }
 pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
-    let look = if param(q, "look", "") == "terminal" {
-        r#"<link rel="stylesheet" href="/terminal.css">"#
-    } else {
-        ""
-    };
     let base = origin(h);
     let route = if studio { "/studio.html" } else { "/" };
     let other = if studio { "/" } else { "/studio.html" };
@@ -106,28 +101,40 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
         "jamun"
     };
     let mut tiles = String::new();
-    let colors = [
-        "#ff9500,#ff3b30",
-        "#007aff,#5ac8fa",
-        "#32ade6,#5856d6",
-        "#5856d6,#af52de",
-        "#af52de,#ff2d55",
-        "#ff3b30,#ff9500",
-        "#00a593,#007aff",
-        "#34c759,#00a798",
-    ];
-    for (i, (path, title, icon)) in list.iter().enumerate() {
-        tiles += &format!(
-            r##"<a class="ep" style="--g:{}" href="{route}?u={user}&amp;card={path}&amp;theme={theme}#editor"><i>{icon}</i><b>{title}</b><code>{}</code></a>"##,
-            colors[i % 8],
-            if studio {
-                format!("type={path}")
-            } else {
-                format!("/api/{path}")
-            }
+    let mut palette = String::new();
+    // Only carry public card settings into theme links, never contact form data.
+    let mut selection = if matches!(k, "contact" | "contributors") {
+        Q::from([("card".into(), "profile".into())])
+    } else {
+        q.iter()
+            .filter(|(key, value)| key.len() <= 32 && value.len() <= 512)
+            .take(32)
+            .map(|(key, value)| (key.clone(), value.clone()))
+            .collect::<Q>()
+    };
+    selection.insert("u".into(), user.into());
+    for (name, p) in themes {
+        selection.insert("theme".into(), name.clone());
+        palette += &format!(
+            r#"<a href="{route}?{}#editor" aria-current="{}"><i style="background:linear-gradient(115deg,{} 45%,{} 45% 72%,{} 72%)"></i>{}</a>"#,
+            esc(&enc(&selection)),
+            name == theme,
+            p.bg,
+            p.a,
+            p.b,
+            esc(&name.replace(['_', '-'], " "))
         );
     }
-    tiles += r#"<a class="ep" style="--g:#34c759,#007aff" href="/api/themes"><i>🎨</i><b>Themes</b><code>/api/themes</code></a>"#;
+    for (path, title, _) in &list {
+        let endpoint = if studio {
+            format!("type={path}")
+        } else {
+            format!("/api/{path}")
+        };
+        tiles += &format!(
+            r#"<a class="ep" href="{route}?u={user}&amp;card={path}&amp;theme={theme}#editor"><b>{title}</b><code>{endpoint}</code></a>"#
+        );
+    }
     let mut fields = String::new();
     let mut opts = Q::from([
         ("username".into(), user.to_string()),
@@ -187,7 +194,7 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
                 .into()
             }
             "contributors" => inputs.push(("limit", "Avatars · 1 to 24", "12")),
-            "vs" => inputs.push(("vs", "Compare with (GitHub username)", "badxd")),
+            "vs" => inputs.push(("vs", "Compare with (GitHub username)", "cntox")),
             "top-repos" | "activity" => inputs.push(("limit", "Rows · 1 to 10", "5")),
             "trophies" => inputs.push(("columns", "Columns · 2 to 4", "4")),
             "streak" | "contribution-act" => {
@@ -221,6 +228,7 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
                 .map(String::as_str)
                 .chain(["random"])
                 .collect::<Vec<_>>();
+            fields += r#"<button class="browse" type="button" popovertarget="themes">Browse themes</button>"#;
             fields += &choices("theme", "Theme", &names, theme);
             if k != "typing" {
                 inputs.push(("border_radius", "Corner radius", "18"))
@@ -345,15 +353,15 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
     } else {
         String::new()
     };
-    let style = if studio { "Studio" } else { "your style." };
+    let style = if studio { "Studio" } else { "Stats" };
     let n = list.len();
     let total = themes.len();
     format!(
-        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Stats · {label}</title><link rel="icon" href="/s.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ios.css">{look}</head>
-<body><main><header><a class="brand" href="/"><img src="/s.png" width="38" height="38" alt="">GitHub Stats</a><a href="/studio">Live studio</a><a href="/?look=terminal">Terminal</a><a href="{other}?u={user}">{switch}</a><a href="https://github.com/Badmunda05/Github-Stats" aria-label="GitHub repository">★</a><label class="mode" title="Toggle appearance"><input form="settings" type="checkbox" name="mode" value="dark" {dark} aria-label="Dark mode">◐</label></header>
-<section class="hero"><h1>GitHub stats, <em>{style}</em></h1><p>Turn a public profile into an animated card for your README.</p><img src="/hero.jpg" alt="" style="width:100%;max-width:720px;border-radius:22px;margin:8px 0 18px;display:block">
+        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Stats · {label}</title><link rel="icon" href="/s.png"><link rel="stylesheet" href="/style.css?v=3"><link rel="stylesheet" href="/ios.css?v=3"></head>
+<body><main><header><a class="brand" href="/"><img src="/s.png" width="38" height="38" alt="">GitHub Stats</a><a href="/studio">Live editor</a><a href="{other}?u={user}">{switch}</a><a href="https://github.com/Badmunda05/Github-Stats" aria-label="GitHub repository">★</a><label class="mode" title="Toggle appearance"><input form="settings" type="checkbox" name="mode" value="dark" {dark} aria-label="Dark mode">◐</label></header>
+<section class="hero"><h1>GitHub <em>{style}</em></h1><p>Create animated cards for your profile README.</p>
 <form class="user" action="{route}"><span>@</span><input name="u" aria-label="GitHub username" value="{user}" maxlength="39" required pattern="[a-zA-Z0-9\-]+"><input type="hidden" name="card" value="{kind}"><input type="hidden" name="theme" value="{theme}"><button>Generate →</button></form></section>
-<section class="console"><div class="bar"><span></span><span></span><span></span><b>Console</b><em class="up">Rust API</em></div><div class="nums"><div><small>Card endpoints</small><strong>{n}</strong></div><div><small>Themes</small><strong>{total}</strong></div></div><div class="eps">{tiles}</div></section>
+<section class="console"><div class="bar"><b>{n} cards</b><button popovertarget="themes">Themes <span>{total}</span></button></div><div id="themes" popover><div class="bar"><b>Choose a theme</b><button popovertarget="themes" popovertargetaction="hide" aria-label="Close themes">×</button></div><div class="palettes">{palette}</div></div><div class="eps">{tiles}</div></section>
 <section id="editor"><form class="panel" id="settings" action="{route}#editor" method="{post}"><h2>{label}</h2><label>GitHub username<input name="u" value="{user}" maxlength="39" required></label><input type="hidden" name="card" value="{kind}">{fields}<button>Generate preview →</button></form>
 <div class="panel stage"><h2>Preview</h2><p>{info}</p><div class="art"><img src="{}" alt="{label} preview"></div><nav><a href="{}">Open SVG ↗</a><a href="{}" download="github-{kind}.svg">Save SVG</a>{json_link}</nav><p>Select the code and copy it into your README.</p>{code}<details><summary>README bundle</summary><textarea aria-label="README bundle" rows="10" readonly>{}</textarea></details></div></section></main></body></html>"##,
         esc(&preview),

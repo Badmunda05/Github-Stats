@@ -60,7 +60,10 @@ fn untrusted_text_is_inert() {
 #[test]
 fn gallery_counts() {
     let html = editor::html(&HeaderMap::new(), &Q::new(), false);
-    assert_eq!(html.matches("class=\"ep\"").count(), 23);
+    assert_eq!(html.matches("class=\"ep\"").count(), CARDS.len());
+    assert!(html.contains("popovertarget=\"themes\""));
+    assert!(!html.contains("href=\"/api/themes\""));
+    assert_eq!(html.matches("aria-current=").count(), THEMES[0].len());
     assert_eq!(CARDS.len(), 22)
 }
 #[test]
@@ -168,7 +171,7 @@ fn versus_card_names_the_leader() {
     let p = &THEMES[0]["cyberpunk"];
     let v = json!({
         "a": grade::profile("alpha", &json!({})),
-        "b": grade::profile("badxd", &json!({"stars":300})),
+        "b": grade::profile("cntox", &json!({"stars":300})),
         "rows": [{"key":"stars","label":"Stars","a":5,"b":9,"winner":"b"}],
         "wins": {"a":0,"b":1},
         "winner": "b"
@@ -181,7 +184,7 @@ fn versus_card_names_the_leader() {
         false,
     );
     assert!(art.contains("&lt;x&gt;"));
-    assert!(art.contains("@badxd leads 1–0"));
+    assert!(art.contains("@cntox leads 1–0"));
     assert!(art.contains("@alpha"));
 }
 #[test]

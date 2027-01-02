@@ -319,15 +319,15 @@ pub fn router() -> Router {
                 )
             }),
         )
+        .route("/studio.js", get(|| async {
+            reply(200, "text/javascript", include_str!("../public/studio.js").into(), true)
+        }))
         .route(
             "/studio",
             get(|| async {
-                reply(
-                    200,
-                    "text/html",
-                    include_str!("../public/studio-live.html").into(),
-                    true,
-                )
+                let mut response = reply(200,"text/html",include_str!("../public/studio-live.html").into(),true);
+                response.headers_mut().insert("content-security-policy", "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'".parse().unwrap());
+                response
             }),
         )
         .route(

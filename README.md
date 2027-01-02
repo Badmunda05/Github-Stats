@@ -17,7 +17,7 @@ Open [the console](http://localhost:3000/) or [Studio](http://localhost:3000/stu
 - `/api/stats?username=Badmunda05` returns a profile stats card.
 - `/api/card?username=Badmunda05&type=streak&format=json` returns Studio data. Change `json` to `svg` for an image.
 - `/api/grade?username=Badmunda05` returns a letter grade (S+ to D) from public activity, stars, followers and repositories.
-- `/api/vs?username=Badmunda05&vs=badxd` compares two public profiles metric by metric and names the leader.
+- `/api/vs?username=Badmunda05&vs=cntox` compares two public profiles metric by metric and names the leader.
 - `/api/themes` lists both palettes. `/health` checks the server. `/ios.css` is the console stylesheet.
 
 The console provides 22 card paths under `/api/`. Themes: 115 for cards and 190 for Studio, including the hacker, cute girl, game and op sets.
