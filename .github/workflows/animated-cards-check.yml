@@ -1,7 +1,7 @@
 name: Animated cards checks
 on:
   push:
-    branches: [animated-showcase, main]
+    branches: [animated-showcase, main, "update/**"]
     paths:
       - 'src/**'
       - 'public/**'

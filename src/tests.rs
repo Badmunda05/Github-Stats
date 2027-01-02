@@ -19,7 +19,7 @@ fn all_editors_are_native() {
     for studio in [true, false] {
         assert_eq!(
             THEMES[studio as usize].len(),
-            if studio { 190 } else { 115 }
+            if studio { 200 } else { 125 }
         );
         for k in if studio {
             STUDIO.to_vec()
@@ -237,4 +237,38 @@ fn showcase_unavailable_sections_not_zero() {
     let art = cards::render("showcase", &json!({"login":"demo"}), &Q::new(), &THEMES[0]["sakura"], false);
     assert!(art.contains("Unavailable"));
     assert!(art.contains("Pinned repositories unavailable"));
+}
+
+#[test]
+fn hacker_and_individual_glass_cards() {
+    for (theme,marker) in [
+        ("hacker_glass_matrix","codefall"),
+        ("hacker_glass_ice","trace"),
+        ("hacker_glass_crimson","glitchbit"),
+        ("hacker_glass_violet","scan"),
+        ("glass_moonlight","prism")
+    ] {
+        let p=&THEMES[0][theme];
+        assert!(THEMES[1].contains_key(theme));
+        let mut q=Q::from([("theme".into(),theme.into())]);
+        let art=cards::render("views",&json!({"login":"demo","views":42}),&q,p,false);
+        assert!(art.contains(&format!("class=\"{marker}\"")));
+        assert!(art.contains("Profile Views")&&art.contains(">42<")&&art.contains("url(#glass)"));
+        q.insert("animate".into(),"false".into());
+        assert!(!cards::render("views",&json!({"login":"demo","views":42}),&q,p,false).contains("@keyframes"));
+        q.insert("style".into(),"compact".into());
+        assert!(cards::render("views",&json!({"login":"demo","views":42}),&q,p,false).contains("width=\"288\""));
+    }
+}
+#[test]
+fn contributor_and_contact_cards_escape_and_preserve_legacy() {
+    let p=&THEMES[0]["hacker_glass_matrix"];
+    let q=Q::from([("theme".into(),"hacker_glass_matrix".into()),("platform".into(),"telegram".into())]);
+    let data=json!({"repository":"demo/project","contributors":[{"login":"<demo>","contributions":17}]});
+    let card=cards::render("contributors",&data,&q,p,false);
+    assert!(card.contains("&lt;demo&gt;")&&card.contains("17 contributions"));
+    assert!(card.contains("Public contribution history"));
+    assert!(social::glass_badges(&q,p).unwrap().contains("url(#glass)"));
+    assert!(social::badges(&q).unwrap().contains("width=\"152\""));
+    assert_eq!(canonical("collab"),"contributors");
 }

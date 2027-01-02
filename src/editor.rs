@@ -222,7 +222,7 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
             ]),
             _ => {}
         }
-        if k != "contributors" {
+        {
             let names = themes
                 .keys()
                 .map(String::as_str)
@@ -247,7 +247,7 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
             }
         }
         for (key, n, default, show) in [
-            ("animate", "Animation", "true", k != "contributors"),
+            ("animate", "Animation", "true", true),
             (
                 "hide_title",
                 "Hide title",
@@ -357,7 +357,7 @@ pub fn html(h: &HeaderMap, q: &Q, studio: bool) -> String {
     let n = list.len();
     let total = themes.len();
     format!(
-        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Stats · {label}</title><link rel="icon" href="/s.png"><link rel="stylesheet" href="/style.css?v=3"><link rel="stylesheet" href="/ios.css?v=4"></head>
+        r##"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Stats · {label}</title><link rel="icon" href="/s.png"><link rel="stylesheet" href="/style.css?v=3"><link rel="stylesheet" href="/ios.css?v=5"></head>
 <body><main><header><a class="brand" href="/"><img src="/s.png" width="38" height="38" alt="">GitHub Stats</a><a href="/studio?u={user}">Live editor</a><a href="{other}?u={user}">{switch}</a><a href="https://github.com/Badmunda05/Github-Stats" aria-label="GitHub repository">★</a><label class="mode" title="Toggle appearance"><input form="settings" type="checkbox" name="mode" value="dark" {dark} aria-label="Dark mode">◐</label></header>
 <section class="hero"><h1>GitHub <em>{style}</em></h1><p>Create animated cards for your profile README.</p>
 <form class="user" action="{route}"><span>@</span><input name="u" aria-label="GitHub username" value="{user}" maxlength="39" required pattern="[a-zA-Z0-9\-]+"><input type="hidden" name="card" value="{kind}"><input type="hidden" name="theme" value="{theme}"><button>Generate →</button></form></section>

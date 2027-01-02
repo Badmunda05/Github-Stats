@@ -20,7 +20,7 @@ Open [the console](http://localhost:3000/) or [Studio](http://localhost:3000/stu
 - `/api/vs?username=Badmunda05&vs=cntox` compares two public profiles metric by metric and names the leader.
 - `/api/themes` lists both palettes. `/health` checks the server. `/ios.css` is the console stylesheet.
 
-The console provides 23 card paths under `/api/`. Themes: 115 for cards and 190 for Studio, including the hacker, cute girl, game and op sets.
+The console provides 23 card paths under `/api/`. Themes: 125 for cards and 200 for Studio, including the hacker, cute girl, game and op sets.
 
 ```text
 stats profile showcase views langstack top-repos streak contact contributors
@@ -28,7 +28,7 @@ activity contribution-act followers stars forks pinned trophies
 banner about repo typing quote grade vs
 ```
 
-Studio supports complete profile, profile, stats, languages, projects, repo, activity, banner, pinned, streak, contributions, trophies, typing, grade and versus. Use the editor for card-specific inputs. Only include information you want visible in public contact links.
+Studio supports all 23 card types, including views, public repository contributors, contacts, followers, stars, forks, about and quote. Use the editor for card-specific inputs. Only include information you want visible in public contact links.
 
 ## Animated complete profile
 
@@ -36,7 +36,15 @@ Use `/api/showcase?username=Badmunda05&theme=aurora` for a single card with a pr
 
 Signature effects: `sakura`, `galaxy`, `aurora`, `neon_dreams` (plus other neon and Sakura variants). Glass panels, orbital portrait borders and animated language bars are also available on the existing relevant cards. Add `animate=false` for a static card; reduced-motion preferences are respected.
 
-Live Studio uses `palette=studio` on direct API requests to select all 190 palettes, while the default direct API retains the 115 card palettes. Missing GitHub streak data or pins are shown as unavailable rather than as fabricated counts. Language percentages on Showcase are based on original public repository primary languages, not bytes. Hosted previews depend on GitHub quotas and service availability.
+Live Studio uses `palette=studio` on direct API requests to select all 200 palettes, while the default direct API retains the 125 card palettes. Missing GitHub streak data or pins are shown as unavailable rather than as fabricated counts. Language percentages on Showcase are based on original public repository primary languages, not bytes. Hosted previews depend on GitHub quotas and service availability.
+
+### Individual glass cards and cyber themes
+
+- `/api/views?username=Badmunda05&theme=hacker_glass_matrix&preview=1`: request-count preview (not unique visitors). Remove `preview=1` only for a real embed. Hosted counts require the configured Redis service.
+- `/api/contributors?username=Badmunda05&repo=Github-Stats&theme=hacker_glass_ice`: public contributors, avatars and contribution counts. `/api/collab` is an alias; it does not disclose private collaborators. Add `style=compact` for the legacy avatar strip.
+- Followers, stars, and forks offer the larger glass card by default; `style=compact` preserves the original badge dimensions.
+- `/api/contact?platform=telegram&style=glass&theme=glass_ocean`: styled platform badges. Default contact badges remain compatible with existing links.
+- Six new hacker glass palettes feature Matrix code rain, circuit paths, scanlines and glitch traces. Four premium glass palettes offer prismatic highlights. All animation respects `animate=false` and reduced-motion settings.
 
 ## Deployment
 
@@ -74,5 +82,5 @@ These were rendered from sample data with the current cards, not from a live Git
 ![Grade](examples/grade.svg)
 ![Versus](examples/vs.svg)
 
-The live studio is at `/studio`. It previews all 15 Studio card types and all 190 Studio themes, and it exports Markdown, SVG or JSON.
+The live studio is at `/studio`. It previews all 23 Studio card types and all 200 Studio themes, and it exports Markdown, SVG or JSON.
 

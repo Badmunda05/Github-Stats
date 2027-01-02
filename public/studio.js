@@ -20,6 +20,9 @@ document.querySelector('#appearance').onclick=()=>{
 
 import {themes} from '/themes.js'
 const hints={
+  views:'Counts image requests, not unique visitors. Previews never increment the counter.',
+  contributors:'Public contributors to the selected repository, not private collaborators or permissions.',
+  contact:'Platform badges only. Use Advanced to add your public destination links.',
   showcase:'One card for profile, public stats, language mix, streak and public pins.',
   streak:'The current run can end yesterday. Longest run is measured within the calendar shown.',
   pinned:'Only public repositories pinned by the profile owner appear here.',
@@ -40,11 +43,12 @@ const tell=s=>el('status').textContent=s
 function reset(){
   clearTimeout(timer)
   current?.abort()
-  el('project').hidden=el('kind').value!=='repo'
+  el('project').hidden=!['repo','contributors'].includes(el('kind').value)
+  el('contactbox').hidden=el('kind').value!=='contact'
   el('rivalbox').hidden=el('kind').value!=='vs'
   const kind=el('kind').value
   el('motion').hidden=false
-  el('portrait').hidden=!['profile','showcase','banner'].includes(kind)
+  el('portrait').hidden=!['profile','showcase','banner','about'].includes(kind)
   el('words').hidden=kind!=='typing'
   el('message').placeholder='Hello, I’m @'+el('username').value.trim()
   el('help').textContent=hints[kind]||'Stars and forks count original public repositories.'
@@ -59,15 +63,16 @@ async function render(){
   const username=el('username').value.trim(), type=el('kind').value
   const q=new URLSearchParams({username,theme,palette:'studio'})
   if(type==='vs')q.set('vs',el('rival').value.trim())
-  if(type==='repo')q.set('repo',el('repo').value.trim())
+  if(['repo','contributors'].includes(type))q.set('repo',el('repo').value.trim())
+  if(type==='contact'){q.set('style','glass');q.set('platform',el('platform').value)}
   if(type==='typing' && el('message').value.trim())q.set('text',el('message').value.trim())
-  if(['profile','showcase','banner'].includes(type) && !el('avatar').checked)q.set('avatar','false')
+  if(['profile','showcase','banner','about'].includes(type) && !el('avatar').checked)q.set('avatar','false')
   if(!el('animate').checked)q.set('animate','false')
   const api={projects:'top-repos',languages:'langstack',contributions:'contribution-act'}[type]||type
   const url=location.origin+'/api/'+api+'?'+q
   const request=current=new AbortController()
   try{
-    const response=await fetch(url,{signal:request.signal})
+    const response=await fetch(url+(type==='views'?'&preview=1':''),{signal:request.signal})
     if(!response.ok){
       const body=await response.text()
       const parsed=new DOMParser().parseFromString(body,'image/svg+xml')
@@ -81,7 +86,7 @@ async function render(){
     image.src=imageUrl
     image.hidden=false
     el('code').value='![GitHub '+type+' for '+username+']('+url.replaceAll('(','%28').replaceAll(')','%29')+')'
-    el('json').href=url+'&format=json'
+    if(type!=='contact')el('json').href=url+'&format=json'+(type==='views'?'&preview=1':'')
     el('copy').disabled=el('save').disabled=false
     tell('Ready · @'+username+' / '+type)
   }catch(err){if(!request.signal.aborted)tell(err.message)}
@@ -89,8 +94,8 @@ async function render(){
 function swatches(){
   const family=el('family').value
   el('colors').replaceChildren()
-  const grouped=/^(hacker|cute_girl|game|op)_/
-  const signature=['aurora','galaxy','sakura','night_sakura','neon_dreams','neon_blue','neon_pink','neon_green']
+  const grouped=/^(hacker|cute_girl|game|op|glass)_/
+  const signature=['aurora','galaxy','sakura','night_sakura','neon_dreams','neon_blue','neon_pink','neon_green','hacker_glass_matrix','hacker_glass_ice','hacker_glass_crimson','hacker_glass_violet','glass_moonlight','glass_rosewater','glass_ocean','glass_graphite']
   const entries=family==='signature'
     ?signature.filter(key=>themes[key]).map(key=>[key,themes[key]])
     :Object.entries(themes).filter(([key])=>family==='classic'?!key.includes('-')&&!grouped.test(key):key.startsWith(family.endsWith('_')?family:family+'-'))

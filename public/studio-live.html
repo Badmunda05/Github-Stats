@@ -32,7 +32,7 @@ textarea{font:14px/1.5 monospace;resize:vertical;margin:8px 0 10px}.row button:n
 #palette{color:#14725f}#layout{margin-bottom:12px;color:#42615f}
 button:focus-visible,a:focus-visible{outline:3px solid #9867db;outline-offset:4px}
 @media(max-width:740px){#colors{grid-template-columns:repeat(6,1fr)}#stage{min-height:120px}#settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}#settings>*{grid-column:1/-1;min-width:0}#settings .short{grid-column:span 1}#settings input,#settings select{margin-bottom:0}fieldset{margin-bottom:4px}#settings button[type=submit]{margin:0}#settings label{font-size:11px}#options label{font-size:14px}}
-</style><link rel="stylesheet" href="/terminal.css"><link rel="stylesheet" href="/ios.css?v=4"><link rel="icon" href="/s.png"></head><body class="classic"><main>
+</style><link rel="stylesheet" href="/terminal.css"><link rel="stylesheet" href="/ios.css?v=5"><link rel="icon" href="/s.png"></head><body class="classic"><main>
 <header><a href="/" class="brand"><img src="/s.png" alt=""><b>GitHub Stats</b></a><a class="switcher" id="mode" href="/">Advanced</a><button id="appearance" aria-label="Switch appearance" type="button">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
@@ -46,7 +46,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9867db;outline-offset:4p
 <div class="studio">
 <form id="settings">
 <div class="short"><label for="username">GitHub username</label><input id="username" value="Badmunda05" required maxlength="39" spellcheck="false" autocomplete="off"></div>
-<div class="short"><label for="kind">Card</label><select id="kind"><option value="showcase">Complete profile</option><option value="profile">Profile</option><option value="stats">Overview</option><option value="projects">Top projects</option><option value="activity">Latest pushes</option><option value="languages">Languages</option><option value="repo">Repository</option><option value="banner">Banner</option>
+<div class="short"><label for="kind">Card</label><select id="kind"><option value="showcase">Complete profile</option><option value="profile">Profile</option><option value="views">Profile views</option><option value="contributors">Contributors / collabs</option><option value="followers">Followers</option><option value="stars">Total stars</option><option value="forks">Total forks</option><option value="about">About</option><option value="quote">Quote</option><option value="contact">Contact</option><option value="stats">Overview</option><option value="projects">Top projects</option><option value="activity">Latest pushes</option><option value="languages">Languages</option><option value="repo">Repository</option><option value="banner">Banner</option>
 <option value="streak">Streak</option>
 <option value="contributions">Contributions</option>
 <option value="pinned">Pinned repos</option>
@@ -57,6 +57,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #9867db;outline-offset:4p
 <div id="words" hidden><label for="message">Typing text</label><input id="message" maxlength="52" placeholder="Hello, I’m @Badmunda05"></div>
 <div hidden id="rivalbox"><label for="rival">Compare with</label><input id="rival" value="cntox" maxlength="39" spellcheck="false" autocomplete="off"></div>
 <div hidden id="project"><label for="repo">Repository name</label><input id="repo" value="Github-Stats" maxlength="100"></div>
+<div hidden id="contactbox"><label for="platform">Public platform badges</label><select id="platform"><option value="telegram,gmail,youtube,twitter,facebook,instagram">All platforms</option><option value="telegram">Telegram</option><option value="gmail">Gmail</option><option value="youtube">YouTube</option><option value="twitter">X / Twitter</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option></select></div>
 <fieldset><legend>Palette · <span id="palette">jamun</span></legend><select id="family" aria-label="Theme family">
 <option value="signature">Signature · animated</option><option value="classic">Studio originals</option>
 <option value="abyss">Abyss · ocean blue</option>
@@ -65,15 +66,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #9867db;outline-offset:4p
 <option value="basalt">Basalt · charcoal</option>
 <option value="linen">Linen · warm white</option>
 <option value="fog">Fog · cool white</option>
-<option value="hacker_">Hacker</option><option value="cute_girl_">Cute girl</option><option value="game_">Game</option><option value="op_">OP level</option></select><div id="colors"  class="row"></div></fieldset>
+<option value="hacker_">Hacker · Matrix &amp; cyber glass</option><option value="glass_">Premium glass</option><option value="cute_girl_">Cute girl</option><option value="game_">Game</option><option value="op_">OP level</option></select><div id="colors"  class="row"></div></fieldset>
 <div id="options"><label id="portrait"><input type="checkbox" id="avatar" checked> Profile photo</label><label id="motion"><input type="checkbox" checked id="animate"> Motion</label></div>
 <button type="submit">Refresh preview</button>
 </form>
-<section><div class="row tag" id="layout"><span>Live preview</span><span>15 cards · 190 themes</span></div><div id="stage"><img id="preview" hidden alt="Generated GitHub card"></div><div role="status" id="status"></div><div id="help"></div>
+<section><div class="row tag" id="layout"><span>Live preview</span><span>23 cards · 200 themes</span></div><div id="stage"><img id="preview" hidden alt="Generated GitHub card"></div><div role="status" id="status"></div><div id="help"></div>
 <label for="code">README Markdown</label><textarea readonly rows="3" id="code"></textarea>
 <div class="row"><button id="copy">Copy Markdown</button><button class="light" id="save">Save SVG</button><a id="json" target="_blank" rel="noopener">JSON ↗</a></div>
 </section></div>
 
 </main>
-<script type="module" src="/studio.js?v=4"></script></body></html>
+<script type="module" src="/studio.js?v=5"></script></body></html>
 

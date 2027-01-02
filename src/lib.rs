@@ -86,7 +86,7 @@ const CARDS: [(&str, &str, &str); 23] = [
     ("grade", "Grade", "🎓"),
     ("vs", "Versus", "⚔️"),
 ];
-const STUDIO: [&str; 15] = [
+const STUDIO: [&str; 23] = [
     "profile",
     "showcase",
     "grade",
@@ -102,12 +102,21 @@ const STUDIO: [&str; 15] = [
     "contributions",
     "trophies",
     "typing",
+    "views",
+    "contributors",
+    "contact",
+    "followers",
+    "stars",
+    "forks",
+    "about",
+    "quote",
 ];
 fn canonical(k: &str) -> &str {
     match k {
         "contributions" | "contrib-act" | "contrib" => "contribution-act",
         "projects" | "top" => "top-repos",
         "languages" => "langstack",
+        "collab" | "collabs" => "contributors",
         _ => k,
     }
 }
@@ -209,10 +218,14 @@ async fn api(
             return Err("Invalid username");
         }
         if k == "contact" {
-            return social::badges(&q);
+            return if param(&q, "style", "") == "glass" { social::glass_badges(&q, palette.unwrap()) } else { social::badges(&q) };
         }
         if k == "contributors" {
-            return social::people(&app, u, &q).await;
+            if param(&q, "style", "") == "compact" && !json_out {
+                return social::people(&app, u, &q).await;
+            }
+            let v = social::people_data(&app, u, &q, !json_out).await?;
+            return if json_out { Ok(v.to_string()) } else { Ok(cards::render(k, &v, &q, palette.unwrap(), studio)) };
         }
         let read = method == Method::HEAD || param(&q, "preview", "0") == "1";
         let v = match k {
@@ -231,7 +244,7 @@ async fn api(
         }
         Ok(cards::render(k, &v, &q, palette.unwrap(), studio))
     };
-    let use_json = json_out && !matches!(k, "contact" | "contributors");
+    let use_json = json_out && k != "contact";
     match tokio::time::timeout(Duration::from_secs(32), result)
         .await
         .unwrap_or(Err("Timed out fetching public data"))

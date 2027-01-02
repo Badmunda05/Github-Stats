@@ -12,7 +12,7 @@ fn short(s: &str, n: usize) -> String {
         s.into()
     }
 }
-fn label(x: usize, y: usize, size: usize, color: &str, value: &str) -> String {
+pub(crate) fn label(x: usize, y: usize, size: usize, color: &str, value: &str) -> String {
     format!(
         r#"<text x="{x}" y="{y}" font-size="{size}" font-weight="600" fill="{color}">{}</text>"#,
         esc(value)
@@ -106,6 +106,9 @@ fn typing(v: &V, q: &Q, p: &Palette) -> String {
     svg(w, h, "Typing", &body)
 }
 pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
+    if k == "contributors" {
+        return contributors(v,q,p);
+    }
     if k == "showcase" {
         return showcase(v, q, p);
     }
@@ -141,11 +144,23 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
     let mut top = if hide_title { 16 } else { 74 };
     let mut title = name.to_string();
     if matches!(k, "views" | "stars" | "forks" | "followers") {
-        w = 288;
-        h = 48;
         title.clear();
-        art += &label(16, 30, 15, fg, name);
-        art += &label(154, 31, 17, a, &v[k].to_string());
+        if param(q,"style","")=="compact" || param(q,"compact","false")=="true" {
+            w=288;
+            h=48;
+            art+=&label(16,30,15,fg,name);
+            art+=&label(154,31,17,a,&v[k].to_string());
+        } else {
+            w=520;
+            h=152;
+            art+=&glass(16,16,488,120);
+            art+=&label(35,49,17,muted,name);
+            art+=&format!("<g class=\"metric\">{}</g>",label(35,99,40,a,&v[k].as_u64().map(|n|n.to_string()).unwrap_or_else(||"—".into())));
+            art+=&label(35,121,13,fg,&short(&format!("@{user}"),32));
+            art+=&format!(r#"<circle class="orbit" cx="442" cy="76" r="35" fill="none" stroke="url(#line)" stroke-width="2" stroke-dasharray="32 8 4 8"/><circle cx="442" cy="76" r="26" fill="{a}" opacity=".13"/>"#);
+            let mark=match k {"views"=>"◉","stars"=>"★","forks"=>"⑂",_=>"◎"};
+            art+=&text_at(442,85,26,b,"middle",mark);
+        }
     } else if k == "quote" {
         title.clear();
         h = 110;
@@ -442,6 +457,7 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
             if hidden(key) {
                 continue;
             }
+            art += &glass(17,top-3,726,38);
             art += &label(
                 26,
                 top + 23,
@@ -648,17 +664,20 @@ fn vs_card(v: &V, q: &Q, p: &Palette) -> String {
 }
 
 
-fn glass(x: usize, y: usize, w: usize, h: usize) -> String {
+pub(crate) fn glass(x: usize, y: usize, w: usize, h: usize) -> String {
     format!(r##"<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="15" fill="url(#glass)" stroke="url(#line)" stroke-opacity=".28"/>"##)
 }
 fn bar(x: usize, y: usize, width: usize) -> String {
     format!(r##"<rect class="language-bar" x="{x}" y="{y}" width="{width}" height="10" rx="5" fill="url(#line)"/>"##)
 }
 
-fn animated_frame(w: usize, h: usize, p: &Palette, q: &Q, radius: usize, title: &str, art: &str) -> String {
+pub(crate) fn animated_frame(w: usize, h: usize, p: &Palette, q: &Q, radius: usize, title: &str, art: &str) -> String {
     let Palette { bg, bg2, a, b, border, .. } = p;
     let theme = param(q, "theme", "jamun");
-    let family = if theme.contains("sakura") { "sakura" }
+    let family = if theme.starts_with("hacker_") {
+        if theme.contains("matrix") {"matrix"} else if theme.contains("glitch") || theme.contains("crimson") {"glitch"} else if theme.contains("packet") || theme.contains("ice") {"circuit"} else {"terminal"}
+    } else if theme.starts_with("glass_") { "prism" }
+    else if theme.contains("sakura") { "sakura" }
         else if theme.contains("galaxy") { "galaxy" }
         else if theme.contains("aurora") { "aurora" }
         else if theme.contains("neon") { "neon" }
@@ -672,6 +691,15 @@ fn animated_frame(w: usize, h: usize, p: &Palette, q: &Q, radius: usize, title: 
         .petal{animation:drift 11s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
         .veil{animation:veil 8s ease-in-out infinite}
         .trace{animation:trace 10s linear infinite}
+        .codefall{animation:codefall 9s linear infinite}
+        .codefall:nth-child(2n){animation-delay:-4s}
+        .scan{animation:scan 7s ease-in-out infinite}
+        .glitchbit{animation:glitchbit 3s steps(2,end) infinite}
+        .glitchbit:nth-child(2n){animation-delay:-1s}
+        .prism{animation:veil 9s ease-in-out infinite}
+        @keyframes codefall{0%{opacity:.08;transform:translateY(-20px)}55%{opacity:.28}100%{opacity:.08;transform:translateY(55px)}}
+        @keyframes scan{50%{transform:translateY(65px);opacity:.08}}
+        @keyframes glitchbit{35%{transform:translateX(6px);opacity:.05}70%{transform:translateX(-4px)}}
         .spark:nth-child(3n),.petal:nth-child(3n){animation-delay:-3s}
         .spark:nth-child(2n),.petal:nth-child(2n){animation-delay:-6s}
         @keyframes orbit{to{transform:rotate(360deg)}}
@@ -686,6 +714,36 @@ fn animated_frame(w: usize, h: usize, p: &Palette, q: &Q, radius: usize, title: 
     let mut decor = String::new();
     if w > 300 {
         match family {
+            "matrix" => {
+                for i in 0..12 {
+                    let x=8+i*(w-16)/12;
+                    let y=18+(i*37)%(h-24);
+                    decor+=&format!(r#"<g class="codefall" opacity=".16" fill="{a}" font-family="monospace" font-size="10"><text x="{x}" y="{y}">01</text><text x="{x}" y="{}">10</text><text x="{x}" y="{}">01</text></g>"#,y+14,y+28);
+                }
+            }
+            "glitch" => {
+                for i in 0..9 {
+                    let y=10+i*(h-20)/9;
+                    let x=if i%2==0 {0} else {w-82};
+                    decor+=&format!(r#"<rect class="glitchbit" x="{x}" y="{y}" width="82" height="3" fill="{a}" opacity=".25"/><rect class="glitchbit" x="{x}" y="{}" width="45" height="2" fill="{b}" opacity=".3"/>"#,y+5);
+                }
+            }
+            "circuit" => {
+                for i in 0..5 {
+                    let y=12+i*(h-24)/5;
+                    decor+=&format!(r#"<path class="trace" d="M0 {y} H25 l12 12 h60 M{w} {y} h-25 l-12 -12 h-60" fill="none" stroke="url(#line)" stroke-dasharray="18 6" opacity=".25"/>"#);
+                }
+            }
+            "terminal" => {
+                for i in 0..8 {
+                    let y=8+i*(h-16)/8;
+                    decor+=&format!(r#"<path d="M0 {y} H{w}" stroke="{a}" stroke-opacity=".07"/>"#);
+                }
+                decor+=&format!(r#"<rect class="scan" x="0" y="0" width="{w}" height="2" fill="{a}" opacity=".28"/><path d="M12 22 V12 H42 M{} 12 H{} V22" stroke="{a}" stroke-opacity=".55" fill="none"/>"#,w-42,w-12);
+            }
+            "prism" => {
+                decor+=&format!(r#"<path class="prism" d="M0 0 L{} 0 L0 {}Z M{w} {h} H{} L{w} {}Z" fill="url(#line)" opacity=".13"/>"#,w/2,h/2,w/2,h/2);
+            }
             "sakura" => {
                 for i in 0..14 {
                     let x = 12 + (i * 113 + 23) % (w - 24);
@@ -794,4 +852,35 @@ fn showcase(v: &V, q: &Q, p: &Palette) -> String {
         y+=30;
     }
     animated_frame(w,y+24,p,q,num(q,"border_radius",p.radius,0,32),"Complete Profile",&art)
+}
+
+fn contributors(v:&V,q:&Q,p:&Palette)->String {
+    let rows=v["contributors"].as_array().map(Vec::as_slice).unwrap_or(&[]);
+    let mut art=label(24,40,23,&p.fg,"Public contributors");
+    art+=&label(24,65,15,&p.muted,&short(v["repository"].as_str().unwrap_or(""),65));
+    let mut y=84;
+    for (i,row) in rows.iter().take(24).enumerate() {
+        let x=22+(i%2)*362;
+        let top=y+(i/2)*84;
+        let cx=x+37;let cy=top+36;
+        let user=row["login"].as_str().unwrap_or("");
+        let photo=row["photo"].as_str().unwrap_or("");
+        art+=&glass(x,top,352,74);
+        art+=&format!(r#"<circle class="orbit" cx="{cx}" cy="{cy}" r="26" fill="none" stroke="url(#line)" stroke-width="2" stroke-dasharray="34 7"/>"#);
+        if photo.starts_with("data:image/") {
+            art+=&format!(r#"<clipPath id="contrib{i}"><circle cx="{cx}" cy="{cy}" r="22"/></clipPath><image x="{}" y="{}" width="44" height="44" href="{}" clip-path="url(#contrib{i})"/>"#,cx-22,cy-22,esc(photo));
+        } else {
+            art+=&format!(r#"<circle cx="{cx}" cy="{cy}" r="22" fill="{}" opacity=".22"/>"#,p.a);
+            art+=&text_at(cx,cy+6,17,&p.fg,"middle",&user.chars().take(1).collect::<String>());
+        }
+        art+=&label(x+76,top+30,16,&p.fg,&short(user,25));
+        let count=row["contributions"].as_u64().map(|n|format!("{n} contributions")).unwrap_or_else(||"Count unavailable".into());
+        art+=&label(x+76,top+53,13,&p.muted,&count);
+    }
+    if rows.is_empty() {
+        art+=&label(24,y+24,16,&p.muted,"No public contributors found");
+        y+=45;
+    } else {y+=rows.len().min(24).div_ceil(2)*84;}
+    art+=&label(24,y+18,12,&p.muted,"Public contribution history · not repository access permissions");
+    animated_frame(760,y+38,p,q,num(q,"border_radius",p.radius,0,32),"Contributors",&art)
 }

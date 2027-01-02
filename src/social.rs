@@ -138,3 +138,36 @@ pub async fn people(app: &data::App, u: &str, q: &Q) -> Result<String> {
         &body,
     ))
 }
+
+
+// Public repository contributors, not private collaboration or access settings.
+pub async fn people_data(app: &data::App, u: &str, q: &Q, photos: bool) -> Result<V> {
+    let (a,b) = slug(u,param(q,"repo",""))?;
+    let n = num(q,"limit",12,1,24);
+    let list=app.api(&format!("repos/{a}/{b}/contributors?per_page={n}"),false).await?;
+    let users:Vec<_>=list.as_array().ok_or("Missing contributors")?
+        .iter().take(n).filter_map(|p|Some((p["login"].as_str()?.to_owned(),p["id"].as_u64()?,p["contributions"].as_u64()))).collect();
+    let mut rows=Vec::new();
+    let mut pics=stream::iter(users).map(|(login,id,contributions)|async move {
+        let photo=if photos {app.avatar(id).await} else {String::new()};
+        json!({"login":login,"contributions":contributions,"photo":photo})
+    }).buffered(8);
+    while let Some(row)=pics.next().await {rows.push(row);}
+    Ok(json!({"login":a,"repository":format!("{a}/{b}"),"contributors":rows,"limit":n}))
+}
+pub fn glass_badges(q:&Q,p:&Palette)->Result<String> {
+    let parts=param(q,"platform","telegram,gmail,youtube,twitter,facebook,instagram");
+    let keys:Vec<_>=parts.split(',').collect();
+    if keys.len()>6 {return Err("Invalid platform");}
+    let mut art=String::new();
+    art+=&cards::label(24,42,22,&p.fg,"Contact");
+    for (i,k) in keys.iter().enumerate() {
+        let [_,color,icon]=BADGES.iter().find(|b|b[0]==*k).ok_or("Invalid platform")?;
+        let x=24+(i%2)*356;
+        let y=62+(i/2)*73;
+        art+=&cards::glass(x,y,344,62);
+        art+=&format!(r##"<g transform="translate({} {})"><circle cx="20" cy="20" r="20" fill="{color}"/><g transform="translate(9 9) scale(.9)">{icon}</g></g>"##,x+12,y+11);
+        art+=&cards::label(x+66,y+38,17,&p.fg,&k.to_uppercase());
+    }
+    Ok(cards::animated_frame(760,86+keys.len().div_ceil(2)*73,p,q,num(q,"border_radius",p.radius,0,32),"Contact",&art))
+}
