@@ -292,7 +292,7 @@ pub async fn load(app: &App, u: &str, k: &str, q: &Q, studio: bool, read: bool) 
         }
     }
     let mut v = summarize(&user, &rows, studio);
-    if k == "stats" && !studio {
+    if k == "showcase" || (k == "stats" && !studio) {
         v["gists"] = user["public_gists"].clone();
         // Use only public search results. Missing scopes / rate limits should not look like zero.
         let searches = [
@@ -371,12 +371,27 @@ pub async fn load(app: &App, u: &str, k: &str, q: &Q, studio: bool, read: bool) 
             v["bytes"] = json!(true)
         }
     }
-    if matches!(k, "profile" | "about" | "banner")
+    if matches!(k, "profile" | "about" | "banner" | "showcase")
         && param(q, "avatar", "true") != "false"
         && param(q, "format", "svg") != "json"
     {
         if let Some(id) = user["id"].as_u64() {
             v["photo"] = json!(app.avatar(id).await)
+        }
+    }
+    if k == "showcase" {
+        let (cal, pinned) = tokio::join!(
+            app.fetch(format!("https://github.com/users/{u}/contributions"), false, 4_000_000),
+            app.fetch(format!("https://github.com/{u}"), false, 4_000_000)
+        );
+        // Missing upstream sections remain null, never falsely displayed as zero.
+        if let Ok(bytes) = cal {
+            if let Ok(calendar) = calendar(&String::from_utf8_lossy(&bytes)) {
+                v["streak"] = calendar;
+            }
+        }
+        if let Ok(bytes) = pinned {
+            v["pinned"] = json!(pins(&String::from_utf8_lossy(&bytes)));
         }
     }
     if k == "trophies" {
@@ -385,3 +400,4 @@ pub async fn load(app: &App, u: &str, k: &str, q: &Q, studio: bool, read: bool) 
     }
     Ok(v)
 }
+

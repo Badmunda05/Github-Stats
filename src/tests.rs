@@ -64,7 +64,7 @@ fn gallery_counts() {
     assert!(html.contains("popovertarget=\"themes\""));
     assert!(!html.contains("href=\"/api/themes\""));
     assert_eq!(html.matches("aria-current=").count(), THEMES[0].len());
-    assert_eq!(CARDS.len(), 22)
+    assert_eq!(CARDS.len(), 23)
 }
 #[test]
 fn calendar_handles_yesterday() {
@@ -204,4 +204,37 @@ fn every_theme_has_a_border_and_radius() {
     ] {
         assert!(THEMES[0].contains_key(name), "{name}");
     }
+}
+
+
+#[test]
+fn showcase_theme_effects_and_motion_opt_out() {
+    let model = json!({
+        "login":"demo", "name":"Demo <name>", "bio":"Test & verify",
+        "publicRepos":9, "stars":30, "forks":7, "followers":4,
+        "following":1, "originals":8,
+        "languages":[["Rust",3],["Python",1]],
+        "streak":{"current":2,"longest":5,"total":12,"through":"2027-01-02"},
+        "pinned":[{"fullName":"demo/project"}]
+    });
+    for (theme, effect) in [("sakura", "petal"), ("galaxy", "spark"), ("aurora", "veil"), ("neon_dreams", "trace")] {
+        let mut q = Q::from([("theme".into(),theme.into())]);
+        let art = cards::render("showcase", &model, &q, &THEMES[0][theme], false);
+        assert!(art.starts_with("<svg") && art.ends_with("</svg>"));
+        assert!(art.contains(&format!("class=\"{effect}\"")));
+        for text in ["@demo", "Demo &lt;name&gt;", "Test &amp; verify", "75.0%", "2 days", "demo/project"] {
+            assert!(art.contains(text), "{theme}: {text}");
+        }
+        assert!(art.contains("@keyframes grow"));
+        q.insert("animate".into(),"false".into());
+        let static_art = cards::render("showcase", &model, &q, &THEMES[0][theme], false);
+        assert!(!static_art.contains("@keyframes"));
+    }
+}
+
+#[test]
+fn showcase_unavailable_sections_not_zero() {
+    let art = cards::render("showcase", &json!({"login":"demo"}), &Q::new(), &THEMES[0]["sakura"], false);
+    assert!(art.contains("Unavailable"));
+    assert!(art.contains("Pinned repositories unavailable"));
 }

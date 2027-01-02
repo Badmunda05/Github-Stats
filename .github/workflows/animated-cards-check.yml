@@ -1,0 +1,25 @@
+name: Animated cards checks
+on:
+  push:
+    branches: [animated-showcase, main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'Cargo*'
+      - '.github/workflows/animated-cards-check.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'Cargo*'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Rust
+        run: cargo test --locked --all-features
+      - name: Check JavaScript syntax
+        run: node --input-type=module --check < public/studio.js

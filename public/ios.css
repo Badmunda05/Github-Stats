@@ -50,3 +50,19 @@ body button,.classic #copy,.classic button[type=submit]{background:var(--text);c
 }
 @media(max-width:490px){.eps{grid-template-columns:1fr}.eps .ep{min-height:59px}.ep b{font-size:16px}.eps .ep:last-child{border:0}}
 @media(prefers-reduced-motion:reduce){.ep{transition:none}}
+
+
+/* The app chrome is monochrome; only actual card previews carry theme colors. */
+.classic .studio :is(input,select,textarea){background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px}
+.classic .studio input[type=checkbox]{accent-color:var(--text)}
+.classic #stage{background:var(--bg2);border:1px solid var(--line);border-radius:24px}
+.classic .studio #colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:360px;overflow:auto;padding:3px}
+.classic .studio #colors .swatch{display:grid;width:100%;height:auto;min-width:0;gap:5px;padding:5px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);box-shadow:none}
+.classic .studio #colors .swatch[aria-pressed=true]{outline:2px solid var(--text);outline-offset:-1px}
+.theme-tile{height:49px;display:flex;align-items:center;gap:7px;padding:8px;border-radius:8px;background:radial-gradient(ellipse at right,var(--tile-b),transparent 75%),var(--tile-bg);border:1px solid var(--tile-a);overflow:hidden}
+.theme-tile i:first-child{width:24px;height:24px;border:2px dashed var(--tile-a);border-radius:50%;flex:none}
+.theme-tile i:last-child{height:15px;flex:1;border-top:3px solid var(--tile-fg);border-bottom:3px solid var(--tile-a);opacity:.8}
+.theme-name{font:11px/1.25 var(--sans);overflow-wrap:anywhere;text-transform:capitalize}
+.classic .studio button:not(.swatch):hover{opacity:.83;background:var(--text);color:var(--ink)}
+.classic .studio :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(max-width:740px){.classic .studio #colors{grid-template-columns:repeat(3,minmax(0,1fr));max-height:260px}.theme-tile{height:45px}}

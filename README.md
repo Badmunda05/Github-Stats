@@ -1,6 +1,6 @@
 # GitHub Stats • Rust
 
-Generate SVG cards for a public GitHub profile or repository. Axum serves both the API and the HTML editor. The browser needs only HTML and CSS.
+Generate SVG cards for a public GitHub profile or repository. Axum serves both the API and the HTML editor. The advanced editor works with HTML and CSS; the live Studio uses a small JavaScript module.
 
 ## Run locally
 
@@ -20,15 +20,23 @@ Open [the console](http://localhost:3000/) or [Studio](http://localhost:3000/stu
 - `/api/vs?username=Badmunda05&vs=cntox` compares two public profiles metric by metric and names the leader.
 - `/api/themes` lists both palettes. `/health` checks the server. `/ios.css` is the console stylesheet.
 
-The console provides 22 card paths under `/api/`. Themes: 115 for cards and 190 for Studio, including the hacker, cute girl, game and op sets.
+The console provides 23 card paths under `/api/`. Themes: 115 for cards and 190 for Studio, including the hacker, cute girl, game and op sets.
 
 ```text
-stats profile views langstack top-repos streak contact contributors
+stats profile showcase views langstack top-repos streak contact contributors
 activity contribution-act followers stars forks pinned trophies
 banner about repo typing quote grade vs
 ```
 
-Studio supports profile, stats, languages, projects, repo, activity, banner, pinned, streak, contributions, trophies and typing. Use the editor for card-specific inputs. Only include information you want visible in public contact links.
+Studio supports complete profile, profile, stats, languages, projects, repo, activity, banner, pinned, streak, contributions, trophies, typing, grade and versus. Use the editor for card-specific inputs. Only include information you want visible in public contact links.
+
+## Animated complete profile
+
+Use `/api/showcase?username=Badmunda05&theme=aurora` for a single card with a profile photo, public stats, language mix, streak and pinned repositories.
+
+Signature effects: `sakura`, `galaxy`, `aurora`, `neon_dreams` (plus other neon and Sakura variants). Glass panels, orbital portrait borders and animated language bars are also available on the existing relevant cards. Add `animate=false` for a static card; reduced-motion preferences are respected.
+
+Live Studio uses `palette=studio` on direct API requests to select all 190 palettes, while the default direct API retains the 115 card palettes. Missing GitHub streak data or pins are shown as unavailable rather than as fabricated counts. Language percentages on Showcase are based on original public repository primary languages, not bytes. Hosted previews depend on GitHub quotas and service availability.
 
 ## Deployment
 
@@ -41,7 +49,7 @@ Run `docker build -t github-stats .` then `docker run --rm -p 3000:3000 -v stats
 
 ## Scope and verification
 
-The Rust editor uses form submissions and manual copying. Browser-local preferences, instant JS previews, clipboard buttons, random avatar mode and private contributions are omitted. Layouts, animations and some customization options differ from the earlier UI.
+The advanced Rust editor uses form submissions and manual copying. Live Studio supports instant previews, clipboard export and a local appearance preference. Random avatar mode and private contributions are omitted. Layouts and some customization options differ from the earlier UI.
 
 GitHub response time and quotas affect cold requests. Repository scans are bounded, language totals may fall back to primary languages, and pins and calendar data depend on GitHub's public markup. Large profiles or throttled requests may show partial data.
 
@@ -66,4 +74,5 @@ These were rendered from sample data with the current cards, not from a live Git
 ![Grade](examples/grade.svg)
 ![Versus](examples/vs.svg)
 
-The live studio is at `/studio`. It previews every card and every studio theme, and it exports Markdown, SVG or JSON.
+The live studio is at `/studio`. It previews all 15 Studio card types and all 190 Studio themes, and it exports Markdown, SVG or JSON.
+

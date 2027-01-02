@@ -20,6 +20,7 @@ document.querySelector('#appearance').onclick=()=>{
 
 import {themes} from '/themes.js'
 const hints={
+  showcase:'One card for profile, public stats, language mix, streak and public pins.',
   streak:'The current run can end yesterday. Longest run is measured within the calendar shown.',
   pinned:'Only public repositories pinned by the profile owner appear here.',
   contributions:'Daily contributions in the public GitHub calendar. Brighter cells show more activity.',
@@ -34,7 +35,7 @@ const el=id=>document.getElementById(id)
 const incoming=new URLSearchParams(location.search).get('u')
 if(incoming && /^[a-z0-9-]{1,39}$/i.test(incoming)) el('username').value=incoming
 el('mode').onclick=()=>{el('mode').href='/?u='+encodeURIComponent(el('username').value.trim())}
-let theme='jamun', timer, current
+let theme='aurora', timer, current, imageUrl, selectedFamily
 const tell=s=>el('status').textContent=s
 function reset(){
   clearTimeout(timer)
@@ -42,8 +43,8 @@ function reset(){
   el('project').hidden=el('kind').value!=='repo'
   el('rivalbox').hidden=el('kind').value!=='vs'
   const kind=el('kind').value
-  el('motion').hidden=!['profile','banner','stats','repo','typing'].includes(kind)
-  el('portrait').hidden=kind!=='profile'
+  el('motion').hidden=false
+  el('portrait').hidden=!['profile','showcase','banner'].includes(kind)
   el('words').hidden=kind!=='typing'
   el('message').placeholder='Hello, I’m @'+el('username').value.trim()
   el('help').textContent=hints[kind]||'Stars and forks count original public repositories.'
@@ -56,23 +57,28 @@ function reset(){
 async function render(){
   reset()
   const username=el('username').value.trim(), type=el('kind').value
-  const q=new URLSearchParams({username,theme})
+  const q=new URLSearchParams({username,theme,palette:'studio'})
   if(type==='vs')q.set('vs',el('rival').value.trim())
   if(type==='repo')q.set('repo',el('repo').value.trim())
   if(type==='typing' && el('message').value.trim())q.set('text',el('message').value.trim())
-  if(type==='profile' && !el('avatar').checked)q.set('avatar','false')
+  if(['profile','showcase','banner'].includes(type) && !el('avatar').checked)q.set('avatar','false')
   if(!el('animate').checked)q.set('animate','false')
   const api={projects:'top-repos',languages:'langstack',contributions:'contribution-act'}[type]||type
   const url=location.origin+'/api/'+api+'?'+q
   const request=current=new AbortController()
   try{
     const response=await fetch(url,{signal:request.signal})
-    if(!response.ok)throw Error((await response.json()).error)
+    if(!response.ok){
+      const body=await response.text()
+      const parsed=new DOMParser().parseFromString(body,'image/svg+xml')
+      throw Error(parsed.querySelector('text')?.textContent || 'Preview unavailable ('+response.status+')')
+    }
     const blob=await response.blob()
     if(request.signal.aborted)return
     const image=el('preview')
-    URL.revokeObjectURL(image.src)
-    image.src=URL.createObjectURL(blob)
+    if(imageUrl)URL.revokeObjectURL(imageUrl)
+    imageUrl=URL.createObjectURL(blob)
+    image.src=imageUrl
     image.hidden=false
     el('code').value='![GitHub '+type+' for '+username+']('+url.replaceAll('(','%28').replaceAll(')','%29')+')'
     el('json').href=url+'&format=json'
@@ -84,17 +90,27 @@ function swatches(){
   const family=el('family').value
   el('colors').replaceChildren()
   const grouped=/^(hacker|cute_girl|game|op)_/
-  const entries=Object.entries(themes).filter(([key])=>family==='classic'?!key.includes('-')&&!grouped.test(key):key.startsWith(family.endsWith('_')?family:family+'-'))
-  theme=entries[0][0]
-  el('palette').textContent=theme
-  for(const [key,[base,,,accent,second]] of entries){
+  const signature=['aurora','galaxy','sakura','night_sakura','neon_dreams','neon_blue','neon_pink','neon_green']
+  const entries=family==='signature'
+    ?signature.filter(key=>themes[key]).map(key=>[key,themes[key]])
+    :Object.entries(themes).filter(([key])=>family==='classic'?!key.includes('-')&&!grouped.test(key):key.startsWith(family.endsWith('_')?family:family+'-'))
+  if(!entries.length){tell('No themes in this family');return}
+  if(selectedFamily!==family || !entries.some(([key])=>key===theme))theme=entries[0][0]
+  selectedFamily=family
+  el('palette').textContent=theme.replaceAll('_',' ')
+  for(const [key,[base,fg,,accent,second]] of entries){
     const b=document.createElement('button')
     b.type='button'; b.className='swatch'; b.title=key
     b.setAttribute('aria-label',key); b.setAttribute('aria-pressed',key===theme)
-    b.style.background='linear-gradient(135deg,'+base+' 48%,'+accent+' 48% 76%,'+second+' 76%)'
+    const tile=document.createElement('span')
+    tile.className='theme-tile';tile.style.cssText='--tile-bg:'+base+';--tile-fg:'+fg+';--tile-a:'+accent+';--tile-b:'+second
+    const dot=document.createElement('i'), lines=document.createElement('i')
+    tile.append(dot,lines)
+    const name=document.createElement('span');name.className='theme-name';name.textContent=key.replaceAll('_',' ').replaceAll('-',' ')
+    b.append(tile,name)
     b.onclick=()=>{
       document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',x===b))
-      el('palette').textContent=theme=key; render()
+      theme=key;el('palette').textContent=key.replaceAll('_',' ');render()
     }
     el('colors').append(b)
   }
@@ -115,3 +131,4 @@ el('save').onclick=()=>{
   a.href=el('preview').src;a.download='github-'+el('kind').value+'.svg';a.click()
 }
 render()
+

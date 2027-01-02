@@ -61,9 +61,10 @@ static THEMES: LazyLock<[BTreeMap<String, Palette>; 2]> = LazyLock::new(|| {
     let v: V = serde_json::from_str(include_str!("themes.json")).unwrap();
     [palette_set(&v["cards"]), palette_set(&v["studio"])]
 });
-const CARDS: [(&str, &str, &str); 22] = [
+const CARDS: [(&str, &str, &str); 23] = [
     ("stats", "Stats", "📈"),
     ("profile", "Profile", "👤"),
+    ("showcase", "Complete Profile", "✨"),
     ("views", "Profile Views", "👁️"),
     ("langstack", "Top Languages", "💻"),
     ("top-repos", "Top Repos", "🏅"),
@@ -85,8 +86,11 @@ const CARDS: [(&str, &str, &str); 22] = [
     ("grade", "Grade", "🎓"),
     ("vs", "Versus", "⚔️"),
 ];
-const STUDIO: [&str; 12] = [
+const STUDIO: [&str; 15] = [
     "profile",
+    "showcase",
+    "grade",
+    "vs",
     "stats",
     "languages",
     "projects",
@@ -167,7 +171,7 @@ async fn api(
         &route
     };
     let k = canonical(key);
-    let palettes = &THEMES[studio as usize];
+    let palettes = &THEMES[(studio || param(&q, "palette", "") == "studio") as usize];
     if k == "themes" {
         return reply(200,JSON,json!({"count":palettes.len(),"themes":palettes.keys().collect::<Vec<_>>(),"studio":THEMES[1].keys().collect::<Vec<_>>()}).to_string(),true);
     }
@@ -382,3 +386,4 @@ pub fn router() -> Router {
 
 #[cfg(test)]
 mod tests;
+

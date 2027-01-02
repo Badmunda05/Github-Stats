@@ -106,6 +106,9 @@ fn typing(v: &V, q: &Q, p: &Palette) -> String {
     svg(w, h, "Typing", &body)
 }
 pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
+    if k == "showcase" {
+        return showcase(v, q, p);
+    }
     if k == "grade" {
         return grade_card(v, q, p);
     }
@@ -116,13 +119,10 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
         return typing(v, q, p);
     }
     let Palette {
-        bg,
-        bg2,
         fg,
         muted,
         a,
         b,
-        border,
         ..
     } = p;
     let user = v["login"].as_str().unwrap_or("");
@@ -171,7 +171,7 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
         let x = if photo.is_empty() { 30 } else { 166 };
         if !photo.is_empty() {
             art += &format!(
-                r#"<clipPath id="round"><circle cx="87" cy="87" r="52"/></clipPath><circle cx="87" cy="87" r="57" fill="none" stroke="url(#line)" stroke-width="3" stroke-dasharray="310 48"/><image x="35" y="35" width="104" height="104" clip-path="url(#round)" href="{photo}"/>"#
+                r#"<clipPath id="round"><circle cx="87" cy="87" r="52"/></clipPath><circle class="orbit" cx="87" cy="87" r="57" fill="none" stroke="url(#line)" stroke-width="3" stroke-dasharray="310 48"/><image x="35" y="35" width="104" height="104" clip-path="url(#round)" href="{photo}"/>"#
             );
         }
         let display = param(q, "title", v["name"].as_str().unwrap_or(user));
@@ -202,7 +202,7 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
                 .enumerate()
                 {
                     let left = 26 + i * 180;
-                    art += &rect(left, 162, 167, 64, 12, a, 0.10);
+                    art += &glass(left, 162, 167, 64);
                     art += &label(left + 14, 190, 21, fg, &v[key].to_string());
                     art += &label(left + 14, 211, 13, muted, n)
                 }
@@ -305,10 +305,10 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
             }
             let x = 24 + count % cols * cw;
             let y = top + count / cols * step;
-            art += &rect(x, y, cw - 10, step - 10, 14, a, 0.09);
+            art += &glass(x, y, cw - 10, step - 10);
             let val = v[key].as_u64().unwrap_or(0);
             art += &label(x + 16, y + 27, 15, muted, n);
-            art += &label(x + 16, y + 65, 29, a, &val.to_string());
+            art += &format!("<g class=\"metric\">{}</g>", label(x + 16, y + 65, 29, a, &val.to_string()));
             if k == "trophies" && step > 90 {
                 let tier = [1, 5, 10, 25, 50, 100, 250, 500, 1000]
                     .iter()
@@ -372,6 +372,7 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
             }
             let x = 28 + (idx % columns) * (710 / columns);
             let y = top + (idx / columns) * 72;
+            art += &glass(x - 4, y + 43, 710 / columns - 12, 66);
             art += &label(x, y + 62, 14, muted, n);
             art += &label(
                 x,
@@ -451,7 +452,7 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
             if lang {
                 let pct = row[1].as_u64().unwrap_or(0) as f64 / total as f64;
                 art += &rect(310, top + 11, 300, 10, 5, a, 0.12);
-                art += &rect(310, top + 11, (300. * pct) as usize, 10, 5, a, 0.9);
+                art += &bar(310, top + 11, (300. * pct) as usize);
                 art += &label(630, top + 23, 15, b, &format!("{:.1}%", 100. * pct))
             } else if k != "pinned" {
                 art += &label(
@@ -494,52 +495,17 @@ pub fn render(k: &str, v: &V, q: &Q, p: &Palette, studio: bool) -> String {
         art += &label(26, 44, 23, fg, &title);
         art += &label(510, 43, 15, b, &short(&format!("@{user}"), 21));
     }
-    let motion = if param(q, "animate", "true") != "false" && w > 300 {
-        "<style>@media(prefers-reduced-motion:no-preference){.art{animation:up .55s ease-out both}@keyframes up{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}</style>"
-    } else {
-        ""
-    };
-    svg(
-        w,
-        h,
-        name,
-        &format!(
-            r#"{motion}<defs><linearGradient id="bgg" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="{bg2}"/></linearGradient><linearGradient id="line"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="halo"><stop stop-color="{b}" stop-opacity=".23"/><stop offset="1" stop-color="{b}" stop-opacity="0"/></radialGradient><clipPath id="frame"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath></defs><g clip-path="url(#frame)"><rect width="{w}" height="{h}" fill="url(#bgg)"/><ellipse cx="{w}" cy="0" rx="490" ry="330" fill="url(#halo)"/><g class="art">{art}</g></g><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="{border}" stroke-opacity=".35"/><rect x="1" y="1" width="{}" height="{}" rx="{radius}" stroke="url(#line)" stroke-opacity=".6" fill="none"/>"#,
-            w - 2,
-            h - 2,
-            w - 2,
-            h - 2
-        ),
-    )
+    animated_frame(w, h, p, q, radius, name, &art)
 }
+
 fn text_at(x: usize, y: usize, size: usize, color: &str, anchor: &str, value: &str) -> String {
     format!(
         r#"<text x="{x}" y="{y}" font-size="{size}" font-weight="600" fill="{color}" text-anchor="{anchor}">{}</text>"#,
         esc(value)
     )
 }
-fn frame(w: usize, h: usize, p: &Palette, title: &str, art: &str) -> String {
-    let Palette {
-        bg,
-        bg2,
-        a,
-        b,
-        border,
-        radius,
-        ..
-    } = p;
-    svg(
-        w,
-        h,
-        title,
-        &format!(
-            r#"<defs><linearGradient id="bgg" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="{bg2}"/></linearGradient><linearGradient id="line"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><clipPath id="frame"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath></defs><g clip-path="url(#frame)"><rect width="{w}" height="{h}" fill="url(#bgg)"/>{art}</g><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="{border}" stroke-opacity=".35"/><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="url(#line)" stroke-opacity=".6"/>"#,
-            w - 2,
-            h - 2,
-            w - 2,
-            h - 2
-        ),
-    )
+fn frame(w: usize, h: usize, p: &Palette, q: &Q, title: &str, art: &str) -> String {
+    animated_frame(w, h, p, q, num(q, "border_radius", p.radius, 0, 32), title, art)
 }
 fn grade_card(v: &V, q: &Q, p: &Palette) -> String {
     let Palette { fg, muted, a, .. } = p;
@@ -585,7 +551,7 @@ fn grade_card(v: &V, q: &Q, p: &Palette) -> String {
         );
         art += &text_at(w - 28, y, 14, a, "end", &m["value"].to_string());
     }
-    frame(w, h, p, "Grade", &art)
+    frame(w, h, p, q, "Grade", &art)
 }
 fn vs_card(v: &V, q: &Q, p: &Palette) -> String {
     let Palette {
@@ -678,5 +644,154 @@ fn vs_card(v: &V, q: &Q, p: &Palette) -> String {
         art += &text_at(mid - 222, y + 16, 14, left, "end", &x.to_string());
         art += &text_at(mid + 222, y + 16, 14, right, "start", &z.to_string());
     }
-    frame(w, h, p, "Versus", &art)
+    frame(w, h, p, q, "Versus", &art)
+}
+
+
+fn glass(x: usize, y: usize, w: usize, h: usize) -> String {
+    format!(r##"<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="15" fill="url(#glass)" stroke="url(#line)" stroke-opacity=".28"/>"##)
+}
+fn bar(x: usize, y: usize, width: usize) -> String {
+    format!(r##"<rect class="language-bar" x="{x}" y="{y}" width="{width}" height="10" rx="5" fill="url(#line)"/>"##)
+}
+
+fn animated_frame(w: usize, h: usize, p: &Palette, q: &Q, radius: usize, title: &str, art: &str) -> String {
+    let Palette { bg, bg2, a, b, border, .. } = p;
+    let theme = param(q, "theme", "jamun");
+    let family = if theme.contains("sakura") { "sakura" }
+        else if theme.contains("galaxy") { "galaxy" }
+        else if theme.contains("aurora") { "aurora" }
+        else if theme.contains("neon") { "neon" }
+        else { "glass" };
+    let motion = if param(q, "animate", "true") != "false" && w > 300 {
+        r#"<style>@media(prefers-reduced-motion:no-preference){
+        .orbit{transform-origin:center;transform-box:fill-box;animation:orbit 12s linear infinite}
+        .metric{animation:glow 3.8s ease-in-out infinite}
+        .language-bar{transform-origin:left center;transform-box:fill-box;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both,glow 4s 1s ease-in-out infinite}
+        .spark{animation:twinkle 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+        .petal{animation:drift 11s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+        .veil{animation:veil 8s ease-in-out infinite}
+        .trace{animation:trace 10s linear infinite}
+        .spark:nth-child(3n),.petal:nth-child(3n){animation-delay:-3s}
+        .spark:nth-child(2n),.petal:nth-child(2n){animation-delay:-6s}
+        @keyframes orbit{to{transform:rotate(360deg)}}
+        @keyframes glow{50%{opacity:.76;filter:drop-shadow(0 0 3px currentColor)}}
+        @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+        @keyframes twinkle{50%{opacity:.12;transform:scale(.65)}}
+        @keyframes drift{50%{transform:translate(18px,32px) rotate(65deg);opacity:.16}}
+        @keyframes veil{50%{opacity:.36;transform:translateX(-24px)}}
+        @keyframes trace{to{stroke-dashoffset:-160}}
+        }</style>"#
+    } else { "" };
+    let mut decor = String::new();
+    if w > 300 {
+        match family {
+            "sakura" => {
+                for i in 0..14 {
+                    let x = 12 + (i * 113 + 23) % (w - 24);
+                    let y = 12 + (i * 67 + 10) % (h - 24);
+                    decor += &format!(r#"<path class="petal" d="M{x} {y} q-12 -13 3 -17 q9 5 -3 17Z" fill="{a}" opacity=".28"/>"#);
+                }
+            }
+            "galaxy" => {
+                for i in 0..42 {
+                    let x = 10 + (i * 127 + 17) % (w - 20);
+                    let y = 10 + (i * 59 + 7) % (h - 20);
+                    let r = 1 + i % 2;
+                    decor += &format!(r#"<circle class="spark" cx="{x}" cy="{y}" r="{r}" fill="{b}" opacity=".48"/>"#);
+                }
+            }
+            "aurora" => {
+                decor += &format!(r#"<path class="veil" d="M-45 0 Q{} {} {} 0 T{} 0 L{w} 0Z" fill="url(#line)" opacity=".19"/>"#, w/4, h/2, w/2, w+40);
+                decor += &format!(r#"<ellipse class="veil" cx="{}" cy="{h}" rx="{}" ry="{}" fill="url(#halo)" opacity=".7"/>"#, w/4, w/2, h/2);
+            }
+            "neon" => {
+                decor += &format!(r#"<path class="trace" d="M0 32 H120 L152 0 M{w} {} H{} l-32 32" fill="none" stroke="url(#line)" stroke-width="2" stroke-dasharray="24 12" opacity=".45"/>"#, h-32, w-120);
+            }
+            _ => {}
+        }
+    }
+    svg(w, h, title, &format!(
+        r##"{motion}<defs><linearGradient id="bgg" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="{bg2}"/></linearGradient><linearGradient id="line"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{a}" stop-opacity=".17"/><stop offset="1" stop-color="{b}" stop-opacity=".035"/></linearGradient><radialGradient id="halo"><stop stop-color="{b}" stop-opacity=".27"/><stop offset="1" stop-color="{b}" stop-opacity="0"/></radialGradient><clipPath id="frame"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath></defs><g clip-path="url(#frame)"><rect width="{w}" height="{h}" fill="url(#bgg)"/><ellipse class="veil" cx="{w}" cy="0" rx="490" ry="330" fill="url(#halo)"/>{decor}<g>{art}</g></g><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="{border}" stroke-opacity=".5"/><rect x="1" y="1" width="{}" height="{}" rx="{radius}" fill="none" stroke="url(#line)" stroke-opacity=".75"/>"##,
+        w-2,h-2,w-2,h-2))
+}
+
+fn showcase(v: &V, q: &Q, p: &Palette) -> String {
+    let (fg, muted, a, b) = (&p.fg, &p.muted, &p.a, &p.b);
+    let w = 760;
+    let mut art = glass(22, 22, 716, 152);
+    let login = v["login"].as_str().unwrap_or("");
+    let display = v["name"].as_str().filter(|s| !s.is_empty()).unwrap_or(login);
+    let photo = v["photo"].as_str().unwrap_or("");
+    let x = if photo.is_empty() || param(q,"avatar","true") == "false" { 44 } else { 179 };
+    if x != 44 {
+        art += &format!(r##"<clipPath id="portrait"><circle cx="97" cy="98" r="52"/></clipPath><circle class="orbit" cx="97" cy="98" r="62" stroke="url(#line)" stroke-width="2.5" stroke-dasharray="32 8 6 8" fill="none"/><circle cx="97" cy="98" r="56" stroke="{b}" stroke-opacity=".65" fill="none"/><image x="45" y="46" width="104" height="104" clip-path="url(#portrait)" href="{}"/>"##, esc(photo));
+    }
+    art += &label(x,71,30,fg,&short(display,28));
+    art += &label(x,104,17,a,&format!("@{login}"));
+    art += &label(x,138,15,muted,&short(v["bio"].as_str().unwrap_or(""), if x == 44 {70} else {53}));
+    art += &label(28,208,17,fg,"Public GitHub activity");
+    for (i,(key,name)) in [("publicRepos","Repositories"),("stars","Stars"),("forks","Forks"),("followers","Followers"),("commits","Indexed commits"),("prs","Pull requests"),("issues","Issues"),("reviews","PRs reviewed"),("following","Following")].iter().enumerate() {
+        let x = 22 + (i%3)*242;
+        let y = 225 + (i/3)*86;
+        art += &glass(x,y,232,76);
+        let value = v[*key].as_u64().map(|n| n.to_string()).unwrap_or_else(|| "—".into());
+        art += &label(x+14,y+24,13,muted,name);
+        art += &format!("<g class=\"metric\">{}</g>",label(x+14,y+57,27,a,&value));
+    }
+    let mut y = 502;
+    art += &label(28,y,17,fg,"Languages · original repos");
+    y += 18;
+    let rows = v["languages"].as_array().map(Vec::as_slice).unwrap_or(&[]);
+    let total = rows.iter().filter_map(|r| r[1].as_u64()).sum::<u64>().max(1);
+    if rows.is_empty() {
+        art += &label(28,y+22,15,muted,"No public languages");
+        y+=38;
+    }
+    for row in rows.iter().take(5) {
+        let share = row[1].as_u64().unwrap_or(0) as f64 / total as f64;
+        art += &label(28,y+22,15,fg,&short(row[0].as_str().unwrap_or(""),22));
+        art += &rect(275,y+12,360,10,5,a,0.15);
+        art += &bar(275,y+12,(360.0*share) as usize);
+        art += &text_at(730,y+22,14,b,"end",&format!("{:.1}%",share*100.0));
+        y+=38;
+    }
+    y+=28;
+    art += &label(28,y,17,fg,"Streak & contributions");
+    y+=17;
+    for (i,(key,name)) in [("current","Current streak"),("longest","Longest streak"),("total","Contributions")].iter().enumerate() {
+        let x=22+i*242;
+        art += &glass(x,y,232,76);
+        let value=v["streak"][*key].as_u64().map(|n| if *key=="total" {n.to_string()} else {format!("{n} days")}).unwrap_or_else(|| "Unavailable".into());
+        art += &label(x+14,y+24,13,muted,name);
+        art += &label(x+14,y+56,23,a,&value);
+    }
+    y+=99;
+    if let Some(through)=v["streak"]["through"].as_str() {
+        art += &label(28,y,12,muted,&format!("Public calendar through {through}"));
+        y+=28;
+    }
+    art += &label(28,y,17,fg,"Pinned repositories");
+    y+=15;
+    if let Some(pins)=v["pinned"].as_array() {
+        if pins.is_empty() {
+            art += &label(28,y+24,15,muted,"No public pins found");
+            y+=45;
+        }
+        for (i,pin) in pins.iter().take(6).enumerate() {
+            let x=22+(i%2)*363;
+            let top=y+(i/2)*62;
+            art += &glass(x,top,353,52);
+            art += &label(x+14,top+31,15,fg,&short(pin["fullName"].as_str().unwrap_or(""),34));
+        }
+        y+=pins.len().min(6).div_ceil(2)*62;
+    } else {
+        art += &label(28,y+24,15,muted,"Pinned repositories unavailable");
+        y+=45;
+    }
+    if v["partial"]==true {
+        art += &label(28,y+20,13,muted,"Public repo scan is partial (up to 500 repositories).");
+        y+=30;
+    }
+    animated_frame(w,y+24,p,q,num(q,"border_radius",p.radius,0,32),"Complete Profile",&art)
 }
